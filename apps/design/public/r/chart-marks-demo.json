@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-marks-demo",
+  "type": "registry:block",
+  "description": "Seven of 14 nights recorded",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-marks/chart-marks-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChartMarks } from \"@workspace/ui/predict/health/chart-marks\"\n\nexport function ChartMarksDemo() {\n  return <ChartMarks nightsSoFar={7} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

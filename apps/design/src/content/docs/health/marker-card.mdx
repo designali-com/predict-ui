@@ -1,0 +1,98 @@
+---
+title: Marker Card
+description: "One blood marker from a lab report: value, severity, lab range and one action."
+---
+
+## Demos
+
+LDL cholesterol in the normal range.
+
+<ComponentPreview name="marker-card-demo" />
+
+## Usage
+
+Use it in a report's list of markers. Severity comes from the server; the card never works it out.
+
+Import it from `@workspace/ui/predict/health/marker-card`.
+
+```tsx
+import { MarkerCard } from "@workspace/ui/predict/health/marker-card"
+```
+
+```tsx
+<MarkerCard
+  state="filled"
+  severity="mild"
+  name="LDL cholesterol"
+  value={4.62}
+  unit="mmol/L"
+  low={2.0}
+  high={4.1}
+  lab="City Lab"
+  date="12 Nov"
+  onAction={askPredict}
+/>
+```
+
+### Anatomy
+
+- **Shell** — Lavender tinted glass, built on `GlassCard`.
+- **Value** — 40px value and its unit.
+- **Severity chip** — A dot and the severity word.
+- **Chart** — A [Marker Range Chart](/docs/health/marker-range-chart) without the word over the dot.
+- **Measures** — "What LDL cholesterol measures". A real button that opens the clinician's text.
+- **Action** — A `HealthButton`, glass by default.
+
+### Notes
+
+- One screen sets one primary action. A severe or extreme next step outranks the others.
+- Extreme defaults to "See Dr Rao's next step". Pass `actionLabel` for your clinician.
+- `waiting-on-unit` holds the value back and has no action.
+- `not-read` asks the person to check the value against the page.
+- `older-result` adds "A newer report would show where it is now."
+- `no-lab-range` shows the value with no chart and no severity.
+
+## Examples
+
+### Mild and extreme
+
+An extreme value past the track reads "6.90 is beyond the chart's range".
+
+<ComponentPreview name="marker-card-severities" />
+
+### Older result
+
+<ComponentPreview name="marker-card-older" />
+
+### Held back and not read
+
+<ComponentPreview name="marker-card-held-back" />
+
+### No lab range
+
+<ComponentPreview name="marker-card-no-range" />
+
+## Props
+
+Unlisted props pass through to the card's `GlassCard`.
+
+### MarkerCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"filled" or "waiting-on-unit" or "not-read" or "older-result" or "no-lab-range"` | `filled` | Figma: State. |
+| `severity` | `MarkerSeverity or "none"` | `normal` | Figma: Severity. `none` goes with `no-lab-range`. |
+| `name` | `string` | `LDL cholesterol` | The marker. |
+| `date` | `string` | `12 Nov` | `12 Mar 2026` on `older-result`. |
+| `value` | `number` | per severity | The result. |
+| `unit` | `string` | `mmol/L` | Shown after the value. |
+| `low` / `high` | `number` | `2.0` / `4.1` | The lab's range. |
+| `scaleMin` / `scaleMax` | `number` | `0` / `6` | The ends of the chart. |
+| `lab` | `string` | `City Lab` | Whose range it is. |
+| `earlier` | `MarkerEarlierResult[]` | — | Earlier results on the chart. |
+| `measures` | `ReactNode` | example text | Text inside the measures row. |
+| `message` | `ReactNode` | per state | The sentence on the other states. |
+| `actionLabel` | `ReactNode` | per state | Button label. |
+| `actionVariant` | `"primary" or "glass" or "ghost"` | `glass` | Button style. |
+| `onAction` | `() => void` | — | Called when the action is pressed. |
+| `format` | `(n: number) => string` | two decimals | Formats the value. |

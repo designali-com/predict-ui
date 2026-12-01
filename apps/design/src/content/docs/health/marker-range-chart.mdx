@@ -1,0 +1,84 @@
+---
+title: Marker Range Chart
+description: "A lab result against the range printed by the lab, with its severity."
+---
+
+## Demos
+
+A normal result inside the lab's range.
+
+<ComponentPreview name="marker-range-chart-demo" />
+
+## Usage
+
+Use it on a marker's page and inside the [Marker Card](/docs/health/marker-card). The range comes from the lab printout only.
+
+Import it from `@workspace/ui/predict/health/marker-range-chart`.
+
+```tsx
+import { MarkerRangeChart } from "@workspace/ui/predict/health/marker-range-chart"
+```
+
+```tsx
+<MarkerRangeChart severity="mild" value={4.62} low={2.0} high={4.1} lab="City Lab" date="12 Nov" />
+```
+
+### Anatomy
+
+- **Band label** — Says whose range it is: "Lab range, City Lab, 12 Nov".
+- **Track** — The scale, from `scaleMin` to `scaleMax`.
+- **Band** — The lab's range, with its two ends under it.
+- **Newest dot** — An ink dot in a 2px ring of the severity colour.
+- **Severity word** — Beside the newest dot.
+- **Earlier dots** — No line between them. A filled dot is the same lab; an open ring is another lab.
+- **Legend** — Explains filled dots and open rings when they show.
+
+### Notes
+
+- Severity comes from the server. The chart does not work it out.
+- A value past the end of the track sits at the end. Extreme then reads "Extreme, beyond the chart".
+- Pass one or more `earlier` results for Figma's "Dates: Two or more".
+- `SeverityChip` is exported from the same file. The marker card uses it.
+- The chart has `role="img"` and a label with the value, severity, range and earlier results.
+
+## Examples
+
+### Severities
+
+Normal, mild, moderate, severe and extreme.
+
+<ComponentPreview name="marker-range-chart-severities" />
+
+### Two or more dates
+
+Earlier results from the same lab and from another lab.
+
+<ComponentPreview name="marker-range-chart-dates" />
+
+## Props
+
+Unlisted props pass through to the outer `div`.
+
+### MarkerRangeChart
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `severity` | `"normal" or "mild" or "moderate" or "severe" or "extreme"` | `normal` | Figma: Severity. |
+| `value` | `number` | `3.4` | The newest result. |
+| `unit` | `string` | `mmol/L` | Used in the label. |
+| `low` / `high` | `number` | `2.0` / `4.1` | The lab's range. |
+| `scaleMin` / `scaleMax` | `number` | `0` / `6` | The ends of the track. |
+| `lab` | `string` | `City Lab` | Whose range it is. |
+| `date` | `string` | `12 Nov` | The report date. |
+| `earlier` | `{ value: number; otherLab?: boolean }[]` | `[]` | Earlier results. Figma: Dates. |
+| `showSeverityLabel` | `boolean` | `true` | The word over the newest dot. |
+| `showLegend` | `boolean` | `true` | The notes for filled dots and open rings. |
+| `showBeyondNote` | `boolean` | `false` | "6.90 is beyond the chart's range". |
+| `format` | `(n: number) => string` | one decimal | Formats numbers. |
+
+### SeverityChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `severity` | `MarkerSeverity` | `normal` | Sets the dot and word colour. |
+| `label` | `ReactNode` | severity word | Replaces the word. |

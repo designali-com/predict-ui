@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-stages",
+  "type": "registry:block",
+  "description": "Sleep stages as four lanes",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night/sleep-night-stages.tsx",
+      "content": "\"use client\"\n\nimport { SleepNight } from \"@workspace/ui/predict/health/sleep-night\"\n\nexport function SleepNightStages() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepNight form=\"stages\" fill=\"filled\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

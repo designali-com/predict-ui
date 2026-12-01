@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "by-moment-card-no-moment",
+  "type": "registry:block",
+  "description": "A reading with no moment given",
+  "files": [
+    {
+      "path": "registry/predict/health/by-moment-card/by-moment-card-no-moment.tsx",
+      "content": "\"use client\"\n\nimport { ByMomentCard } from \"@workspace/ui/predict/health/by-moment-card\"\n\nexport function ByMomentCardNoMoment() {\n  return <ByMomentCard state=\"no-moment-given\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

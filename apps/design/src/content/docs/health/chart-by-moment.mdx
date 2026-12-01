@@ -1,0 +1,78 @@
+---
+title: Chart By Moment
+description: "Meter readings in one lane per moment of the day: fasting, and 1 h or 2 h after a meal."
+---
+
+## Demos
+
+Glucose by moment over 7, 30 or 90 days. The glass range control switches the range.
+
+<ComponentPreview name="chart-by-moment-demo" />
+
+## Usage
+
+Use it for spot readings that belong to a moment of the day. Keep meter readings apart from a sensor's line.
+
+Import it from `@workspace/ui/predict/health/chart-by-moment`.
+
+```tsx
+import { ChartByMoment } from "@workspace/ui/predict/health/chart-by-moment"
+```
+
+```tsx
+<ChartByMoment
+  range={7}
+  lanes={[
+    { label: "Fasting", readings: [{ day: 0, value: 97 }, { day: 6, value: 101 }] },
+    { label: "1 h after a meal", readings: [{ day: 1, value: 152 }, { day: 6, value: 144 }] },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Unit and scale** — On the right of the first lane. Every lane shares it.
+- **Lanes** — A name in a 110px gutter, a floor hairline and 6px dots. Lanes are 60px apart.
+- **Newest** — The last reading of the last lane has a 1.5px ring.
+- **Limit row** — A 16px dashed key and its text above the lanes.
+
+### Notes
+
+- Inside a lane, `scale[0]` sits on the floor and `scale[1]` 38px above it.
+- At 90 days pass weekly medians per moment.
+- Every dot is a reading. An open ring would mean missed, so it is never used here.
+- The limit row is never a line at a value. Keep it off shipped screens until the server sends the value.
+
+## Examples
+
+### One moment only
+
+Only fasting readings so far. The state line asks for a reading after a meal.
+
+<ComponentPreview name="chart-by-moment-one-moment" />
+
+### Limit marks, no number
+
+The placeholder row for the clinician's limit, at 90 days.
+
+<ComponentPreview name="chart-by-moment-limit" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartByMoment
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | Days the chart covers. |
+| `fill` | `"filled" or "one-moment" or "limit-no-number"` | `filled` | Which state to draw. |
+| `lanes` | `{ label, readings }[]` | example data | One lane per moment, top to bottom. |
+| `unit` | `string` | `mg/dL` | The unit label. |
+| `scale` | `[number, number]` | `[36, 180]` | Values on the floor and 38px above it. |
+| `scaleLabels` | `[ReactNode, ReactNode]` | `["40", "180"]` | Labels of the scale on the first lane. |
+| `startLabel` | `ReactNode` | by range | First date under the plot. |
+| `endLabel` | `ReactNode` | by range | Last date under the plot. |
+| `limitLabel` | `ReactNode` | `Limit your clinician sets (not set yet)` | Text of the limit row. |
+| `note` | `ReactNode` | built from the lane | The state line on `one-moment`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

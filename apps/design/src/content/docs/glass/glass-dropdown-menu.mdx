@@ -11,7 +11,7 @@ Actions on a report.
 
 ## Usage
 
-Use it for actions that do not need to be on screen all the time. To pick a value, use a [Glass Select](/docs/components/glass-select). For submenus, checkboxes, or shortcuts, use a [Dropdown Menu](/docs/components/dropdown-menu).
+Use it for actions that do not need to be on screen all the time. To pick a value, use a [Glass Select](/docs/glass/glass-select). For submenus, checkboxes, or shortcuts, use a Dropdown Menu.
 
 Import it from `@workspace/ui/components/liquid-glass/glass-dropdown-menu`.
 
@@ -47,6 +47,8 @@ import {
 ### Notes
 
 - Arrow keys move, typing jumps to an item, and Escape closes the menu.
+- Under a tinted button group the list takes the group's colour. Set the same `text-*` class on the content.
+- Items arrive one after another when the menu opens.
 - Without WebGL2 the list is a plain frosted panel.
 
 ## Examples
@@ -66,6 +68,14 @@ The whole group becomes the anchor.
 ## Props
 
 These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### GlassDropdownMenu
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Open state on first render. |
+| `onOpenChange` | `(open, details) => void` | — | Called when the menu opens or closes. |
 
 ### GlassDropdownMenuTrigger
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-stacked-learning",
+  "type": "registry:block",
+  "description": "Nights stacked while the usual is learning",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-stacked/nights-stacked-learning.tsx",
+      "content": "\"use client\"\n\nimport { NightsStacked } from \"@workspace/ui/predict/health/nights-stacked\"\n\nexport function NightsStackedLearning() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <NightsStacked range={7} fill=\"learning\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-score-card-unscored",
+  "type": "registry:block",
+  "description": "Not enough nights and under 18",
+  "files": [
+    {
+      "path": "registry/predict/health/daily-score-card/daily-score-card-unscored.tsx",
+      "content": "\"use client\"\n\nimport { DailyScoreCard } from \"@workspace/ui/predict/health/daily-score-card\"\n\nexport function DailyScoreCardUnscored() {\n  return (\n    <div className=\"flex flex-wrap items-start justify-center gap-6\">\n      <DailyScoreCard state=\"not-enough-nights\" />\n      <DailyScoreCard state=\"off-under-18\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

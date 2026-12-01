@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-two-lanes-spot",
+  "type": "registry:block",
+  "description": "Two lanes of spot readings",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-two-lanes/chart-two-lanes-spot.tsx",
+      "content": "\"use client\"\n\nimport { ChartTwoLanes } from \"@workspace/ui/predict/health/chart-two-lanes\"\n\nexport function ChartTwoLanesSpot() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartTwoLanes form=\"spot\" used=\"second\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

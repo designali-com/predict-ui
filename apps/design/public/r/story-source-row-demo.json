@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-source-row-demo",
+  "type": "registry:block",
+  "description": "Story row for the daily score",
+  "files": [
+    {
+      "path": "registry/predict/health/story-source-row/story-source-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { StorySourceRow } from \"@workspace/ui/predict/health/story-source-row\"\n\nexport function StorySourceRowDemo() {\n  return <StorySourceRow kind=\"daily-score\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "twin-age-bar-learning",
+  "type": "registry:block",
+  "description": "Age bar before a full panel",
+  "files": [
+    {
+      "path": "registry/predict/health/twin-age-bar/twin-age-bar-learning.tsx",
+      "content": "\"use client\"\n\nimport { TwinAgeBar } from \"@workspace/ui/predict/health/twin-age-bar\"\n\nexport function TwinAgeBarLearningDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <TwinAgeBar fill=\"learning\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

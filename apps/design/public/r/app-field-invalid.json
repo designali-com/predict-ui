@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-field-invalid",
+  "type": "registry:block",
+  "description": "Invalid",
+  "files": [
+    {
+      "path": "registry/predict/app/app-field/app-field-invalid.tsx",
+      "content": "\"use client\"\n\nimport {\n  AppField,\n  AppFieldError,\n  AppFieldLabel,\n  AppInput,\n} from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldInvalid() {\n  return (\n    <AppField invalid className=\"w-[290px] max-w-full font-app\">\n      <AppFieldLabel>Email</AppFieldLabel>\n      <AppInput type=\"email\" defaultValue=\"asha@\" />\n      <AppFieldError>Enter a full email address.</AppFieldError>\n    </AppField>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

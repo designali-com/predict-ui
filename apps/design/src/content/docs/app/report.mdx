@@ -1,0 +1,123 @@
+---
+title: Report
+description: "A reading with its unit, the number line it sits on, fact tiles, checks and notes for the Twin report flow."
+---
+
+## Demos
+
+A reading, its place on the lab range and two small facts.
+
+<ComponentPreview name="report-demo" />
+
+## Usage
+
+Use these parts to show a lab marker and to check a report before it is saved.
+
+Import them from `@workspace/ui/predict/app/report`.
+
+```tsx
+import { NumberLine, ReportStat, ReportValue } from "@workspace/ui/predict/app/report"
+```
+
+```tsx
+<ReportValue value={102} unit="mg/dL" />
+<NumberLine
+  aria-label="102 mg/dL. Lab range 0 to 100."
+  range={[10, 70]}
+  limits={[{ at: 10, label: "0" }, { at: 70, label: "100" }]}
+  points={[{ at: 76, label: "102" }]}
+/>
+<ReportStat label="Fasting" value="12 hours" />
+```
+
+### Anatomy
+
+- **ReportValue** — A reading and its grey unit. 44px, or 56px with `size="lg"`.
+- **NumberLine** — A white line with the lab range filled in violet, a tick for each limit and a dot for each reading.
+- **ReportStat** — A small fact on a tinted tile. `size="lg"` is the then-and-now tile with a 48px reading.
+- **ReportCheck** — One thing read from a report before it is saved. A button when you pass `onClick`.
+- **ReportNote** — A lavender card with a violet heading and a short paragraph.
+
+### Notes
+
+- `NumberLine` positions are 0 to 100 along the line. They are not a scale of the reading, so place them by hand.
+- `NumberLine` has `role="img"`. Give it an `aria-label` that says the reading and the range.
+- Limit labels sit under the line. Point labels sit over it. Use a point's `align` to keep long labels from overlapping.
+- `ReportCheck` with `attention` draws its title in violet. Use it for a reading that needs fixing.
+- `ReportCheck` takes only the props in the table below. It does not pass other props through.
+- `ReportNote` is a `SurfaceCard` with `tone="lavender"`.
+
+## Examples
+
+### Number line
+
+Two readings, then and now, against a range with one limit.
+
+<ComponentPreview name="report-number-line" />
+
+### Stats
+
+The large then-and-now tiles. `valueClassName` greys out the old reading.
+
+<ComponentPreview name="report-stats" />
+
+### Checks
+
+Checks before saving. Press the last one to toggle it between needing a fix and fixed.
+
+<ComponentPreview name="report-checks" />
+
+### Note
+
+Notes that explain a marker.
+
+<ComponentPreview name="report-note" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### ReportValue
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `ReactNode` | — | The reading. Required. |
+| `unit` | `ReactNode` | — | The grey unit after it. |
+| `size` | `"md" or "lg"` | `md` | 44px or 56px. |
+
+### NumberLine
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `points` | `NumberLinePoint[]` | — | The readings: `{ at, label?, align? }`. Required. |
+| `range` | `[number, number]` | — | The filled part, from and to, 0 to 100. |
+| `limits` | `{ at, label? }[]` | `[]` | Ticks with labels under the line. |
+
+`align` is `"center"` (default), `"end"` (the label ends at the dot) or `"start"` (it starts at the dot).
+
+### ReportStat
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | The grey label on top. Required. |
+| `value` | `ReactNode` | — | The fact. Required. |
+| `unit` | `ReactNode` | — | Grey unit under the value. |
+| `note` | `ReactNode` | — | A line under the unit. |
+| `size` | `"sm" or "lg"` | `sm` | A small fact, or the then-and-now tile. |
+| `valueClassName` | `string` | — | Classes for the value. |
+
+### ReportCheck
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | What was read. Required. |
+| `description` | `ReactNode` | — | The grey line under it. |
+| `attention` | `boolean` | `false` | Draw the title in violet. |
+| `onClick` | `() => void` | — | Make the check a button. |
+| `className` | `string` | — | Classes for the tile. |
+
+### ReportNote
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The violet heading. Required. `children` is the paragraph. |

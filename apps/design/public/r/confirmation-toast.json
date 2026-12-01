@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirmation-toast",
+  "type": "registry:block",
+  "description": "App toast",
+  "files": [
+    {
+      "path": "registry/predict/app/confirmation/confirmation-toast.tsx",
+      "content": "\"use client\"\n\nimport { AppToast } from \"@workspace/ui/predict/app/confirmation\"\n\nexport function ConfirmationToast() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col gap-3 rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-4 font-app\">\n      <AppToast>Account kept. Sharing and sync are back.</AppToast>\n      <AppToast>\n        <span>Visit cancelled.</span>\n        <button type=\"button\" className=\"text-[15px] font-medium text-brand dark:text-primary\">\n          Undo\n        </button>\n      </AppToast>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-stream-card-watch-off",
+  "type": "registry:block",
+  "description": "A day with the watch off for some hours",
+  "files": [
+    {
+      "path": "registry/predict/health/day-stream-card/day-stream-card-watch-off.tsx",
+      "content": "\"use client\"\n\nimport { DayStreamCard } from \"@workspace/ui/predict/health/day-stream-card\"\n\nexport function DayStreamCardWatchOff() {\n  return <DayStreamCard state=\"watch-off-for-part\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

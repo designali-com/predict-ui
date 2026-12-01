@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-sensor-day-warming-up",
+  "type": "registry:block",
+  "description": "Sensor day card while the sensor warms up",
+  "files": [
+    {
+      "path": "registry/predict/health/card-sensor-day/card-sensor-day-warming-up.tsx",
+      "content": "\"use client\"\n\nimport { CardSensorDay } from \"@workspace/ui/predict/health/card-sensor-day\"\n\nexport function CardSensorDayWarmingUp() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardSensorDay state=\"warming-up\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

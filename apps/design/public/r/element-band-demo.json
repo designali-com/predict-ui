@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-band-demo",
+  "type": "registry:block",
+  "description": "Band of your usual with solid edges",
+  "files": [
+    {
+      "path": "registry/predict/health/element-band/element-band-demo.tsx",
+      "content": "\"use client\"\n\nimport { ElementBand } from \"@workspace/ui/predict/health/element-band\"\n\nexport function ElementBandDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ElementBand maturity=\"solid\" aria-label=\"Your usual: 55 to 62 bpm, from your last 30 nights on Apple Watch\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

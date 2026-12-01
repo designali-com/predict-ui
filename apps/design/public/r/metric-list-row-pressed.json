@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-list-row-pressed",
+  "type": "registry:block",
+  "description": "Metric row in its pressed look",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-list-row/metric-list-row-pressed.tsx",
+      "content": "\"use client\"\n\nimport { MetricListRow } from \"@workspace/ui/predict/health/metric-list-row\"\n\nexport function MetricListRowPressed() {\n  return <MetricListRow glyph=\"nights\" state=\"pressed\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

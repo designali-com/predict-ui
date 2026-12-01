@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-card-demo",
+  "type": "registry:block",
+  "description": "Blood report that is in",
+  "files": [
+    {
+      "path": "registry/predict/health/report-card/report-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { ReportCard } from \"@workspace/ui/predict/health/report-card\"\n\nexport function ReportCardDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <ReportCard state=\"your-report\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

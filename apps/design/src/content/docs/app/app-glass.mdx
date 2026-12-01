@@ -1,0 +1,155 @@
+---
+title: App Glass
+description: "Liquid glass parts of the PREDICT app: buttons, the navigation bar and circles, tabs with a travelling lens, a glass menu and a glass popover."
+---
+
+## Demos
+
+The glass bar and round buttons of the floating navigation.
+
+<ComponentPreview name="app-glass-demo" />
+
+## Usage
+
+Use these parts on the phone screens. They wrap the kit's Button, Tabs, menu and popover with the [Glass Layer](/docs/glass/glass-layer).
+
+Import them from `@workspace/ui/predict/app/app-glass`.
+
+```tsx
+import {
+  AppButton,
+  AppGlassBar,
+  AppGlassCircle,
+  AppTabs,
+  AppTabsList,
+  AppTabsTrigger,
+} from "@workspace/ui/predict/app/app-glass"
+```
+
+```tsx
+<AppGlassCircle aria-label="Everything">
+  <GridIcon />
+</AppGlassCircle>
+```
+
+### Anatomy
+
+- **AppButton** — The kit's `Button`. Filled variants are drawn as tinted glass. `outlineglass` is clear glass. Other variants are a plain `Button`.
+- **AppGlassBar** — A frosted glass pill for floating navigation.
+- **AppGlassCircle** — A round glass button, 60px by default. `surface` is frosted glass, `primary` is the brand colour.
+- **AppTabs**, **AppTabsList**, **AppTabsTrigger** — `Tabs` whose selection moves as a glass lens.
+- **AppLens** — The travelling lens on its own, for tabs that are not `AppTabs`.
+- **AppLensHighlight** — The pill the lens leaves from and settles into. Pair it with `AppLens`.
+- **AppGlassMenu** — A round glass button that opens a glass menu above itself.
+- **AppPopover**, **AppPopoverTrigger**, **AppPopoverContent** — A popover that swells out of its button as one body of glass.
+- **AppPopoverTitle**, **AppPopoverDescription**, **AppPopoverItem** — The popover's parts. Pressing an item closes the popover.
+- **AppScaledProvider**, **useAppScaled** — Mark a scaled-down preview.
+- **APP_SCREEN_SELECTOR**, **appSurfaceOptics**, **appSurfaceTint** — The backdrop selector, glass optics and tint the surface glass uses.
+
+### Notes
+
+- Clear glass samples the closest `[data-slot=app-screen]` or `[data-slot=desktop-screen]`. Without one it samples the page body.
+- Clear glass and the lens do not account for CSS `zoom`. Inside a scaled preview, wrap the screen in `<AppScaledProvider scaled>`. They then fall back to the plain CSS look.
+- `AppGlassMenu` is controlled. Pass `open` and `onOpenChange`.
+- `AppPopoverContent` opens above its trigger. Each child is shown one after another.
+- `AppTabs` works controlled (`value`) or uncontrolled (`defaultValue`).
+
+## Examples
+
+### Button
+
+`default`, `secondary` and `destructive` are tinted glass. `outlineglass` is clear glass. `ghost` stays plain.
+
+<ComponentPreview name="app-glass-button" />
+
+### Tabs
+
+A primary lens and a `secondary` lens.
+
+<ComponentPreview name="app-glass-tabs" />
+
+### Menu
+
+The Everything button. The button turns violet while the menu is open.
+
+<ComponentPreview name="app-glass-menu" />
+
+### Popover
+
+A popover that grows out of a full-width button.
+
+<ComponentPreview name="app-glass-popover" />
+
+### Scaled
+
+Glass inside a 60% preview, with `AppScaledProvider`.
+
+<ComponentPreview name="app-glass-scaled" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### AppButton
+
+Takes the props of the kit's `Button`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `Button` variant | `default` | Filled variants draw tinted glass. `outlineglass` draws clear glass. |
+
+### AppGlassBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | — | Size and layout. The bar is fully rounded. |
+
+### AppGlassCircle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"surface" or "primary"` | `surface` | Frosted glass, or the brand colour as tinted glass. |
+
+### AppTabsTrigger
+
+Takes the props of `TabsTrigger`. `AppTabs` and `AppTabsList` take the props of `Tabs` and `TabsList`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"primary" or "secondary"` | `primary` | Colour of the selected pill. |
+
+### AppLens
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string or number or null` | — | The selected value. The lens moves when it changes. |
+
+### AppLensHighlight
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"primary" or "secondary"` | `primary` | Colour of the pill. |
+
+### AppGlassMenu
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Accessible name of the button. |
+| `items` | `AppMenuItem[]` | — | Rows: `label`, `icon`, `onSelect`, `destructive`. |
+| `align` | `"start" or "end"` | `start` | Edge of the button the menu lines up with. |
+| `open` | `boolean` | — | Whether the menu is open. |
+| `onOpenChange` | `(open: boolean) => void` | — | Called when the menu opens or closes. |
+| `children` | `ReactNode` | — | The button's icon. |
+
+### AppPopoverTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `Button` variant | `app` | The button's look. The glass takes its colour. |
+| `size` | `Button` size | `default` | The button's size. |
+
+### AppScaledProvider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scaled` | `boolean` | — | True inside a scaled-down preview. |

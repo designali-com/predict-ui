@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-sheet-demo",
+  "type": "registry:block",
+  "description": "Bottom sheet with scrim and handle",
+  "files": [
+    {
+      "path": "registry/predict/app/app-sheet/app-sheet-demo.tsx",
+      "content": "\"use client\"\n\nimport { AppSheet, AppSheetDescription, AppSheetTitle } from \"@workspace/ui/predict/app/app-sheet\"\nimport { ButtonStack, PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppSheetDemo() {\n  return (\n    <div className=\"relative h-[520px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-lavender/40 font-app text-foreground ring-1 ring-foreground/10\">\n      <p className=\"p-8 text-2xl\">Care</p>\n      <AppSheet aria-label=\"Book a visit\">\n        <AppSheetTitle>Book a visit</AppSheetTitle>\n        <AppSheetDescription>\n          Dr. Mehta can see you on Thursday at 10:30. The visit takes about 20 minutes.\n        </AppSheetDescription>\n        <ButtonStack className=\"w-full\">\n          <PredictButton>Book Thursday</PredictButton>\n          <PredictButton variant=\"ghost\">Not now</PredictButton>\n        </ButtonStack>\n      </AppSheet>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+---
+title: Chart Five Marks
+description: "Last night's five measures, each shown against its own usual."
+---
+
+## Demos
+
+Three of five inside your usual.
+
+<ComponentPreview name="chart-five-marks-demo" />
+
+## Usage
+
+Use it on the daily score card, under "N of 5 in your usual".
+
+Import it from `@workspace/ui/predict/health/chart-five-marks`.
+
+```tsx
+import { ChartFiveMarks } from "@workspace/ui/predict/health/chart-five-marks"
+```
+
+```tsx
+<ChartFiveMarks
+  parts={[
+    { label: "Resting HR", state: "inside" },
+    { label: "HRV", state: "above" },
+    { label: "Breathing", state: "inside" },
+    { label: "Temp", state: "no-sensor" },
+    { label: "Sleep", state: "below" },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Capsule** — The usual, 56 x 24. Missing when the device has no sensor.
+- **Mark** — A 12px dot. In the capsule when inside, 8px above or below it when not.
+- **Label** — The measure's short name, centred in a 62px column.
+- **Status** — "Above", "Below", "Not worn" or "No sensor", in medium weight.
+
+### Notes
+
+- Five 62px columns with 8px gaps fill 342px. Each column is 108px tall.
+- The state is always said in words, never by position alone.
+- Parts that were not worn or have no sensor drop out of the count: "3 of 4 inside your usual".
+- At the largest type size use `fill="list"`. Columns would collide.
+- Pass `onPartSelect` to make each part a button that opens its measure.
+
+## Examples
+
+### Not worn and no sensor
+
+Sleep not worn, then a watch with no temperature sensor.
+
+<ComponentPreview name="chart-five-marks-not-worn" />
+
+### List
+
+One row per measure, for the largest type size.
+
+<ComponentPreview name="chart-five-marks-list" />
+
+### Interactive
+
+Each part is a button.
+
+<ComponentPreview name="chart-five-marks-interactive" />
+
+## Props
+
+### ChartFiveMarks
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `inUsual` | `0 to 5` | `3` | Measures inside the usual. Picks the sample parts. |
+| `fill` | `"all-worn" or "some-not-worn" or "one-not-on-this-device" or "list"` | `all-worn` | The state to draw. `list` stacks one row per part. |
+| `parts` | `ChartFiveMarksPart[]` | sample | Your own parts. Overrides `inUsual`. |
+| `onPartSelect` | `(part, index) => void` | — | Makes each part a button. |
+
+### ChartFiveMarksPart
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `label` | `string` | Short measure name. |
+| `state` | `"inside" or "above" or "below" or "not-worn" or "no-sensor"` | Where last night sat. |

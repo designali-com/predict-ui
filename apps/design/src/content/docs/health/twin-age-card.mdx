@@ -1,0 +1,92 @@
+---
+title: Twin Age Card
+description: "The biological age on a white glass card, or what is missing to show it."
+---
+
+## Demos
+
+The age, the panel date and the age bar.
+
+<ComponentPreview name="twin-age-card-demo" />
+
+## Usage
+
+Put it at the top of the Twin.
+
+Import it from `@workspace/ui/predict/health/twin-age-card`.
+
+```tsx
+import { TwinAgeCard } from "@workspace/ui/predict/health/twin-age-card"
+```
+
+```tsx
+<TwinAgeCard
+  state="age-with-gap"
+  biologicalAge={41}
+  calendarAge={38}
+  date="12 Nov"
+  onAction={() => openExplainer()}
+/>
+```
+
+### Anatomy
+
+- **Card** — White liquid glass, 20px corners, 20px padding.
+- **Header** — "Biological age", and the panel date on `age-with-gap`.
+- **Value** — The age at 56px. On `learning`, the markers in so far.
+- **Summary** — One or two lines on the age.
+- **Age bar** — The Twin age bar. Shown on `age-with-gap`.
+- **Note** — Small print. Always ends with "Not a diagnosis."
+- **Action** — "Book a panel" in violet, or "How this is worked out" in white glass.
+
+### Notes
+
+- "Book a panel" is the primary only when no next step booking is on the same screen. Otherwise pass a glass `actionLabel` or none.
+- Under 18 the age is not shown, and there is no button.
+- Every text has a default per state. Pass your own with `summary`, `note` and `actionLabel`.
+
+## Examples
+
+### No report yet
+
+Before the first report.
+
+<ComponentPreview name="twin-age-card-no-report" />
+
+### Results ready
+
+New results are in. The age is being worked out.
+
+<ComponentPreview name="twin-age-card-results-ready" />
+
+### Learning
+
+Some markers are in. A full panel shows the age.
+
+<ComponentPreview name="twin-age-card-learning" />
+
+### Off under 18
+
+The age is not shown.
+
+<ComponentPreview name="twin-age-card-off-under-18" />
+
+## Props
+
+Unlisted props pass through to the card.
+
+### TwinAgeCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"age-with-gap" or "no-report" or "results-ready" or "learning" or "off-under-18"` | `age-with-gap` | What the card can show. Figma: State. |
+| `title` | `ReactNode` | `Biological age` | The card title. |
+| `date` | `ReactNode` | `12 Nov` | Date of the panel. |
+| `biologicalAge` | `number` | `41` | Biological age in years. |
+| `calendarAge` | `number` | `38` | Calendar age in years. |
+| `markersIn` | `number` | `12` | Markers in, on `learning`. |
+| `markersTotal` | `number` | `24` | Markers in a full panel. |
+| `summary` | `ReactNode or ReactNode[]` | by state | The main sentence. |
+| `note` | `ReactNode` | by state | The small print. |
+| `actionLabel` | `ReactNode` | by state | The button label. |
+| `onAction` | `() => void` | — | Called when the button is pressed. |

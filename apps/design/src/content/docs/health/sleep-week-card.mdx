@@ -1,0 +1,58 @@
+---
+title: Sleep Week Card
+description: "When you slept over seven nights, each night a bar from bedtime to wake time."
+---
+
+## Demos
+
+The clock runs down the plot: 11 pm at the top, 7 am at the bottom.
+
+<ComponentPreview name="sleep-week-card-demo" />
+
+## Usage
+
+Use it under the Sleep Night Card to show the pattern of the week.
+
+Import it from `@workspace/ui/predict/health/sleep-week-card`.
+
+```tsx
+import { SleepWeekCard } from "@workspace/ui/predict/health/sleep-week-card"
+```
+
+```tsx
+<SleepWeekCard nights={[{ bedtime: 22.9, wakeTime: 7.1 }, null /* … */]} />
+```
+
+### Anatomy
+
+- **Head** — Last night's length.
+- **Bars** — One a night. Last night is solid.
+- **Scale** — 11 pm, 3 am and 7 am.
+
+### Notes
+
+- Times are hours on a 24 hour clock. `22.5` is 10:30 pm.
+- `null` is a night not recorded. It draws as a dotted outline.
+
+## Examples
+
+### Week with a gap
+
+Saturday was not recorded.
+
+<ComponentPreview name="sleep-week-card-gap" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### SleepWeekCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"week" or "week-with-a-gap"` | `week` | Which design to draw. |
+| `asleep` | `number` | `460` | Minutes asleep last night. |
+| `when` | `ReactNode` | `Last night` | When it was measured. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `nights` | `SleepWeekCardNight[]` | per state | Seven nights, oldest first. |
+| `days` | `string[]` | `T F S S M T Last night` | Labels under the bars. |

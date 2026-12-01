@@ -1,0 +1,77 @@
+---
+title: Card Methods Apart
+description: "One measure taken by different methods, each on its own lane and never joined."
+---
+
+## Demos
+
+Body fat by a clinic analyser, a home scale and a DXA scan.
+
+<ComponentPreview name="card-methods-apart-demo" />
+
+## Usage
+
+Use it when the same thing is measured in ways that do not agree, such as body fat.
+
+```tsx
+import { CardMethodsApart } from "@workspace/ui/predict/health/card-methods-apart"
+```
+
+```tsx
+<CardMethodsApart
+  state="three-methods"
+  lanes={[
+    { label: "Clinic analyser", detail: "One visit, 18 Nov", value: "21 %", readings: [0.92], newest: "filled" },
+    { label: "Home scale", value: "23 %", readings: [0.2, 0.46, 0.72, 0.98], newest: "open" },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Head** — The headline number and which method it came from.
+- **Lane** — The method, how it measures, its newest value and a track of its readings.
+- **Empty lane** — A method with no readings yet shows a short note instead of a track.
+- **Axis** — Start and end of the time the tracks cover.
+
+### Notes
+
+- The method behind the headline has the filled big dot. Another method's newest is an open ring.
+- `readings` are positions on the time axis, from 0 to 1.
+- Each track has `role="img"` and a label with its count and newest value.
+
+## Examples
+
+### Home scale only
+
+One method. The chip says the scale estimated it.
+
+<ComponentPreview name="card-methods-apart-home-scale-only" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardMethodsApart
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"three-methods" or "home-scale-only"` | `three-methods` | Which Figma state to show. |
+| `value` | `ReactNode` | per state | The big number. |
+| `unit` | `ReactNode` | per state | Next to the number. |
+| `date` | `ReactNode` | per state | Right of the head. |
+| `chip` | `ReactNode` | per state | The chip under the head. |
+| `sentence` | `ReactNode` | per state | The plain sentence. |
+| `lanes` | `CardMethodsApartLane[]` | per state | One entry per method. |
+| `axis` | `[ReactNode, ReactNode]` | `Oct, Nov` | Start and end of the time axis. |
+
+### CardMethodsApartLane
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | The method. |
+| `detail` | `ReactNode` | — | How it measures. |
+| `value` | `ReactNode` | — | The method's newest value. |
+| `empty` | `ReactNode` | — | Shown instead of a value and a track. |
+| `readings` | `number[]` | — | Positions from 0 to 1, oldest first. |
+| `newest` | `"filled" or "open"` | — | How the newest reading is drawn. |

@@ -1,0 +1,76 @@
+---
+title: Person Avatar
+description: "A person's photo, or their initial on lavender, and the icon tile that starts a row."
+---
+
+## Demos
+
+A photo, and the initial shown when there is no photo.
+
+<ComponentPreview name="person-avatar-demo" />
+
+## Usage
+
+Use `PersonAvatar` for people. Use `IconTile` for an icon or a letter at the start of a row.
+
+Import them from `@workspace/ui/predict/app/person-avatar`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import { IconTile, PersonAvatar } from "@workspace/ui/predict/app/person-avatar"
+```
+
+```tsx
+<PersonAvatar name="Rohan Shah" src="/app/avatar-rohan.png" />
+<IconTile>M</IconTile>
+```
+
+### Anatomy
+
+- **PersonAvatar** — A round avatar on ui-sdk's Avatar. Shows the photo, or the first letter of `name`.
+- **IconTile** — A 40px rounded tile with an icon or a letter.
+
+### Notes
+
+- `name` is the photo's alt text. Its first letter, upper-cased, is the fallback.
+- The fallback also shows while the photo loads and if it fails.
+- The photo is cropped to fill, aligned to the top.
+- SVGs inside `IconTile` are 20px unless they set their own size.
+
+## Examples
+
+### Sizes
+
+The four sizes, with a photo and with the fallback.
+
+<ComponentPreview name="person-avatar-sizes" />
+
+### Ring
+
+The thin dark ring the photo sits in at the top of Today.
+
+<ComponentPreview name="person-avatar-ring" />
+
+### Icon tile
+
+Letters and icons in the three tones.
+
+<ComponentPreview name="person-avatar-icon-tile" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### PersonAvatar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Full name. Required. |
+| `src` | `string` | — | The photo URL. |
+| `size` | `"sm" or "md" or "lg" or "xl"` | `md` | 32px, 40px, 60px or 72px. |
+| `ring` | `boolean` | `false` | Draw a thin ring around the avatar. |
+
+### IconTile
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"lavender" or "white" or "brand"` | `lavender` | Violet on lavender, violet on white with a shadow, or white on violet. |

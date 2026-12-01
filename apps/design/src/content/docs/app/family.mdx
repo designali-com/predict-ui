@@ -1,0 +1,104 @@
+---
+title: Family
+description: "People on the ring, their status, what each person shares and who sees what."
+---
+
+## Demos
+
+Family members on the dial ring, with the family status under them.
+
+<ComponentPreview name="family-demo" />
+
+## Usage
+
+Use these parts on the Family screens.
+
+Import them from `@workspace/ui/predict/app/family`.
+
+```tsx
+import { RingPerson, RingStatus } from "@workspace/ui/predict/app/family"
+```
+
+```tsx
+<RingPerson step={0} name="Rohan" src="/app/avatar-rohan.png" />
+<RingStatus title="No one has asked for help" description="Asha checked in 2 hours ago" />
+```
+
+### Anatomy
+
+- **RingPerson** — A 60px round photo placed on the dial ring.
+- **RingStatus** — The headline and a grey line over a soft white glow, 290px wide.
+- **FamilyRow** — A 54px row: a name or setting, its status in grey and a chevron.
+- **ShareSwitch** — A label and a switch, for one thing a person shares.
+- **ShareStrip** — The lavender note that says what the other person can see.
+- **ChangeCard** — One thing someone shared lately: a title and a grey line.
+
+### Notes
+
+- `RingPerson` is a `DialMarker` from [Body Hero](/docs/app/body-hero). It is placed for the 402px phone screen, so its parent must be positioned and as wide as the screen. Draw the ring with `DialRing` or `BodyHero`.
+- `step` moves the photo 16° along the ring per step. `0` is the top, negative steps go left.
+- `FamilyRow` and `ChangeCard` are `listitem`s. Put them in a parent with `role="list"`.
+- `ShareSwitch` is ui-sdk's Switch inside a `label`, so the whole row toggles it.
+- `ShareStrip` is a polite live region. Screen readers read it again when its text changes.
+
+## Examples
+
+### Sharing
+
+Switches that update the strip above them. The last one is disabled.
+
+<ComponentPreview name="family-sharing" />
+
+### Rows
+
+People and settings in a lavender card.
+
+<ComponentPreview name="family-rows" />
+
+### Changes
+
+What someone shared lately.
+
+<ComponentPreview name="family-changes" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### RingPerson
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` | `number` | — | Place on the ring, in steps of 16°. `0` is the top. Required. |
+| `name` | `string` | — | The person's name, used as the photo's alt text. Required. |
+| `src` | `string` | — | The photo. Required. |
+
+### RingStatus
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The 21px headline. Required. |
+| `description` | `ReactNode` | — | The grey line under it. |
+
+### FamilyRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The name or setting. Required. |
+| `status` | `ReactNode` | — | Grey text before the chevron. |
+
+### ShareSwitch
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | What is shared. Required. |
+| `checked` | `boolean` | — | On or off, when controlled. |
+| `defaultChecked` | `boolean` | — | On or off at first. |
+| `onCheckedChange` | `(checked) => void` | — | Called when the switch flips. |
+| `disabled` | `boolean` | `false` | Stop the switch from changing. |
+
+### ChangeCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | What changed. Required. `children` is the detail. |

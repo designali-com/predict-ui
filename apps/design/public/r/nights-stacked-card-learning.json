@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-stacked-card-learning",
+  "type": "registry:block",
+  "description": "Breathing rate while still learning",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-stacked-card/nights-stacked-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { NightsStackedCard } from \"@workspace/ui/predict/health/nights-stacked-card\"\n\nexport function NightsStackedCardLearning() {\n  return <NightsStackedCard state=\"still-learning\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

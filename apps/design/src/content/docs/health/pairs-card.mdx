@@ -1,0 +1,70 @@
+---
+title: Pairs Card
+description: "Readings that come as a pair, such as blood pressure, each a capsule from lower to upper."
+---
+
+## Demos
+
+Six readings this week. Morning is filled, evening is outlined.
+
+<ComponentPreview name="pairs-card-demo" />
+
+## Usage
+
+Use it for home cuff readings.
+
+Import it from `@workspace/ui/predict/health/pairs-card`.
+
+```tsx
+import { PairsCard } from "@workspace/ui/predict/health/pairs-card"
+```
+
+```tsx
+<PairsCard readings={[{ label: "Today", upper: 120, lower: 80, moment: "morning" }]} />
+```
+
+### Anatomy
+
+- **Head** — The newest reading, upper over lower.
+- **Capsules** — One a reading. The newest is solid with its numbers.
+- **Limits** — Dashed example lines, named in the legend.
+- **Action** — In `very-high`, one button replaces the chart.
+
+### Notes
+
+- The dashed lines are examples, not a diagnosis. The legend says so.
+- `very-high` uses [Predict Button](/docs/app/predict-button). Pass `onCall` and `emergencyNumber`.
+
+## Examples
+
+### One reading
+
+A first reading tells us little.
+
+<ComponentPreview name="pairs-card-one-reading" />
+
+### Very high
+
+One clear action.
+
+<ComponentPreview name="pairs-card-very-high" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### PairsCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"six-readings" or "one-reading" or "very-high"` | `six-readings` | Which design to draw. |
+| `upper` | `number` | newest reading | Upper number in the head. |
+| `lower` | `number` | newest reading | Lower number in the head. |
+| `unit` | `ReactNode` | `mmHg` | Unit after the number. |
+| `when` | `ReactNode` | per state | When it was taken. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `readings` | `PairsCardReading[]` | per state | `{ label, upper, lower, moment? }`, oldest first. |
+| `limits` | `[number, number]` | `[140, 90]` | Example limits. |
+| `emergencyNumber` | `string` | `112` | The number on the action. |
+| `onCall` | `() => void` | — | Called when the action is pressed. |

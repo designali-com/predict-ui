@@ -23,8 +23,8 @@ const columns = [
   {
     title: "Build",
     links: [
-      { name: "Components", href: "/docs/components/accordion" },
-      { name: "Blocks", href: "/blocks" },
+      { name: "Glass", href: "/docs/glass/glass-button" },
+      { name: "Screens", href: "/screens" },
       { name: "PREDICT UI", href: "/docs/ui/bio-clock" },
       { name: "Tools", href: "/docs/tools/age-calculator" },
     ],

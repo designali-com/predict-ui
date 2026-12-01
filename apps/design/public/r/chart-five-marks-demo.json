@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-five-marks-demo",
+  "type": "registry:block",
+  "description": "Five measures against their usual",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-five-marks/chart-five-marks-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChartFiveMarks } from \"@workspace/ui/predict/health/chart-five-marks\"\n\nexport function ChartFiveMarksDemo() {\n  return <ChartFiveMarks inUsual={3} fill=\"all-worn\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

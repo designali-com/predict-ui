@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "care-demo",
+  "type": "registry:block",
+  "description": "Care team card with heading and group labels",
+  "files": [
+    {
+      "path": "registry/predict/app/care/care-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardGroupLabel, CardHeading } from \"@workspace/ui/predict/app/care\"\nimport { ListGroup, ListRow } from \"@workspace/ui/predict/app/list-row\"\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\nimport { SurfaceCard } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function CareDemo() {\n  return (\n    <SurfaceCard className=\"w-[380px] max-w-full gap-2 font-app\">\n      <CardHeading title=\"Care team\" description=\"Your doctors and who can see your record.\" />\n      <CardGroupLabel>Your doctors</CardGroupLabel>\n      <ListGroup>\n        <ListRow leading={<PersonAvatar name=\"Dr. Mehta\" />} title=\"Dr. Mehta\" description=\"Family doctor\" />\n        <ListRow leading={<PersonAvatar name=\"Dr. Rao\" />} title=\"Dr. Rao\" description=\"Cardiologist\" />\n      </ListGroup>\n      <CardGroupLabel>Who can see your record</CardGroupLabel>\n      <ListGroup>\n        <ListRow leading={<PersonAvatar name=\"Asha\" />} title=\"Asha\" meta=\"Full record\" />\n      </ListGroup>\n    </SurfaceCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

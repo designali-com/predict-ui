@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pairs-card-demo",
+  "type": "registry:block",
+  "description": "Six blood pressure readings this week",
+  "files": [
+    {
+      "path": "registry/predict/health/pairs-card/pairs-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { PairsCard } from \"@workspace/ui/predict/health/pairs-card\"\n\nexport function PairsCardDemo() {\n  return <PairsCard state=\"six-readings\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

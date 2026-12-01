@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "predict-button-flat",
+  "type": "registry:block",
+  "description": "Without glass",
+  "files": [
+    {
+      "path": "registry/predict/app/predict-button/predict-button-flat.tsx",
+      "content": "\"use client\"\n\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function PredictButtonFlat() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 font-app\">\n      <PredictButton glass={false}>Primary</PredictButton>\n      <PredictButton glass={false} variant=\"soft\">Soft</PredictButton>\n      <PredictButton disabled>Disabled</PredictButton>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

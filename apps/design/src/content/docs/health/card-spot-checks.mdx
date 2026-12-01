@@ -1,0 +1,70 @@
+---
+title: Card Spot Checks
+description: "Readings taken now and then, one row per place they were taken, on one scale."
+---
+
+## Demos
+
+Temperature by mouth, armpit and ear.
+
+<ComponentPreview name="card-spot-checks-demo" />
+
+## Usage
+
+Use it for checks taken by hand, such as temperature or a watch's blood oxygen check.
+
+```tsx
+import { CardSpotChecks } from "@workspace/ui/predict/health/card-spot-checks"
+```
+
+```tsx
+<CardSpotChecks
+  sites={[
+    { label: "Mouth", readings: [36.6, 36.8, 36.7], newest: 2 },
+    { label: "Ear", readings: [36.9] },
+  ]}
+  scale={[35.5, 37.5]}
+  axis={["35.5", "37.5 °C"]}
+/>
+```
+
+### Anatomy
+
+- **Head** — The newest reading, its unit and when.
+- **Chip** — Says the reading is an estimate, when it is.
+- **Row** — Where it was taken, a track, and a dot per reading.
+- **Newest** — The big dot.
+- **Axis** — The low and high end of the scale.
+
+### Notes
+
+- Each place reads differently, so each gets its own row.
+- Leave out `label` for a single row. The track then spans the card.
+- The plot has `role="img"` and a label listing every row.
+
+## Examples
+
+### Single checks
+
+One row of watch spot checks.
+
+<ComponentPreview name="card-spot-checks-single-checks" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardSpotChecks
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"by-site" or "single-checks"` | `by-site` | Which Figma state to show. |
+| `value` | `ReactNode` | per state | The big number. |
+| `unit` | `ReactNode` | per state | Next to the number. |
+| `date` | `ReactNode` | per state | Right of the head. |
+| `chip` | `ReactNode` | per state | The chip under the head. |
+| `sentence` | `ReactNode` | per state | The plain sentence. |
+| `sites` | `{ label?, readings, newest? }[]` | per state | One row per place. `newest` is an index in `readings`. |
+| `scale` | `[min, max]` | per state | Values at the ends of the tracks. |
+| `axis` | `[ReactNode, ReactNode]` | per state | Labels at the ends of the scale. |
+| `chartLabel` | `string` | — | Screen reader summary of the plot. |

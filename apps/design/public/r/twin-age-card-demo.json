@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "twin-age-card-demo",
+  "type": "registry:block",
+  "description": "Biological age with the age bar",
+  "files": [
+    {
+      "path": "registry/predict/health/twin-age-card/twin-age-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { TwinAgeCard } from \"@workspace/ui/predict/health/twin-age-card\"\n\nexport function TwinAgeCardDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <TwinAgeCard state=\"age-with-gap\" biologicalAge={41} calendarAge={38} date=\"12 Nov\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-nights-gaps",
+  "type": "registry:block",
+  "description": "Nights chart with missed and unsynced nights",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-nights/chart-nights-gaps.tsx",
+      "content": "\"use client\"\n\nimport { ChartNights } from \"@workspace/ui/predict/health/chart-nights\"\n\nexport function ChartNightsGaps() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartNights range={7} fill=\"missed-nights\" />\n      <ChartNights range={30} fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

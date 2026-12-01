@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "care-detail-card",
+  "type": "registry:block",
+  "description": "Lavender detail cards",
+  "files": [
+    {
+      "path": "registry/predict/app/care/care-detail-card.tsx",
+      "content": "\"use client\"\n\nimport { DetailCard, DetailCardAction, DetailCardText } from \"@workspace/ui/predict/app/care\"\n\nexport function CareDetailCard() {\n  return (\n    <div className=\"flex w-[358px] max-w-full flex-col gap-3 font-app\">\n      <DetailCard title=\"Thu, 3 Dec\" action={<DetailCardAction>Change</DetailCardAction>}>\n        <DetailCardText>10:30 with Dr. Mehta</DetailCardText>\n        <DetailCardText>Clinic on MG Road</DetailCardText>\n      </DetailCard>\n      <DetailCard title=\"Allergies\">\n        <DetailCardText>None recorded.</DetailCardText>\n      </DetailCard>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Drag the thumb to the end, or focus it and press End.
 
 ## Usage
 
-Use it for an action that should not happen by accident, such as a payment or a deletion. For an everyday confirmation, use an [Alert Dialog](/docs/components/alert-dialog).
+Use it for an action that should not happen by accident, such as a payment or a deletion. For an everyday confirmation, use a dialog.
 
 Import it from `@workspace/ui/components/liquid-glass/glass-slide-to-confirm`.
 
@@ -31,13 +31,17 @@ import { GlassSlideToConfirm } from "@workspace/ui/components/liquid-glass/glass
 
 ### Anatomy
 
-- **GlassSlideToConfirm** — The track, the thumb, and the status text.
+- **GlassSlideToConfirm** — The track, the fill, the thumb, and the status text. It fills the width of its parent.
 
 ### Notes
 
 - Write the instruction as "Slide to…". It is also the name of the slider.
-- Arrow keys move the thumb, End confirms, Home returns, and holding Space or Enter glides it to the end.
-- If `onConfirm` throws, the thumb springs back and `errorLabel` replaces the instruction.
+- Let go before `threshold` and the thumb springs back.
+- While `onConfirm` runs, the track draws in to a ring with a spinner. On success the thumb turns into a check.
+- If `onConfirm` throws or rejects, the thumb springs back and `errorLabel` replaces the instruction.
+- Arrow keys move the thumb in tenths, End confirms, Home returns, and holding Space or Enter glides it to the end.
+- The root has `data-state` set to `idle`, `pending`, or `success`.
+- Without WebGL2, or with reduced motion, the thumb is a plain white disc.
 
 ## Examples
 
@@ -61,8 +65,6 @@ No fill, a custom icon, and a destructive success colour.
 
 ## Props
 
-These are the props you set most often.
-
 ### GlassSlideToConfirm
 
 | Prop | Type | Default | Description |
@@ -79,6 +81,6 @@ These are the props you set most often.
 | `icon` | `ReactNode` | a chevron | Idle icon in the thumb. |
 | `size` | `"sm", "md", "lg", or "xl"` | `md` | Size of the track. |
 | `fill` | `boolean` | `true` | Pull a coloured fill behind the thumb. |
-| `fillClassName` | `string` | `bg-[#3291FF] text-white` | Colours of the fill. |
+| `fillClassName` | `string` | `bg-[#3291FF] text-white` | Colours of the fill and the success. |
 | `mirror` | `boolean` | `false` | The held thumb mirrors the page around the track. |
 | `disabled` | `boolean` | `false` | Blocks input and dims the track. |

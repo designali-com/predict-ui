@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-learning",
+  "type": "registry:block",
+  "description": "Change from zero while the usual is learning",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero/change-from-zero-learning.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZero } from \"@workspace/ui/predict/health/change-from-zero\"\n\nexport function ChangeFromZeroLearning() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChangeFromZero range={7} fill=\"learning\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

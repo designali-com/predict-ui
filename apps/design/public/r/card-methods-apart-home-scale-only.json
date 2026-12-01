@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-methods-apart-home-scale-only",
+  "type": "registry:block",
+  "description": "Methods apart card with the home scale only",
+  "files": [
+    {
+      "path": "registry/predict/health/card-methods-apart/card-methods-apart-home-scale-only.tsx",
+      "content": "\"use client\"\n\nimport { CardMethodsApart } from \"@workspace/ui/predict/health/card-methods-apart\"\n\nexport function CardMethodsApartHomeScaleOnly() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMethodsApart state=\"home-scale-only\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

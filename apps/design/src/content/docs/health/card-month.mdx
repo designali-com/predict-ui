@@ -1,0 +1,117 @@
+---
+title: Card Month
+description: "The last 28 nights or days of one measure, in the form that suits it."
+---
+
+## Demos
+
+Nights of resting heart rate on your usual band.
+
+<ComponentPreview name="card-month-demo" />
+
+## Usage
+
+Use it for the month view of a wearable metric. Pick the `form` that fits the measure.
+
+```tsx
+import { CardMonth } from "@workspace/ui/predict/health/card-month"
+```
+
+```tsx
+<CardMonth form="nights" values={nights} usual={[55, 62]} />
+```
+
+### Anatomy
+
+- **Head** — The newest value, its unit and when.
+- **Chip** — Shown when there is something to know first, such as an estimate.
+- **Sentence** — One plain line about the month.
+- **Plot** — 28 marks, oldest at the left. The newest is the darkest mark, at the right.
+- **Ends** — The start label and the end label under the plot.
+- **Legend** — Only on `pairs`: morning, evening and the example limits.
+
+### Notes
+
+- `nights` draws the usual band with dashed edges. A night without a reading is an open dot under it.
+- `nights-device-changed` puts a post at `changeIndex`. Nights before it fade and are not compared.
+- `nights-no-usual` has grid lines instead of a band, while there is no usual range yet.
+- `sleep` draws one bar per night, from falling asleep to waking.
+- `change-from-zero` draws stems from a zero line, such as wrist temperature against a baseline.
+- `stream-by-day` draws each day's low to high, with a tick at the average.
+- `day-totals` draws one bar per day, such as steps.
+- `pairs` draws blood pressure. Filled bars are morning, outlined bars are evening.
+- Each plot has `role="img"` and a summary label. Pass `chartLabel` to replace it.
+
+## Examples
+
+### Nights, device changed
+
+A new watch since 4 Nov. The usual starts again.
+
+<ComponentPreview name="card-month-device-changed" />
+
+### Nights, no usual
+
+Blood oxygen estimated by the watch, with no usual range.
+
+<ComponentPreview name="card-month-no-usual" />
+
+### Sleep
+
+Bedtime to waking for each night.
+
+<ComponentPreview name="card-month-sleep" />
+
+### Change from zero
+
+Wrist temperature against the watch's own baseline.
+
+<ComponentPreview name="card-month-change-from-zero" />
+
+### Stream by day
+
+Heart rate, each day's low to high with its average.
+
+<ComponentPreview name="card-month-stream-by-day" />
+
+### Day totals
+
+Steps per day.
+
+<ComponentPreview name="card-month-day-totals" />
+
+### Pairs
+
+Blood pressure from a home cuff, morning and evening.
+
+<ComponentPreview name="card-month-pairs" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardMonth
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"nights" or "nights-device-changed" or "nights-no-usual" or "sleep" or "change-from-zero" or "stream-by-day" or "day-totals" or "pairs"` | `nights` | Which Figma form to show. Sets the default text and data. |
+| `value` | `ReactNode` | per form | The big number. |
+| `unit` | `ReactNode` | per form | Next to the number. |
+| `date` | `ReactNode` | per form | Right of the head. |
+| `chip` | `ReactNode` | per form | The chip under the head. |
+| `sentence` | `ReactNode` | per form | The plain sentence. |
+| `values` | `(number or null)[]` | example data | One per night or day, oldest first. `null` is a missed night. |
+| `usual` | `[low, high]` | `[55, 62]` | The usual band on the nights forms. |
+| `changeIndex` | `number` | `7` | First night on the new device. |
+| `devices` | `[ReactNode, ReactNode]` | `Garmin, Apple Watch` | Either side of the post. |
+| `nights` | `{ asleep, woke }[]` | example nights | `sleep`: minutes after 22:00. |
+| `days` | `{ low, high, average }[]` | example days | `stream-by-day`. |
+| `pairs` | `{ day, systolic, diastolic, moment }[]` | example readings | `pairs`. `day` is 0 to 27. |
+| `limits` | `[systolic, diastolic]` | `[140, 90]` | `pairs`: dashed example limits. |
+| `ticks` | `[ReactNode, ReactNode, ReactNode]` | per form | Scale labels, top to bottom. |
+| `scale` | `[min, max]` | per form | Scale low and high. |
+| `startLabel` | `ReactNode` | per form | Under the plot, left. |
+| `endLabel` | `ReactNode` | per form | Under the plot, right. |
+| `changeLabel` | `ReactNode` | `4 Nov` | Under the post. |
+| `caption` | `ReactNode` | per form | Caption at the top of the plot. |
+| `chartLabel` | `string` | — | Screen reader summary of the plot. |

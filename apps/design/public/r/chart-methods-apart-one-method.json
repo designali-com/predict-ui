@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-methods-apart-one-method",
+  "type": "registry:block",
+  "description": "Methods apart with one method",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-methods-apart/chart-methods-apart-one-method.tsx",
+      "content": "\"use client\"\n\nimport { ChartMethodsApart } from \"@workspace/ui/predict/health/chart-methods-apart\"\n\nexport function ChartMethodsApartOneMethod() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartMethodsApart form=\"total\" fill=\"one-method\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

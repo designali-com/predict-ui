@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-card-demo",
+  "type": "registry:block",
+  "description": "Wrist temperature as change from the baseline",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero-card/change-from-zero-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZeroCard } from \"@workspace/ui/predict/health/change-from-zero-card\"\n\nexport function ChangeFromZeroCardDemo() {\n  return <ChangeFromZeroCard state=\"usual\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

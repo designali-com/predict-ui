@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-sensor-day-demo",
+  "type": "registry:block",
+  "description": "Sensor line from midnight to now",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-sensor-day/chart-sensor-day-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChartSensorDay } from \"@workspace/ui/predict/health/chart-sensor-day\"\n\nexport function ChartSensorDayDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSensorDay  />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface-card-sizes",
+  "type": "registry:block",
+  "description": "Radius and padding",
+  "files": [
+    {
+      "path": "registry/predict/app/surface-card/surface-card-sizes.tsx",
+      "content": "\"use client\"\n\nimport { SurfaceCard, SurfaceCardDescription, SurfaceCardTitle } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function SurfaceCardSizes() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-4 font-app\">\n      <SurfaceCard radius=\"lg\" padding=\"lg\" className=\"gap-1\">\n        <SurfaceCardTitle size=\"sm\">radius lg, padding lg</SurfaceCardTitle>\n        <SurfaceCardDescription>40px corners, 24px padding.</SurfaceCardDescription>\n      </SurfaceCard>\n      <SurfaceCard radius=\"md\" padding=\"md\" className=\"gap-1\">\n        <SurfaceCardTitle size=\"sm\">radius md, padding md</SurfaceCardTitle>\n        <SurfaceCardDescription>24px corners, 20px padding.</SurfaceCardDescription>\n      </SurfaceCard>\n      <SurfaceCard radius=\"sm\" padding=\"sm\" className=\"gap-1\">\n        <SurfaceCardTitle size=\"sm\">radius sm, padding sm</SurfaceCardTitle>\n        <SurfaceCardDescription>16px corners, 16px padding.</SurfaceCardDescription>\n      </SurfaceCard>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

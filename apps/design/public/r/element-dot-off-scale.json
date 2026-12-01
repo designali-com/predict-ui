@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-dot-off-scale",
+  "type": "registry:block",
+  "description": "Off-scale marks above and below",
+  "files": [
+    {
+      "path": "registry/predict/health/element-dot/element-dot-off-scale.tsx",
+      "content": "\"use client\"\n\nimport { ElementDot } from \"@workspace/ui/predict/health/element-dot\"\n\nexport function ElementDotOffScale() {\n  return (\n    <div className=\"flex items-center gap-8\">\n      <ElementDot kind=\"off-scale\" value=\"88%\" aria-label=\"88%, below the chart's scale, Tue 24 Nov\" />\n      <ElementDot kind=\"off-scale-above\" value=\"104 bpm\" aria-label=\"104 bpm, above the chart's scale, Wed 25 Nov\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

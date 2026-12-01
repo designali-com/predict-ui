@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-page-section-label",
+  "type": "registry:block",
+  "description": "Section label and link",
+  "files": [
+    {
+      "path": "registry/predict/app/app-page/app-page-section-label.tsx",
+      "content": "\"use client\"\n\nimport { SectionLabel, TextLink } from \"@workspace/ui/predict/app/app-page\"\n\nexport function AppPageSectionLabel() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-6 font-app\">\n      <SectionLabel>Heart</SectionLabel>\n      <SectionLabel action=\"See all\">Needs review, 3</SectionLabel>\n      <TextLink>Lost access to this number?</TextLink>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

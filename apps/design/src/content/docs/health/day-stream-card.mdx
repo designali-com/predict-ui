@@ -1,0 +1,59 @@
+---
+title: Day Stream Card
+description: "Heart rate through one day, hour by hour, from low to high."
+---
+
+## Demos
+
+Each hour is a capsule from low to high. The notch is the average.
+
+<ComponentPreview name="day-stream-card-demo" />
+
+## Usage
+
+Use it for a measure the watch takes all day.
+
+Import it from `@workspace/ui/predict/health/day-stream-card`.
+
+```tsx
+import { DayStreamCard } from "@workspace/ui/predict/health/day-stream-card"
+```
+
+```tsx
+<DayStreamCard value={72} hours={hours} />
+```
+
+### Anatomy
+
+- **Head** — The day's average.
+- **Capsules** — 24 hours from midnight.
+- **Scale** — Three lines with their values.
+
+### Notes
+
+- `null` in `hours` is an hour the watch was off. It draws a small dotted ring.
+- Say in `text` how many hours are missing. The average covers only the rest.
+
+## Examples
+
+### Watch off for part
+
+Five hours with the watch off.
+
+<ComponentPreview name="day-stream-card-watch-off" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### DayStreamCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"full-day" or "watch-off-for-part"` | `full-day` | Which design to draw. |
+| `value` | `number` | `72` | The day's average. |
+| `unit` | `ReactNode` | `bpm, average` | Unit after the number. |
+| `when` | `ReactNode` | `Yesterday` | Which day. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `hours` | `DayStreamCardHour[]` | per state | 24 hours of `{ low, high, average }` or `null`. |
+| `scale` | `[number, number]` | `[40, 140]` | Scale, low to high. |

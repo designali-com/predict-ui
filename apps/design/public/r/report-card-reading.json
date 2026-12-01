@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-card-reading",
+  "type": "registry:block",
+  "description": "Blood report while its pages are read",
+  "files": [
+    {
+      "path": "registry/predict/health/report-card/report-card-reading.tsx",
+      "content": "\"use client\"\n\nimport { ReportCard } from \"@workspace/ui/predict/health/report-card\"\n\nexport function ReportCardReadingDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <ReportCard state=\"reading\" progress={0.5} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

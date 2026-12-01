@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-hero-people",
+  "type": "registry:block",
+  "description": "Body hero with people on the ring",
+  "files": [
+    {
+      "path": "registry/predict/app/body-hero/body-hero-people.tsx",
+      "content": "\"use client\"\n\nimport { BodyHero, DialMarker, Greeting } from \"@workspace/ui/predict/app/body-hero\"\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\n\nconst people = [\n  { name: \"Asha\", step: -2 },\n  { name: \"Rohan\", step: 0, src: \"/app/avatar-rohan.png\" },\n  { name: \"Meera\", step: 2 },\n]\n\nexport function BodyHeroPeople() {\n  return (\n    <div className=\"relative h-[420px] w-[402px] overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10\">\n      <BodyHero\n        notch={false}\n        dial={people.map((person) => (\n          <DialMarker key={person.name} step={person.step} tilt={false}>\n            <PersonAvatar name={person.name} src={person.src} size={person.step === 0 ? \"lg\" : \"md\"} />\n          </DialMarker>\n        ))}\n      />\n      <Greeting greeting=\"Your family,\" name=\"3 people\" avatar={<PersonAvatar name=\"Rohan\" size=\"lg\" />} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

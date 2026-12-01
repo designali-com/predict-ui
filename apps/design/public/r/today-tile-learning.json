@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-tile-learning",
+  "type": "registry:block",
+  "description": "Every Today tile form while learning",
+  "files": [
+    {
+      "path": "registry/predict/health/today-tile/today-tile-learning.tsx",
+      "content": "\"use client\"\n\nimport { TodayTile, type TodayTileForm } from \"@workspace/ui/predict/health/today-tile\"\n\nconst forms: TodayTileForm[] = [\"nights\", \"spot\", \"sleep\", \"totals\", \"estimate\", \"pair\", \"trend\", \"change\"]\n\nexport function TodayTileLearning() {\n  return (\n    <div className=\"grid w-full max-w-[372px] grid-cols-2 justify-items-center gap-3\">\n      {forms.map((form) => (\n        <TodayTile key={form} form={form} state=\"learning\" nightsSoFar={5} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

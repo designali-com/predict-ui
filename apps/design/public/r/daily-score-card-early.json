@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-score-card-early",
+  "type": "registry:block",
+  "description": "Early score from fewer nights",
+  "files": [
+    {
+      "path": "registry/predict/health/daily-score-card/daily-score-card-early.tsx",
+      "content": "\"use client\"\n\nimport { DailyScoreCard } from \"@workspace/ui/predict/health/daily-score-card\"\n\nexport function DailyScoreCardEarly() {\n  return <DailyScoreCard state=\"early-score\" score={60} earlyNights={10} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

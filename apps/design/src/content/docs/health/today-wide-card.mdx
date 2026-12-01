@@ -1,0 +1,82 @@
+---
+title: Today Wide Card
+description: "The full-width card at the top of Today: last night, or the Daily score."
+---
+
+## Demos
+
+Last night, with four of five measures inside the usual.
+
+<ComponentPreview name="today-wide-card-demo" />
+
+## Usage
+
+Use it once, at the top of Today. Pick the `content` from what the night gave you.
+
+Import it from `@workspace/ui/predict/health/today-wide-card`.
+
+```tsx
+import { TodayWideCard } from "@workspace/ui/predict/health/today-wide-card"
+```
+
+```tsx
+<TodayWideCard content="five-marks" date="Sun 22 Nov" onAction={openLastNight} />
+```
+
+### Anatomy
+
+- **Header** — The title and the date.
+- **Score** — On the score contents: the number, 56px, with words beside it.
+- **Summary and note** — One plain line, and a quieter second line.
+- **Chart** — [Chart Five Marks](/docs/health/chart-five-marks) for the five measures, or [Chart Marks](/docs/health/chart-marks) while learning.
+- **Action** — A white glass [Health Button](/docs/health/health-button), full width.
+
+### Notes
+
+- The card is 382 wide on lavender G2 glass, drawn with [Glass Card](/docs/glass/glass-card).
+- Not worn has no button. There is nothing to open.
+- Not synced marks Sleep as "Not in yet" with an empty capsule.
+- Pass `onPartSelect` to make each of the five measures a button.
+- The Daily score is your own scale. Never compare it between people.
+
+## Examples
+
+### Learning
+
+Five of 14 nights recorded.
+
+<ComponentPreview name="today-wide-card-learning" />
+
+### Scores
+
+The Daily score, and the early score while it settles.
+
+<ComponentPreview name="today-wide-card-score" />
+
+### Missing readings
+
+Partial, not synced and not worn.
+
+<ComponentPreview name="today-wide-card-missing" />
+
+## Props
+
+Unlisted props pass through to the card.
+
+### TodayWideCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `"five-marks" or "learning" or "partial" or "not-worn" or "daily-score" or "early-score" or "not-synced"` | `five-marks` | What the card shows. Sets the copy and chart. |
+| `title` | `ReactNode` | by content | "Last night", "Daily score" or "Early score". |
+| `date` | `ReactNode` | `Sun 22 Nov` | The date in the header. |
+| `summary` | `ReactNode` | by content | The first line. |
+| `note` | `ReactNode` | by content | A quieter second line. |
+| `score` | `number` | by content | The score, on the score contents. |
+| `scoreCaption` | `ReactNode` | by content | Words beside the score. |
+| `parts` | `TodayWidePart[]` | by content | The five measures: `label`, `state` and an optional `status`. |
+| `nightsSoFar` | `number` | by content | Nights so far, on `learning` and `early-score`. |
+| `nightsNeeded` | `number` | `14` | Nights needed. |
+| `actionLabel` | `ReactNode` | by content | The button label. |
+| `onAction` | `() => void` | — | Runs when the button is pressed. |
+| `onPartSelect` | `(part, index) => void` | — | Makes each measure a button. |

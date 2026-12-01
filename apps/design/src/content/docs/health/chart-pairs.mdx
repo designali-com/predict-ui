@@ -1,0 +1,86 @@
+---
+title: Chart Pairs
+description: "Readings that come as a pair, such as blood pressure. Each reading is a capsule from the lower value to the upper one."
+---
+
+## Demos
+
+Blood pressure over 7, 30 or 90 days. The glass range control switches the range.
+
+<ComponentPreview name="chart-pairs-demo" />
+
+## Usage
+
+Use it for paired readings. At 90 days pass one capsule per week, from that week's lowest lower value to its highest upper value.
+
+Import it from `@workspace/ui/predict/health/chart-pairs`.
+
+```tsx
+import { ChartPairs } from "@workspace/ui/predict/health/chart-pairs"
+```
+
+```tsx
+<ChartPairs
+  range={7}
+  readings={[
+    { day: 0, high: 121, low: 77 },
+    { day: 3, high: 129, low: 80 },
+    { day: 6, high: 128, low: 82 },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Scale** — "200" and "40 mmHg" on the left.
+- **Capsules** — 10px wide at 7 days, 6px at 30 and 90.
+- **Newest** — Its capsule has a 1.5px ring in the secondary colour.
+- **Very high** — The newest capsule in the severity colour with a 2px ink outline, and its label above, number first.
+- **Limit row** — A 16px dashed key and its text above the scale.
+
+### Notes
+
+- The plot runs from x 56 to 330 by date. `y` is 24 at the top of the scale and 116 at the bottom.
+- A very high reading at 90 days stays its own capsule, after the weeks.
+- The limit row is never a line at a value, so it cannot read as a threshold. Keep it off shipped screens until the server sends the clinician's value.
+- The severity colour comes from `--status-severe`; the label uses `--danger`.
+
+## Examples
+
+### Named limit
+
+The placeholder row for the limit a clinician sets.
+
+<ComponentPreview name="chart-pairs-named-limit" />
+
+### Very high reading
+
+The newest reading is very high. Its label leads with the numbers.
+
+<ComponentPreview name="chart-pairs-very-high" />
+
+### Few readings
+
+Three readings so far. The state line gives the count.
+
+<ComponentPreview name="chart-pairs-few-readings" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartPairs
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | Days the chart covers. |
+| `fill` | `"filled" or "named-limit" or "very-high" or "few-readings"` | `filled` | Which state to draw. |
+| `readings` | `{ day, high, low }[]` | example data | Oldest first. The last one is the newest. |
+| `unit` | `string` | `mmHg` | The unit label. |
+| `scale` | `[number, number]` | `[40, 200]` | Values at the bottom and top. |
+| `startLabel` | `ReactNode` | by range | First date under the plot. |
+| `endLabel` | `ReactNode` | by range | Last date under the plot. |
+| `severeLabel` | `ReactNode` | built from the reading | Label over a very high reading. |
+| `limitLabel` | `ReactNode` | `Limit your clinician sets (not set yet)` | Text of the limit row. |
+| `note` | `ReactNode` | built from the count | The state line on `few-readings`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-control-menu-open",
+  "type": "registry:block",
+  "description": "Range control with its menu open",
+  "files": [
+    {
+      "path": "registry/predict/health/range-control/range-control-menu-open.tsx",
+      "content": "\"use client\"\n\nimport { RangeControl } from \"@workspace/ui/predict/health/range-control\"\n\nexport function RangeControlMenuOpen() {\n  return <RangeControl fit=\"menu-open\" defaultSelected={7} aria-label=\"Chart range\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+---
+title: Wearable Metric Row
+description: "A lavender metric row with a small violet glyph that sketches the measure's chart."
+---
+
+## Demos
+
+Resting heart rate, inside your usual so far.
+
+<ComponentPreview name="wearable-metric-row-demo" />
+
+## Usage
+
+Use it in the metrics list of the Wearable metrics flow. Stack rows with a 1px gap in a rounded group.
+
+Import it from `@workspace/ui/predict/health/wearable-metric-row`.
+
+```tsx
+import { WearableMetricRow } from "@workspace/ui/predict/health/wearable-metric-row"
+```
+
+```tsx
+<WearableMetricRow glyph="totals" name="Steps" caption="Yesterday" value="8,420" onClick={openSteps} />
+```
+
+### Anatomy
+
+- **Glyph** — 56 by 36, in brand violet. Most come from the app kit's metric glyphs.
+- **Words** — The name, and one line about it.
+- **Reading** — The value and its unit.
+- **Chevron** — The row opens the metric.
+
+### Notes
+
+- The row is 60px high and one button.
+- Nights outside puts the newest dot above the band.
+- Learning draws two rows of nights. No reading draws dashed rings and says "No reading".
+- Pass `chart` to use your own 56 by 36 glyph.
+
+## Examples
+
+### Every glyph
+
+<ComponentPreview name="wearable-metric-row-all" />
+
+### Learning and no reading
+
+<ComponentPreview name="wearable-metric-row-states" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### WearableMetricRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glyph` | `"nights" or "nights-outside" or "night-length" or "stacked" or "change" or "stream" or "totals" or "estimate" or "pair" or "moments" or "trend" or "spot" or "methods" or "learning" or "no-reading"` | `nights` | The glyph. Sets the sample copy. |
+| `name` | `ReactNode` | by glyph | The measure's name. |
+| `caption` | `ReactNode` | by glyph | The line under the name. |
+| `value` | `ReactNode` | by glyph | The reading. |
+| `unit` | `ReactNode` | by glyph | The unit. |
+| `chart` | `ReactNode` | — | Your own glyph. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-methods-apart-learning",
+  "type": "registry:block",
+  "description": "Methods apart while it is learning",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-methods-apart/chart-methods-apart-learning.tsx",
+      "content": "\"use client\"\n\nimport { ChartMethodsApart } from \"@workspace/ui/predict/health/chart-methods-apart\"\n\nexport function ChartMethodsApartLearning() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartMethodsApart form=\"total\" fill=\"learning\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

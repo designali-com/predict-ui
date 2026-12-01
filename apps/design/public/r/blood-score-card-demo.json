@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blood-score-card-demo",
+  "type": "registry:block",
+  "description": "Blood score with eight parts",
+  "files": [
+    {
+      "path": "registry/predict/health/blood-score-card/blood-score-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { BloodScoreCard } from \"@workspace/ui/predict/health/blood-score-card\"\n\nexport function BloodScoreCardDemo() {\n  return <BloodScoreCard state=\"scored\" score={68} date=\"12 Nov\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

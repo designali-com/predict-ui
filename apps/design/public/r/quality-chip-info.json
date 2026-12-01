@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quality-chip-info",
+  "type": "registry:block",
+  "description": "Quality chips for information",
+  "files": [
+    {
+      "path": "registry/predict/health/quality-chip/quality-chip-info.tsx",
+      "content": "\"use client\"\n\nimport { QualityChip } from \"@workspace/ui/predict/health/quality-chip\"\n\nexport function QualityChipInfo() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <QualityChip kind=\"immature_baseline\" />\n      <QualityChip kind=\"device_switch\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

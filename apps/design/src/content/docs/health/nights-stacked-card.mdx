@@ -1,0 +1,62 @@
+---
+title: Nights Stacked Card
+description: "A whole-number measure, such as breathing rate, with one dot stacked per night."
+---
+
+## Demos
+
+The tallest column is the most common night. Last night is the solid dot on top.
+
+<ComponentPreview name="nights-stacked-card-demo" />
+
+## Usage
+
+Use it for measures that come in whole numbers and change little.
+
+Import it from `@workspace/ui/predict/health/nights-stacked-card`.
+
+```tsx
+import { NightsStackedCard } from "@workspace/ui/predict/health/nights-stacked-card"
+```
+
+```tsx
+<NightsStackedCard nights={[14, 13, 14, 15, 14]} usual={[13, 15]} />
+```
+
+### Anatomy
+
+- **Head** — Last night's value.
+- **Columns** — One dot per night over its value.
+- **Band** — Your usual so far, dashed.
+
+### Notes
+
+- The last value in `nights` is last night.
+- Values are rounded to the nearest whole number.
+- The band shows only in `usual-so-far`.
+
+## Examples
+
+### Still learning
+
+Six nights, no band yet.
+
+<ComponentPreview name="nights-stacked-card-learning" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### NightsStackedCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"usual-so-far" or "still-learning"` | `usual-so-far` | Which design to draw. |
+| `value` | `number` | last night | The number in the head. |
+| `unit` | `ReactNode` | `breaths a minute` | Unit after the number. |
+| `when` | `ReactNode` | `Last night` | When it was measured. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `nights` | `number[]` | per state | Every night, oldest first. |
+| `axis` | `[number, number]` | `[11, 17]` | Values along the axis. |
+| `usual` | `[number, number]` | `[13, 15]` | Your usual so far. |

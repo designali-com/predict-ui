@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-story-row-demo",
+  "type": "registry:block",
+  "description": "Source story row",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-story-row/wearable-story-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { WearableStoryRow } from \"@workspace/ui/predict/health/wearable-story-row\"\n\nexport function WearableStoryRowDemo() {\n  return <WearableStoryRow kind=\"source\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

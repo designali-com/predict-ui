@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-card-phone-and-watch",
+  "type": "registry:block",
+  "description": "Phone and watch counted once",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals-card/day-totals-card-phone-and-watch.tsx",
+      "content": "\"use client\"\n\nimport { DayTotalsCard } from \"@workspace/ui/predict/health/day-totals-card\"\n\nexport function DayTotalsCardPhoneAndWatch() {\n  return <DayTotalsCard state=\"phone-and-watch\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

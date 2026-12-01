@@ -1,0 +1,81 @@
+---
+title: Source Sheet
+description: "The sheet a source row opens: how sure we are, devices, a new device, or a reading to leave out."
+---
+
+## Demos
+
+How sure are we, with the usual under it.
+
+<ComponentPreview name="source-sheet-demo" />
+
+## Usage
+
+Put it inside your sheet or drawer. It draws the panel, not the overlay.
+
+Import it from `@workspace/ui/predict/health/source-sheet`.
+
+```tsx
+import { SourceSheet } from "@workspace/ui/predict/health/source-sheet"
+```
+
+```tsx
+<SourceSheet kind="fix-reading" onKeep={close} onAction={leaveOut} />
+```
+
+### Anatomy
+
+- **Grabber** — 40 by 5, at the top.
+- **Title** — 20px. It names the sheet.
+- **Description** — One short paragraph.
+- **Chart** — On `compare-devices`: two lanes, the device in your numbers in ink.
+- **Actions** — A filled button for real actions, and an underlined Close.
+
+### Notes
+
+- The sheet is 402 wide with 34px top corners, on G3 glass drawn with [Glass Card](/docs/glass/glass-card).
+- Close is a ghost [Health Button](/docs/health/health-button). Filled buttons are kept for real actions.
+- Fix a reading has no Close. Keep it and Leave this reading out are the two choices.
+- The usual line and the description are server fields. Pass them in.
+
+## Examples
+
+### Compare devices
+
+Two devices measured the same night.
+
+<ComponentPreview name="source-sheet-compare" />
+
+### Device changed
+
+The usual restarts after a new device.
+
+<ComponentPreview name="source-sheet-device-changed" />
+
+### Fix a reading
+
+Leave one reading out of the chart.
+
+<ComponentPreview name="source-sheet-fix-reading" />
+
+## Props
+
+Unlisted props pass through to the `section`.
+
+### SourceSheet
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"how-sure" or "compare-devices" or "device-changed" or "fix-reading"` | `how-sure` | Which sheet. Sets the copy and buttons. |
+| `title` | `ReactNode` | by kind | The title. |
+| `description` | `ReactNode` | by kind | The paragraph. |
+| `usual` | `ReactNode` | sample | The usual line, on `how-sure`. |
+| `lanes` | `[SourceSheetLane, SourceSheetLane]` | sample | Two devices: `device`, `reading` and seven `values`. The first is in your numbers. |
+| `startLabel` | `ReactNode` | `Mon 16` | Left date under the lanes. |
+| `endLabel` | `ReactNode` | `Sun 22 Nov` | Right date under the lanes. |
+| `actionLabel` | `ReactNode` | by kind | The filled action. |
+| `onAction` | `() => void` | — | Runs on the filled action. |
+| `keepLabel` | `ReactNode` | `Keep it` | The second choice, on `fix-reading`. |
+| `onKeep` | `() => void` | — | Runs on Keep it. |
+| `closeLabel` | `ReactNode` | `Close` | The ghost button. |
+| `onClose` | `() => void` | — | Runs on Close. |

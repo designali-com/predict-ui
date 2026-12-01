@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-stacked-not-synced",
+  "type": "registry:block",
+  "description": "Nights stacked with nights not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-stacked/nights-stacked-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { NightsStacked } from \"@workspace/ui/predict/health/nights-stacked\"\n\nexport function NightsStackedNotSynced() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <NightsStacked range={7} fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

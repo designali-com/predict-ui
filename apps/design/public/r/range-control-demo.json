@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-control-demo",
+  "type": "registry:block",
+  "description": "Range control as a full track",
+  "files": [
+    {
+      "path": "registry/predict/health/range-control/range-control-demo.tsx",
+      "content": "\"use client\"\n\nimport { RangeControl } from \"@workspace/ui/predict/health/range-control\"\n\nexport function RangeControlDemo() {\n  return <RangeControl defaultSelected={7} aria-label=\"Chart range\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

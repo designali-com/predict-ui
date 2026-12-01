@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-today-tile-demo",
+  "type": "registry:block",
+  "description": "Resting heart tile",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-today-tile/wearable-today-tile-demo.tsx",
+      "content": "\"use client\"\n\nimport { WearableTodayTile } from \"@workspace/ui/predict/health/wearable-today-tile\"\n\nexport function WearableTodayTileDemo() {\n  return <WearableTodayTile tile=\"resting-heart-rate\" onOpen={() => {}} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-card-demo",
+  "type": "registry:block",
+  "description": "Steps over seven full days",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals-card/day-totals-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { DayTotalsCard } from \"@workspace/ui/predict/health/day-totals-card\"\n\nexport function DayTotalsCardDemo() {\n  return <DayTotalsCard state=\"full-days\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

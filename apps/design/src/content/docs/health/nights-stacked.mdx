@@ -1,0 +1,79 @@
+---
+title: Nights Stacked
+description: "Each night as a capsule from its low to its high, with a notch at the nightly value, over your usual band."
+---
+
+## Demos
+
+Breathing rate. Pick the range with the glass control.
+
+<ComponentPreview name="nights-stacked-demo" />
+
+## Usage
+
+Use it for measures with a spread each night, such as breathing rate.
+
+Import it from `@workspace/ui/predict/health/nights-stacked`.
+
+```tsx
+import { NightsStacked } from "@workspace/ui/predict/health/nights-stacked"
+```
+
+```tsx
+<NightsStacked range={7} nights={[{ low: 13.4, high: 14.8, value: 14 }]} usual={{ low: 13, high: 15 }} />
+```
+
+### Anatomy
+
+- **Usual band** — Your usual, between two solid edges.
+- **Capsule** — The night's spread. Earlier nights are grey; the newest is ink.
+- **Notch** — A 2px cut at the nightly value. Dropped at 90 days.
+- **Halo** — A ring around the newest night.
+- **Note** — A count above the axis, or "1 night without a reading" in the axis row.
+
+### Notes
+
+- Capsules are 10, 6 and 3px wide at 7, 30 and 90 days.
+- The notch is cut in the page colour, so it shows in light and dark.
+- On `learning` the band is hidden and the nights sit at the right.
+- A missed night gets a ring at 7 and 30 days, and a gap at 90.
+
+## Examples
+
+### Learning
+
+No usual yet. A count says how many nights are left.
+
+<ComponentPreview name="nights-stacked-learning" />
+
+### Missed nights
+
+One night has no reading.
+
+<ComponentPreview name="nights-stacked-missed-nights" />
+
+### Not synced
+
+The last four nights are not synced.
+
+<ComponentPreview name="nights-stacked-not-synced" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### NightsStacked
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | How many nights the chart covers. |
+| `fill` | `"filled" or "learning" or "missed-nights" or "not-synced"` | `filled` | The state. |
+| `nights` | `({ low, high, value } or null)[]` | sample nights | One entry per night, oldest first. |
+| `usual` | `{ low, high }` | `13 to 15` | Your usual. |
+| `domain` | `[number, number]` | `[10, 18]` | The values at the bottom and top of the plot. |
+| `unit` | `string` | `breaths a minute` | Used in the label. |
+| `nightsSoFar`, `nightsToGo` | `number` | `6`, `8` | Counts on `learning`. |
+| `unsynced` | `number` | `4` | Nights not synced, on `not-synced`. |
+| `missedIndex` | `number` | 4th from the end | The missed night, on `missed-nights`. |
+| `startLabel`, `endLabel` | `string` | by range | The axis dates. |
+| `note` | `ReactNode` | — | Replaces the note. |

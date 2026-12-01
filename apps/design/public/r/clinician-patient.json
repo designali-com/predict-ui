@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clinician-patient",
+  "type": "registry:block",
+  "description": "Clinician patient tabs with readings",
+  "files": [
+    {
+      "path": "registry/predict/app/clinician/clinician-patient.tsx",
+      "content": "\"use client\"\n\nimport { TabsContent } from \"@workspace/ui/components/tabs\"\nimport {\n  ClinicianCard,\n  ClinicianDivider,\n  ClinicianRow,\n  ClinicianTabs,\n  ClinicianTabsList,\n  ClinicianTabsTrigger,\n  ClinicianTitle,\n  MetricRow,\n  NoteCard,\n  StatusChip,\n} from \"@workspace/ui/predict/app/clinician\"\nimport { BarsGlyph, RangeDotsGlyph } from \"@workspace/ui/predict/app/metric-charts\"\n\nexport function ClinicianPatient() {\n  return (\n    <div className=\"flex w-[382px] max-w-full flex-col gap-4 font-app text-foreground\">\n      <ClinicianTitle>Rohan K.</ClinicianTitle>\n      <ClinicianTabs defaultValue=\"data\">\n        <ClinicianTabsList>\n          <ClinicianTabsTrigger value=\"overview\">Overview</ClinicianTabsTrigger>\n          <ClinicianTabsTrigger value=\"plan\">Plan</ClinicianTabsTrigger>\n          <ClinicianTabsTrigger value=\"data\">Data</ClinicianTabsTrigger>\n        </ClinicianTabsList>\n        <TabsContent value=\"overview\">\n          <NoteCard title=\"What Rohan reads\">\n            Your LDL is a little higher than in March. We will check it again in 12 weeks.\n          </NoteCard>\n        </TabsContent>\n        <TabsContent value=\"plan\">\n          <ClinicianCard>\n            <ClinicianRow title=\"Statin, 10 mg\" description=\"Started 2 weeks ago\" meta=\"Edit note\" />\n          </ClinicianCard>\n        </TabsContent>\n        <TabsContent value=\"data\">\n          <ClinicianCard>\n            <ClinicianRow\n              title=\"LDL\"\n              description=\"Blood test, 24 Nov\"\n              meta=\"102 mg/dL\"\n              trailing={<StatusChip>Was 88</StatusChip>}\n            />\n            <ClinicianDivider />\n            <MetricRow\n              glyph={<RangeDotsGlyph values={[0.4, 0.5, 0.45, 0.6, 0.55, 0.3]} />}\n              title=\"Resting heart rate\"\n              description=\"Last night\"\n              value={58}\n              unit=\"bpm\"\n            />\n            <MetricRow\n              glyph={<BarsGlyph values={[0.4, 0.6, 0.5, 0.8, 0.7, 0.9, 0.6, 1]} />}\n              title=\"Hourly heart rate\"\n              description=\"Today\"\n              value={72}\n              unit=\"bpm\"\n            />\n          </ClinicianCard>\n        </TabsContent>\n      </ClinicianTabs>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

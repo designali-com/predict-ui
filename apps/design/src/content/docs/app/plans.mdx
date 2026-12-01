@@ -1,0 +1,153 @@
+---
+title: Plans
+description: "Plan card headers, lavender tiles, meals, the week strip, the food quick log and the saved toast."
+---
+
+## Demos
+
+A plan card: the header, the week of logged days, what is due and the meals.
+
+<ComponentPreview name="plans-demo" />
+
+## Usage
+
+Use these parts to build plan cards and the logging flow.
+
+Import them from `@workspace/ui/predict/app/plans`.
+
+```tsx
+import {
+  MealCard,
+  PlanHeader,
+  PlanHeaderAction,
+  PlanWeekStrip,
+} from "@workspace/ui/predict/app/plans"
+```
+
+```tsx
+<PlanHeader title="Protein plan" description="110 g a day" action={<PlanHeaderAction>Edit</PlanHeaderAction>} />
+<PlanWeekStrip days={[true, true, false, false, false, false, false]} />
+<MealCard meal="Breakfast" detail="Paneer bhurji, about 28 g protein" />
+```
+
+### Anatomy
+
+- **PlanHeader** — A 21px title, a 12px line and an action at the end.
+- **PlanHeaderAction** — The violet text action at the end of a header.
+- **PlanMoreButton** — The 44px three-dot "More" button.
+- **PlanTile** — The flat lavender tile that meals, notes and steps sit in.
+- **PlanTileButton** — A tile you can press, for choices.
+- **PlanTileEyebrow** — The 13px violet line over a tile's title.
+- **PlanTileTitle** — The 17px title. `tone="brand"` is the 15px violet note title.
+- **PlanTileText** — The 14px line under a title. `tone="default"` for a note's body.
+- **MealCard** — A meal of the day: a `PlanTile` with a title and a line.
+- **PlanWeekStrip** — Seven days: solid for a logged day, an open ring for an open day.
+- **PlanGlassCard** — A frosted white card with an iridescent rim that floats over the plan.
+- **FoodQuickLog** — The quick log for food: an input, your usual meals at this hour, and Save.
+- **PlanToast** — The note after saving, with actions such as Undo and Edit.
+- **planTileVariants** — The tile classes, for your own elements.
+- **PlanPersonIcon**, **PlanCalendarIcon**, **PlanCutleryIcon**, **PlanPulseIcon**, **PlanPillIcon**, **PlanSparkIcon**, **PlanShieldIcon** — 20px line icons. **PlanMoreIcon** is the 44px three dots.
+
+### Notes
+
+- An open day in `PlanWeekStrip` is a button that calls `onOpenDay` with its index. A logged day is not a button.
+- Give `PlanWeekStrip` `labels` so screen readers hear day names. Otherwise they hear "Day 1" to "Day 7".
+- `PlanTileButton` shows a violet ring when `aria-pressed` is true. Use it to mark the chosen tile.
+- `FoodQuickLog` keeps its own text. Pressing a usual chip fills it in. Save calls `onSave` with the text.
+- `FoodQuickLog` is 354px wide. Its `className` goes on the inner section, not on the glass card.
+- `FoodQuickLog`'s mic and camera buttons do nothing yet.
+- `PlanToast` has `role="status"`, so screen readers announce it.
+- The glass cards look best over a coloured or busy backdrop.
+
+## Examples
+
+### Tiles
+
+A note tile and tiles you can press. The chosen tile has a ring.
+
+<ComponentPreview name="plans-tiles" />
+
+### Quick log
+
+Type a meal or pick a usual one, then Save. The toast that follows has Undo.
+
+<ComponentPreview name="plans-quick-log" />
+
+### Toast
+
+A toast with two actions, and one with none.
+
+<ComponentPreview name="plans-toast" />
+
+### Icons
+
+The plan icons, with a header that uses the More button.
+
+<ComponentPreview name="plans-icons" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### PlanHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The plan name. Required. |
+| `description` | `ReactNode` | — | The line under it. |
+| `action` | `ReactNode` | — | A `PlanHeaderAction` or `PlanMoreButton`. |
+
+### PlanMoreButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `"More"` | The button's name. |
+
+### PlanTile and PlanTileButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `padding` | `"sm" or "md" or "lg" or "xl"` | `sm` (tile), `md` (button) | 10px tall, 13px tall, 18px or 20px all round. |
+
+### PlanTileTitle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"default" or "brand"` | `default` | A 17px title, or a 15px violet note title. |
+
+### PlanTileText
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"subtle" or "default"` | `subtle` | Grey, or the foreground colour. |
+
+### MealCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `meal` | `ReactNode` | — | The meal. Required. |
+| `detail` | `ReactNode` | — | What was in it. Required. |
+
+### PlanWeekStrip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `days` | `boolean[]` | — | `true` for a logged day. Required. |
+| `labels` | `string[]` | — | Spoken name of each day. |
+| `onOpenDay` | `(index) => void` | — | Called when an open day is pressed. |
+
+### FoodQuickLog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `usual` | `string[]` | — | Meals offered as chips. Required. |
+| `onSave` | `(meal) => void` | — | Called by Save with the text. |
+| `onClose` | `() => void` | — | Called by Close. |
+
+### PlanToast
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | What happened. Required. |
+| `description` | `ReactNode` | — | The line under it. |
+| `actions` | `{ label, onClick? }[]` | — | Violet buttons at the end. |

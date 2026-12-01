@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "next-step-card-severe",
+  "type": "registry:block",
+  "description": "Next step to book a named doctor",
+  "files": [
+    {
+      "path": "registry/predict/health/next-step-card/next-step-card-severe.tsx",
+      "content": "\"use client\"\n\nimport { NextStepCard } from \"@workspace/ui/predict/health/next-step-card\"\n\nexport function NextStepCardSevereDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <NextStepCard route=\"severe\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

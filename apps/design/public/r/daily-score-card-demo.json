@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-score-card-demo",
+  "type": "registry:block",
+  "description": "Daily score card with a score",
+  "files": [
+    {
+      "path": "registry/predict/health/daily-score-card/daily-score-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { DailyScoreCard } from \"@workspace/ui/predict/health/daily-score-card\"\n\nexport function DailyScoreCardDemo() {\n  return <DailyScoreCard state=\"scored\" score={80} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

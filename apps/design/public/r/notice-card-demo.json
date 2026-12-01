@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-card-demo",
+  "type": "registry:block",
+  "description": "Notice when today did not load",
+  "files": [
+    {
+      "path": "registry/predict/health/notice-card/notice-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { NoticeCard } from \"@workspace/ui/predict/health/notice-card\"\n\nexport function NoticeCardDemo() {\n  return <NoticeCard kind=\"server-error\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

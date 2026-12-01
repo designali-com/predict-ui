@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-month-demo",
+  "type": "registry:block",
+  "description": "Month card, nights on your usual",
+  "files": [
+    {
+      "path": "registry/predict/health/card-month/card-month-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardMonth } from \"@workspace/ui/predict/health/card-month\"\n\nexport function CardMonthDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMonth />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

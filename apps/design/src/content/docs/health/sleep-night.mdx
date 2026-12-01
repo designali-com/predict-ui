@@ -1,0 +1,90 @@
+---
+title: Sleep Night
+description: "One night of sleep: a length bar against your usual, or four stage lanes across the time in bed."
+---
+
+## Demos
+
+The length bar. The outline is the time in bed. The band and tick are your usual.
+
+<ComponentPreview name="sleep-night-demo" />
+
+## Usage
+
+Use it on the sleep page, or in the sheet that opens when someone taps a night in Sleep Week.
+
+Import it from `@workspace/ui/predict/health/sleep-night`.
+
+```tsx
+import { SleepNight } from "@workspace/ui/predict/health/sleep-night"
+```
+
+```tsx
+<SleepNight form="length" asleep={372} inBed={425} usual={{ low: 350, high: 460 }} />
+```
+
+### Anatomy
+
+- **Track** — A 20px capsule from 0 to 10 hours.
+- **Bar** — Time asleep, in ink.
+- **In-bed outline** — A thin ring to the time in bed. Only on `filled`.
+- **Usual band and tick** — Your usual range, and a tick at its middle.
+- **Lanes** — On `stages`, one lane each for Awake, REM, Light and Deep, with the lane total on the right.
+- **State line** — One plain sentence under the chart.
+
+### Notes
+
+- The chart is one image with an `aria-label` that reads the night out.
+- Stage segments tile the night. Each lane total is the sum of its segments, so drawn width and total always agree.
+- On `part-missing`, segments inside `missing` are cut out and the totals drop with them.
+- `length-only` is for a device that records length but not stages. It draws the length bar.
+- Stage totals are estimates. The chart says "Estimate" under them.
+
+## Examples
+
+### Stages
+
+Four lanes across the night, 23:10 to 06:15.
+
+<ComponentPreview name="sleep-night-stages" />
+
+### Part missing
+
+A dashed window shows the hours with no data.
+
+<ComponentPreview name="sleep-night-part-missing" />
+
+### Not synced
+
+A dashed track and the last sync time.
+
+<ComponentPreview name="sleep-night-not-synced" />
+
+### Length only
+
+The device could not estimate stages, so the length bar stands in.
+
+<ComponentPreview name="sleep-night-length-only" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### SleepNight
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"length" or "stages"` | `length` | A length bar or stage lanes. |
+| `fill` | `"filled" or "part-missing" or "no-usual" or "not-synced" or "length-only"` | `filled` | The state of the night. |
+| `asleep` | `number` | `372` | Minutes asleep. |
+| `inBed` | `number` | `425` | Minutes in bed. |
+| `usual` | `{ low, high }` | `350 to 460` | Your usual length, in minutes. |
+| `usualTick` | `number` | middle of `usual` | Where the tick sits, in minutes. |
+| `missing` | `{ start, duration }` | `249, 91` | The window with no data, in minutes after bedtime. |
+| `segments` | `SleepSegment[]` | sample night | The stages: `{ stage, start, duration }`. |
+| `bedtime` | `string` | `23:10` | First axis label on `stages`. |
+| `wakeTime` | `string` | `06:15` | Last axis label on `stages`. |
+| `device` | `string` | `ring` | Named in the not-synced line. |
+| `lastSynced` | `string` | `07:02` | The last sync time. |
+| `date` | `string` | `Sun 22 Nov` | Named in the length-only line. |
+| `caption` | `ReactNode` | — | Replaces the state line. |

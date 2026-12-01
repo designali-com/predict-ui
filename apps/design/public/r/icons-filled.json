@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icons-filled",
+  "type": "registry:block",
+  "description": "Today and Twin icons, outline and filled",
+  "files": [
+    {
+      "path": "registry/predict/app/icons/icons-filled.tsx",
+      "content": "\"use client\"\n\nimport { TodayIcon, TwinIcon } from \"@workspace/ui/predict/app/icons\"\n\nexport function IconsFilled() {\n  return (\n    <div className=\"flex items-center gap-4 font-app\">\n      <span className=\"flex h-12 items-center gap-2 rounded-full px-4 text-foreground\">\n        <TodayIcon />\n        <TwinIcon />\n      </span>\n      <span className=\"flex h-12 items-center gap-2 rounded-full bg-brand px-4 text-white\">\n        <TodayIcon filled />\n        <TwinIcon filled />\n      </span>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

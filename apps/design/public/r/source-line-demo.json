@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-line-demo",
+  "type": "registry:block",
+  "description": "Source line for one device",
+  "files": [
+    {
+      "path": "registry/predict/health/source-line/source-line-demo.tsx",
+      "content": "\"use client\"\n\nimport { SourceLine } from \"@workspace/ui/predict/health/source-line\"\n\nexport function SourceLineDemo() {\n  return <SourceLine kind=\"one-device\" device=\"Apple Watch\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-outside-usual",
+  "type": "registry:block",
+  "description": "Metric page card with a night above the usual",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-outside-usual.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardOutsideUsual() {\n  return <MetricPageCard state=\"outside-usual\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

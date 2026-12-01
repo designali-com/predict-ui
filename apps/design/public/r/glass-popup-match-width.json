@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-popup-match-width",
+  "type": "registry:block",
+  "description": "Glass popover as wide as its trigger",
+  "files": [
+    {
+      "path": "registry/predict/glass/glass-popup/glass-popup-match-width.tsx",
+      "content": "\"use client\"\n\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@ui-sdk/react/popover\"\n\nimport {\n  GlassPopupAnchor,\n  GlassPopupSurface,\n  useGlassPopup,\n} from \"@workspace/ui/components/liquid-glass/glass-popup\"\n\nexport function GlassPopupMatchWidth() {\n  const popup = useGlassPopup({ matchWidth: true })\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        data-glass-host=\"\"\n        className=\"inline-flex h-12 w-72 cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 px-5 text-sm font-semibold text-neutral-900 outline-none focus-visible:ring-2 focus-visible:ring-ring data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 dark:border-white/15 dark:bg-white/10 dark:text-white\"\n      >\n        <GlassPopupAnchor popup={popup} />\n        <span>Next draw</span>\n        <span className=\"font-normal opacity-70\">Tue, 8:30</span>\n      </PopoverTrigger>\n      <PopoverContent\n        data-glass-popup=\"\"\n        data-glass-skip=\"\"\n        sideOffset={12}\n        className=\"rounded-3xl p-5 text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 dark:text-white\"\n      >\n        <GlassPopupSurface popup={popup} />\n        <div data-glass-list=\"\" className=\"flex flex-col gap-1\">\n          <PopoverTitle data-glass-item=\"\" className=\"text-base font-semibold\">\n            Fasting draw\n          </PopoverTitle>\n          <PopoverDescription\n            data-glass-item=\"\"\n            className=\"text-sm text-inherit\"\n          >\n            No food for 10 hours before. Water is fine.\n          </PopoverDescription>\n          <p data-glass-item=\"\" className=\"text-sm opacity-70\">\n            Clinic on 4th Street\n          </p>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

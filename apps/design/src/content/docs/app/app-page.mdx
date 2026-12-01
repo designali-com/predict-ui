@@ -1,0 +1,127 @@
+---
+title: App Page
+description: "The chrome every PREDICT phone screen shares: status bar, violet backdrop, top bar, titles and links."
+---
+
+## Demos
+
+A screen header with a back button, an action, a title and a lead.
+
+<ComponentPreview name="app-page-demo" />
+
+## Usage
+
+Use these parts to build a phone screen of the PREDICT app. The screens are 402 × 874.
+
+Import them from `@workspace/ui/predict/app/app-page`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import {
+  BackButton,
+  PageLead,
+  PageTitle,
+  StatusBar,
+  TopBar,
+  VioletBackdrop,
+} from "@workspace/ui/predict/app/app-page"
+```
+
+```tsx
+<div className="relative isolate h-[874px] w-[402px] overflow-hidden bg-background font-app">
+  <VioletBackdrop />
+  <StatusBar />
+  <TopBar start={<BackButton />} />
+  <div className="flex flex-col gap-3 px-6 pt-8">
+    <PageTitle>Your blood test</PageTitle>
+    <PageLead tone="subtle">Results usually arrive in two to three days.</PageLead>
+  </div>
+</div>
+```
+
+### Anatomy
+
+- **StatusBar** — The iOS status bar. Shows the time 32px from the left. It is absolutely placed, so the screen must be `relative`.
+- **VioletBackdrop** — The violet glow behind the screen. Put it first inside the screen.
+- **TopBar** — The row under the status bar. `start` holds the back button, `end` holds actions.
+- **BackButton** — The 40px tinted back button. Its label is "Back" unless you set `aria-label`.
+- **PageTitle** — The large page title.
+- **PageLead** — The text under a title.
+- **SectionLabel** — The violet heading over a group of cards.
+- **TextLink** — An underlined violet link, on a button.
+
+### Notes
+
+- `VioletBackdrop` sits at `-z-10`. Give the screen `isolate` so it stays above the screen's background.
+- The glow is placed for an 874px tall screen. In a shorter box only the `fade` band shows.
+- `TopBar` has 56px of top padding so it clears the status bar.
+- `BackButton` and `TextLink` are Base UI buttons. Pass `onClick` or `render` as you would to a Base UI Button.
+
+## Examples
+
+### Title sizes
+
+The three sizes of `PageTitle`, and the two tones of `PageLead`.
+
+<ComponentPreview name="app-page-titles" />
+
+### Section label and link
+
+A section label with an action at the end, and a text link.
+
+<ComponentPreview name="app-page-section-label" />
+
+### Violet backdrop
+
+The `glow`, `fade` and `both` variants on a full screen, shown at half size.
+
+<ComponentPreview name="app-page-backdrop" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### StatusBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `time` | `string` | `"9:41"` | The time shown. |
+
+### VioletBackdrop
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"glow" or "fade" or "both"` | `glow` | The blurred disc rising from the bottom, the violet band at the bottom, or both. |
+| `fadeHeight` | `number` | `100` | Height of the bottom band in px. Care uses 100, Twin and Plans use 114. |
+
+### TopBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `start` | `ReactNode` | — | Content at the start, such as a `BackButton`. |
+| `end` | `ReactNode` | — | Content at the end, such as action buttons. |
+| `children` | `ReactNode` | — | Content between the two. |
+
+### BackButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `"Back"` | The accessible name. |
+
+### PageTitle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"lg" or "md" or "sm"` | `lg` | 40px, 36px or 28px. |
+
+### PageLead
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"default" or "subtle"` | `default` | Foreground text, or the grey of secondary text. |
+
+### SectionLabel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `action` | `ReactNode` | — | Content at the end of the row, such as "See all". |
+| `children` | `ReactNode` | — | The heading text. Rendered in an `h2`. |

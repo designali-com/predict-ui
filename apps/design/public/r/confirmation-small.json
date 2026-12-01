@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirmation-small",
+  "type": "registry:block",
+  "description": "Small confirmation with icon",
+  "files": [
+    {
+      "path": "registry/predict/app/confirmation/confirmation-small.tsx",
+      "content": "\"use client\"\n\nimport { CheckIcon } from \"lucide-react\"\nimport { ConfirmationHero, ConfirmationText } from \"@workspace/ui/predict/app/confirmation\"\n\nexport function ConfirmationSmall() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col items-center py-6 font-app\">\n      <ConfirmationHero icon={<CheckIcon />} size=\"md\" title=\"Shared with Dr. Mehta\">\n        <ConfirmationText size=\"sm\">She can now see your latest report.</ConfirmationText>\n        <ConfirmationText size=\"xs\">You can stop sharing at any time.</ConfirmationText>\n      </ConfirmationHero>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

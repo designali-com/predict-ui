@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-dot-chart",
+  "type": "registry:block",
+  "description": "Chart dots inside an SVG chart",
+  "files": [
+    {
+      "path": "registry/predict/health/element-dot/element-dot-chart.tsx",
+      "content": "\"use client\"\n\nimport { ElementDotMark, type ElementDotMarkProps } from \"@workspace/ui/predict/health/element-dot\"\n\ntype Kind = NonNullable<ElementDotMarkProps[\"kind\"]>\n\nconst nights: { y: number; kind: Kind }[] = [\n  { y: 46, kind: \"earlier\" },\n  { y: 40, kind: \"earlier\" },\n  { y: 52, kind: \"reading\" },\n  { y: 0, kind: \"missed\" },\n  { y: 44, kind: \"soft-edge\" },\n  { y: 38, kind: \"reading\" },\n  { y: 42, kind: \"last-reading\" },\n]\n\nexport function ElementDotChart() {\n  return (\n    <svg\n      role=\"img\"\n      aria-label=\"Resting heart rate, last 7 nights. One night has no reading.\"\n      viewBox=\"0 0 342 96\"\n      className=\"w-full max-w-[342px]\"\n    >\n      <rect x={0} y={30} width={342} height={30} className=\"fill-brand/12\" />\n      {nights.map((night, index) => (\n        <ElementDotMark\n          key={index}\n          kind={night.kind}\n          cx={24 + index * 49}\n          cy={night.kind === \"missed\" ? 45 : night.y}\n        />\n      ))}\n      <ElementDotMark kind=\"not-yet\" cx={24 + 7 * 49} cy={45} />\n    </svg>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

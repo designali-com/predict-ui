@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-week-card-demo",
+  "type": "registry:block",
+  "description": "When you slept over seven nights",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-week-card/sleep-week-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { SleepWeekCard } from \"@workspace/ui/predict/health/sleep-week-card\"\n\nexport function SleepWeekCardDemo() {\n  return <SleepWeekCard state=\"week\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

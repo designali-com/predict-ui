@@ -1,0 +1,77 @@
+---
+title: Range Control
+description: "Picks how many days a chart shows. The thumb travels as a liquid glass lens."
+---
+
+## Demos
+
+The full track, at 7 days. Click a segment or use the arrow keys.
+
+<ComponentPreview name="range-control-demo" />
+
+## Usage
+
+Put it above a chart. Keep the range in state and pass it to the chart.
+
+Import it from `@workspace/ui/predict/health/range-control`.
+
+```tsx
+import { RangeControl } from "@workspace/ui/predict/health/range-control"
+```
+
+```tsx
+const [range, setRange] = React.useState<RangeValue>(7)
+
+<RangeControl selected={range} onSelectedChange={setRange} aria-label="Chart range" />
+```
+
+### Anatomy
+
+- **Track** — 48px, grey veil glass. Built on `GlassLens`.
+- **Thumb** — White glass behind the selected label. It travels as a lens.
+- **Segment** — A tab. The selected label is Medium, the others Regular.
+- **Menu pill** — On `menu`, one glass pill: "Showing 7 days". Built on `GlassDropdownMenu`.
+- **Menu panel** — 44px rows, with a check on the current range.
+
+### Notes
+
+- The track is a `tablist`. Arrow keys, Home and End move the selection.
+- Use `menu` at the largest type size, or when the segments do not fit.
+- `day` adds a Day option. Use it only for hourly heart rate.
+- `menu-open` draws the open menu in place, for screens and docs.
+- Leave out `selected` and the control keeps its own state, starting at `defaultSelected`.
+
+## Examples
+
+### With Day
+
+Four segments for hourly heart rate.
+
+<ComponentPreview name="range-control-day" />
+
+### Menu
+
+A glass pill that opens the list.
+
+<ComponentPreview name="range-control-menu" />
+
+### Menu open
+
+The open menu, drawn in place.
+
+<ComponentPreview name="range-control-menu-open" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### RangeControl
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selected` | `7 or 30 or 90 or "day"` | — | The selected range, when you control it. |
+| `defaultSelected` | `7 or 30 or 90 or "day"` | `7` | The first range, when the control keeps its own. |
+| `onSelectedChange` | `(value) => void` | — | Called with the new range. |
+| `day` | `boolean` | `false` | Add a Day option. |
+| `fit` | `"fill" or "menu" or "menu-open"` | `fill` | A full track, a menu pill, or the menu drawn open. |
+| `aria-label` | `string` | `Range` | Names the control. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-sheet-demo",
+  "type": "registry:block",
+  "description": "How sure are we sheet",
+  "files": [
+    {
+      "path": "registry/predict/health/source-sheet/source-sheet-demo.tsx",
+      "content": "\"use client\"\n\nimport { SourceSheet } from \"@workspace/ui/predict/health/source-sheet\"\n\nexport function SourceSheetDemo() {\n  return <SourceSheet kind=\"how-sure\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

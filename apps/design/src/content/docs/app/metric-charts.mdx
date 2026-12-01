@@ -1,0 +1,162 @@
+---
+title: Metric Charts
+description: "Wearable metric glyphs, the range switch, the week and night charts, and the rows and cards around them."
+---
+
+## Demos
+
+A metric card: the range switch, the reading, the week against your usual range, and the rows under it.
+
+<ComponentPreview name="metric-charts-demo" />
+
+## Usage
+
+Use these parts on wearable metric screens and in metric rows.
+
+Import them from `@workspace/ui/predict/app/metric-charts`.
+
+```tsx
+import {
+  MetricHeadline,
+  MetricRangeTabs,
+  UsualRangeChart,
+} from "@workspace/ui/predict/app/metric-charts"
+```
+
+```tsx
+<MetricRangeTabs
+  options={[
+    { value: "day", label: "Day" },
+    { value: "week", label: "Week" },
+  ]}
+  defaultValue="week"
+/>
+<MetricHeadline value={58} unit="bpm" when="Last night" />
+<UsualRangeChart low={55} high={62} days={[{ label: "Mon", value: 58 }]} />
+```
+
+### Anatomy
+
+- **RangeDotsGlyph** — Readings against your usual range: a pale band, past readings as small dots and the latest as a big one.
+- **LineDotsGlyph** — Readings along one line, the latest drawn large.
+- **BarsGlyph** — A bar per period, the last one solid.
+- **ProgressGlyph** — How far a total got, with a tick at your usual.
+- **StackGlyph** — Columns of dots with the latest on top of the middle.
+- **ChangeGlyph** — Change from a baseline, the latest joined to the line by a stem.
+- **DailyScoreGlyph** — The five readings of the Daily score, each in its pill. 46 × 30.
+- **MetricRangeTabs** — Day / Week / Month on a tinted track with a sliding white pill.
+- **UsualRangeChart** — One reading a day against your usual range. 340 × 166.
+- **SleepStages** — Time asleep against your usual, then the sleep stages as steps. 340 × 186.
+- **MetricHeadline** — The big reading, its unit and when it was taken.
+- **MetricStoryRow** — A lavender row under a chart that opens something.
+- **MetricExplain** — A lavender row that opens to explain the metric.
+- **MetricFact** — A lavender fact card with a title and a line.
+
+### Notes
+
+- The glyphs are 56 × 36 SVGs, the size of the `glyph` slot in `MetricRow` from [Clinician](/docs/app/clinician). They are hidden from screen readers.
+- Everything is drawn in violet through `currentColor`. Change the colour with a `text-*` class.
+- Glyph `values` run 0 to 1, except `ChangeGlyph`, which runs -1 to 1. The last value is the latest reading.
+- `RangeDotsGlyph`, `ChangeGlyph` and `BarsGlyph` space their dots or bars at a fixed step. Pass about 6, 5 and 9 values.
+- `UsualRangeChart` and `SleepStages` have fixed sizes. `UsualRangeChart` places days 44px apart, so it fits 7.
+- `UsualRangeChart` has `role="img"` and builds its own label from the days and the range.
+- `MetricRangeTabs` is ui-sdk's SegmentedControl. It is one tab stop, moved with the arrow keys. It never reports an empty choice.
+- `MetricExplain` is ui-sdk's Collapsible. Its title is "What this measures" unless you pass `title`.
+
+## Examples
+
+### Glyphs
+
+Each glyph next to the metric it is drawn for.
+
+<ComponentPreview name="metric-charts-glyphs" />
+
+### Sleep
+
+Time asleep against the usual, and the stages through the night.
+
+<ComponentPreview name="metric-charts-sleep" />
+
+### Facts
+
+Fact cards and a source row with a leading icon.
+
+<ComponentPreview name="metric-charts-facts" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### Glyphs
+
+| Component | Props |
+| --- | --- |
+| `RangeDotsGlyph` | `values: number[]`, 0 to 1 |
+| `LineDotsGlyph` | `values: number[]`, 0 (left) to 1 (right) |
+| `BarsGlyph` | `values: number[]`, 0 to 1 of the tallest bar |
+| `ProgressGlyph` | `value: number`, `usual?: number`, both 0 to 1 |
+| `StackGlyph` | `columns: number[]`, dot counts from the bottom |
+| `ChangeGlyph` | `values: number[]`, -1 to 1 |
+| `DailyScoreGlyph` | `current: number`, `outside?: number[]`, `count?: number` (5) |
+
+### MetricRangeTabs
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `{ value, label }[]` | — | The choices. Required. |
+| `value` | `string` | — | The choice, when controlled. |
+| `defaultValue` | `string` | — | The choice at first. |
+| `onValueChange` | `(value) => void` | — | Called when the choice changes. |
+| `aria-label` | `string` | `"Range"` | The name of the switch. |
+
+### UsualRangeChart
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `low` | `number` | — | Bottom of your usual range. Required. |
+| `high` | `number` | — | Top of your usual range. Required. |
+| `days` | `{ label, value }[]` | — | Oldest first. The last is the latest. Required. |
+| `caption` | `ReactNode` | `"Your usual so far"` | The line over the band. |
+
+### SleepStages
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asleepMinutes` | `number` | — | Time asleep. Required. |
+| `usualMinutes` | `number` | — | Your usual, marked by a tick. Required. |
+| `usualLabel` | `ReactNode` | — | The label by the tick. Required. |
+| `segments` | `{ stage, minutes }[]` | — | The stages in order. `stage` is `"awake"`, `"rem"`, `"light"` or `"deep"`. Required. |
+| `start` | `ReactNode` | — | Time at the start. Required. |
+| `end` | `ReactNode` | — | Time at the end. Required. |
+| `scaleMinutes` | `number` | `570` | Minutes the top track stands for. |
+
+### MetricHeadline
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `ReactNode` | — | The reading. Required. |
+| `unit` | `ReactNode` | — | The grey unit. |
+| `when` | `ReactNode` | — | When it was taken, at the end. |
+| `size` | `"lg" or "md"` | `lg` | 56px or 46px. |
+
+### MetricStoryRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The violet title. Required. |
+| `description` | `ReactNode` | — | The line under it. |
+| `leading` | `ReactNode` | — | An icon or glyph at the start. |
+
+### MetricExplain
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | `"What this measures"` | The row's title. |
+| `children` | `ReactNode` | — | The explanation shown when open. |
+| `defaultOpen` | `boolean` | `false` | Start open. |
+
+### MetricFact
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The fact's name. Required. `children` is the detail. |

@@ -1,0 +1,73 @@
+---
+title: Card Slow Trend
+description: "A measure that moves slowly, such as weight, as weekly middles with the weigh-ins around them."
+---
+
+## Demos
+
+Five weeks of weigh-ins on one scale.
+
+<ComponentPreview name="card-slow-trend-demo" />
+
+## Usage
+
+Use it for weight and other measures that change over weeks, not days.
+
+```tsx
+import { CardSlowTrend } from "@workspace/ui/predict/health/card-slow-trend"
+```
+
+```tsx
+<CardSlowTrend state="six-weeks" value={72.4} newest={72.4} />
+```
+
+### Anatomy
+
+- **Head** — The newest weigh-in, its unit and the day.
+- **Chip** — Shown when a new scale started.
+- **Sentence** — One plain line about the trend.
+- **Week** — A short bar at the week's middle value, with that week's weigh-ins as small dots.
+- **Newest** — The big dot at the right.
+- **Post** — A dashed line where a new scale starts.
+
+### Notes
+
+- Weeks before a device change fade. They are not compared with the new ones.
+- `nothing-since-monday` has no plot. The sentence says what to do.
+- Give a week a `label` to put a date under it.
+
+## Examples
+
+### Device changed
+
+A new scale since 3 Nov. The weeks before the post fade.
+
+<ComponentPreview name="card-slow-trend-device-changed" />
+
+### Nothing since Monday
+
+No new readings, so the card is words only.
+
+<ComponentPreview name="card-slow-trend-nothing-since-monday" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardSlowTrend
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"six-weeks" or "device-changed" or "nothing-since-monday"` | `six-weeks` | Which Figma state to show. |
+| `value` | `ReactNode` | `72.4` | The big number. |
+| `unit` | `ReactNode` | `kg` | Next to the number. |
+| `date` | `ReactNode` | `Mon 23 Nov` | Right of the head. |
+| `chip` | `ReactNode` | per state | The chip under the head. |
+| `sentence` | `ReactNode` | per state | The plain sentence. |
+| `weeks` | `{ middle, readings, label? }[]` | example weeks | One entry per week, oldest first. |
+| `newest` | `number` | `72.4` | The newest weigh-in, the big dot. |
+| `newestLabel` | `ReactNode` | `Mon` | Under the newest weigh-in. |
+| `changeWeek` | `number` | `2` | `device-changed`: first week on the new scale. |
+| `changeLabels` | `[ReactNode, ReactNode]` | `Old scale, This scale` | Either side of the post. |
+| `ticks` | `[top, middle, bottom]` | `[75, 73, 71]` | Values on the grid lines. |
+| `chartLabel` | `string` | — | Screen reader summary of the plot. |

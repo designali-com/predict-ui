@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-tile-filled",
+  "type": "registry:block",
+  "description": "Every Today tile form, filled",
+  "files": [
+    {
+      "path": "registry/predict/health/today-tile/today-tile-filled.tsx",
+      "content": "\"use client\"\n\nimport { TodayTile, type TodayTileForm } from \"@workspace/ui/predict/health/today-tile\"\n\nconst forms: TodayTileForm[] = [\"nights\", \"spot\", \"sleep\", \"totals\", \"estimate\", \"pair\", \"trend\", \"change\"]\n\nexport function TodayTileFilled() {\n  return (\n    <div className=\"grid w-full max-w-[372px] grid-cols-2 justify-items-center gap-3\">\n      {forms.map((form) => (\n        <TodayTile key={form} form={form} state=\"filled\" />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

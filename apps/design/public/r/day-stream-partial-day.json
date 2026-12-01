@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-stream-partial-day",
+  "type": "registry:block",
+  "description": "Day stream with hours missing",
+  "files": [
+    {
+      "path": "registry/predict/health/day-stream/day-stream-partial-day.tsx",
+      "content": "\"use client\"\n\nimport { DayStream } from \"@workspace/ui/predict/health/day-stream\"\n\nexport function DayStreamPartialDay() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <DayStream range=\"day\" fill=\"partial-day\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

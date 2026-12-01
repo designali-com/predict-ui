@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "by-moment-card-demo",
+  "type": "registry:block",
+  "description": "Glucose readings by moment of the day",
+  "files": [
+    {
+      "path": "registry/predict/health/by-moment-card/by-moment-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { ByMomentCard } from \"@workspace/ui/predict/health/by-moment-card\"\n\nexport function ByMomentCardDemo() {\n  return <ByMomentCard state=\"by-moment\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

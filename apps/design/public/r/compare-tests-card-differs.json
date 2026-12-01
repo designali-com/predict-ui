@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-tests-card-differs",
+  "type": "registry:block",
+  "description": "Two tests from different labs",
+  "files": [
+    {
+      "path": "registry/predict/health/compare-tests-card/compare-tests-card-differs.tsx",
+      "content": "\"use client\"\n\nimport { CompareTestsCard } from \"@workspace/ui/predict/health/compare-tests-card\"\n\nexport function CompareTestsCardDiffers() {\n  return <CompareTestsCard match=\"differs-no-difference\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

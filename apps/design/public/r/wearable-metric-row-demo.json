@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-metric-row-demo",
+  "type": "registry:block",
+  "description": "Wearable metric row for resting heart rate",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-metric-row/wearable-metric-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { WearableMetricRow } from \"@workspace/ui/predict/health/wearable-metric-row\"\n\nexport function WearableMetricRowDemo() {\n  return <WearableMetricRow glyph=\"nights\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

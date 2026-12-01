@@ -1,0 +1,62 @@
+---
+title: Card Body Split
+description: "Body weight split into fat and everything else, as one bar in two parts."
+---
+
+## Demos
+
+The split from a clinic analyser.
+
+<ComponentPreview name="card-body-split-demo" />
+
+## Usage
+
+Use it for a body composition result that gives fat and fat-free mass.
+
+```tsx
+import { CardBodySplit } from "@workspace/ui/predict/health/card-body-split"
+```
+
+```tsx
+<CardBodySplit fat={15.2} fatFree={57} date="18 Nov" />
+```
+
+### Anatomy
+
+- **Head** — The total weight and the day. The total is `fat + fatFree` unless you pass `value`.
+- **Sentence** — One plain line about the split.
+- **Bar** — Two parts, each as wide as its share of the weight.
+- **Parts** — The name and weight of each part, lined up under the bar.
+
+### Notes
+
+- The bar has `role="img"` and a label with both weights.
+- `fatFreeDetail` adds a line under the fat-free part, such as muscle and water.
+
+## Examples
+
+### Other values
+
+The bar follows the numbers you pass.
+
+<ComponentPreview name="card-body-split-custom" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardBodySplit
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"clinic-analyser"` | `clinic-analyser` | The one Figma state. |
+| `fat` | `number` | `15.2` | Fat mass. |
+| `fatFree` | `number` | `57` | Everything else. |
+| `massUnit` | `string` | `kg` | Unit for both parts. |
+| `value` | `ReactNode` | the total | The big number. |
+| `unit` | `ReactNode` | `kg` | Next to the number. |
+| `date` | `ReactNode` | `18 Nov` | Right of the head. |
+| `sentence` | `ReactNode` | from the values | The plain sentence. |
+| `fatLabel` | `ReactNode` | `Fat` | Name of the first part. |
+| `fatFreeLabel` | `ReactNode` | `Fat-free` | Name of the second part. |
+| `fatFreeDetail` | `ReactNode` | muscle and water | A line under the second part. |

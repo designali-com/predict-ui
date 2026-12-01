@@ -1,0 +1,114 @@
+---
+title: Care
+description: "Parts of the Care and You pages: the card heading, group labels, lavender detail cards, the floating sheet and the profile top bar."
+---
+
+## Demos
+
+A Care team card with a heading and group labels.
+
+<ComponentPreview name="care-demo" />
+
+## Usage
+
+Use these parts on the Care and You pages, inside a `SurfaceCard` or over a phone screen.
+
+Import them from `@workspace/ui/predict/app/care`.
+
+```tsx
+import {
+  CardGroupLabel,
+  CardHeading,
+  DetailCard,
+  DetailCardAction,
+  DetailCardText,
+} from "@workspace/ui/predict/app/care"
+```
+
+```tsx
+<DetailCard title="Thu, 3 Dec" action={<DetailCardAction>Change</DetailCardAction>}>
+  <DetailCardText>10:30 with Dr. Mehta</DetailCardText>
+</DetailCard>
+```
+
+### Anatomy
+
+- **CardHeading** — A 21px title and one short line at the top of a surface card.
+- **CardGroupLabel** — A 13px violet label over a run of rows.
+- **DetailCard** — A solid lavender card with a title, a few lines and an optional corner action.
+- **DetailCardText** — Grey 14px body text of a detail card.
+- **DetailCardAction** — A violet text button pinned to the card's top corner.
+- **FloatingSheet** — A frosted sheet that floats over a page, with a scrim behind it.
+- **FloatingSheetHeader** — The sheet's title and a "Close" text button.
+- **ProfileTopBar** — The back button on the left and the person's 60px photo on the right.
+
+### Notes
+
+- `DetailCard` adds end padding to its title when it has an `action`, so the two do not overlap.
+- `FloatingSheet` has `role="dialog"` and `aria-modal`. Give it an `aria-label`. Set its vertical position with `className`, for example `bottom-[11px]`.
+- `FloatingSheet` and `ProfileTopBar` are absolutely positioned. The parent must be positioned.
+- `ProfileTopBar` crops the photo as Figma does: scaled to 145% with the face centred.
+
+## Examples
+
+### Detail card
+
+With and without a corner action.
+
+<ComponentPreview name="care-detail-card" />
+
+### Floating sheet
+
+"Book a visit" over the Care page.
+
+<ComponentPreview name="care-floating-sheet" />
+
+### Profile top bar
+
+<ComponentPreview name="care-profile-top-bar" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### CardHeading
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The heading. |
+| `description` | `ReactNode` | — | One short line under it. |
+
+### DetailCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The card's title. |
+| `action` | `ReactNode` | — | A `DetailCardAction` for the top corner. |
+
+### DetailCardAction
+
+Takes the props of Base UI's `Button`.
+
+### FloatingSheet
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scrim` | `boolean` | `true` | Dim the page behind the sheet. |
+
+### FloatingSheetHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The sheet's title. |
+| `onClose` | `() => void` | — | Called when Close is pressed. |
+| `closeLabel` | `ReactNode` | `"Close"` | Text of the close button. |
+
+### ProfileTopBar
+
+Also takes the props of `TopBar`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | The person's name. Used for the photo's alt text and fallback letter. |
+| `avatarSrc` | `string` | — | The person's photo. |
+| `onBack` | `() => void` | — | Called when the back button is pressed. |

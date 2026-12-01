@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-card-no-stages",
+  "type": "registry:block",
+  "description": "Sleep length without stages",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night-card/sleep-night-card-no-stages.tsx",
+      "content": "\"use client\"\n\nimport { SleepNightCard } from \"@workspace/ui/predict/health/sleep-night-card\"\n\nexport function SleepNightCardNoStages() {\n  return <SleepNightCard state=\"no-stages\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+---
+title: By Moment Card
+description: "Meter readings, such as glucose, in one lane per moment of the day."
+---
+
+## Demos
+
+Fasting, 1 hour and 2 hours after food, on one scale.
+
+<ComponentPreview name="by-moment-card-demo" />
+
+## Usage
+
+Use it for spot checks that only compare with readings at the same moment.
+
+Import it from `@workspace/ui/predict/health/by-moment-card`.
+
+```tsx
+import { ByMomentCard } from "@workspace/ui/predict/health/by-moment-card"
+```
+
+```tsx
+<ByMomentCard lanes={[{ label: "Fasting", readings: [88, 92], limit: 100 }]} />
+```
+
+### Anatomy
+
+- **Head** — The newest reading and its moment.
+- **Lanes** — One a moment, all on the same scale.
+- **Limit** — A dotted mark with "Limit, example".
+
+### Notes
+
+- The newest reading is the last one in the lane set by `newestLane`.
+- A reading with no moment is not drawn. Ask when it was taken.
+
+## Examples
+
+### One reading
+
+One lane, one dot.
+
+<ComponentPreview name="by-moment-card-one-reading" />
+
+### No moment given
+
+No plot until a moment is given.
+
+<ComponentPreview name="by-moment-card-no-moment" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### ByMomentCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"by-moment" or "one-reading" or "no-moment-given"` | `by-moment` | Which design to draw. |
+| `value` | `number` | per state | The newest reading. |
+| `unit` | `ReactNode` | per state | Unit and moment. |
+| `when` | `ReactNode` | per state | When it was taken. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `lanes` | `ByMomentCardLane[]` | per state | `{ label, readings, limit? }` per moment. |
+| `newestLane` | `number` | `0` | Lane that holds the newest reading. |
+| `scale` | `[number, number]` | `[60, 200]` | Scale, low to high. |
+| `scaleUnit` | `string` | `mg/dL` | Unit after the top of the scale. |

@@ -1,0 +1,88 @@
+---
+title: Predict Button
+description: "The pill buttons of the PREDICT app. The filled variants are tinted liquid glass."
+---
+
+## Demos
+
+The main action on a screen.
+
+<ComponentPreview name="predict-button-demo" />
+
+## Usage
+
+Use it for actions in the PREDICT app screens. Use one `primary` button per screen.
+
+Import it from `@workspace/ui/predict/app/predict-button`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import { ButtonStack, PredictButton } from "@workspace/ui/predict/app/predict-button"
+```
+
+```tsx
+<PredictButton>Send me a code</PredictButton>
+```
+
+### Anatomy
+
+- **PredictButton** — The button. It is a Base UI Button.
+- **ButtonStack** — A column of full-width actions, 290px wide and 10px apart.
+
+### Notes
+
+- `primary`, `soft`, `accent` and `destructive` draw a tinted [Glass Layer](/docs/glass/glass-layer). The CSS fill shows until the glass draws, and when WebGL2 is not there.
+- Set `glass={false}` to keep the flat CSS fill.
+- `outline`, `on-dark` and `ghost` never draw glass.
+- `soft` at size `lg` uses 14px text, as in the flows.
+- Icon-only sizes need an `aria-label`.
+- `predictButtonVariants` is exported for styling other elements the same way.
+
+## Examples
+
+### Variants
+
+Every variant except `on-dark`.
+
+<ComponentPreview name="predict-button-variants" />
+
+### Sizes
+
+From the 48px `lg` to the 26px `xs`, and the two icon sizes.
+
+<ComponentPreview name="predict-button-sizes" />
+
+### Button stack
+
+Full-width actions with `block` inside a `ButtonStack`.
+
+<ComponentPreview name="predict-button-stack" />
+
+### On a dark card
+
+`on-dark` is white at 14%. `accent` is lavender with violet text.
+
+<ComponentPreview name="predict-button-on-dark" />
+
+### Without glass
+
+`glass={false}` keeps the CSS fill. Disabled buttons fade to 50%.
+
+<ComponentPreview name="predict-button-flat" />
+
+## Props
+
+Unlisted props pass through to the Base UI Button.
+
+### PredictButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"primary" or "soft" or "accent" or "outline" or "on-dark" or "ghost" or "destructive"` | `primary` | The look. |
+| `size` | `"lg" or "md" or "sm" or "xs" or "icon" or "icon-lg"` | `lg` | 48px, 44px, 36px, 26px, a 40px circle or a 48px circle. |
+| `block` | `boolean` | `false` | Fill the width of the parent. |
+| `glass` | `boolean` | `true` | Draw the filled variants as liquid glass. |
+| `disabled` | `boolean` | `false` | Disable the button. |
+
+### ButtonStack
+
+Takes the props of a `div`.

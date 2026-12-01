@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compact-state-card-demo",
+  "type": "registry:block",
+  "description": "Compact state row that has not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/compact-state-card/compact-state-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { CompactStateCard } from \"@workspace/ui/predict/health/compact-state-card\"\n\nexport function CompactStateCardDemo() {\n  return <CompactStateCard layout=\"row\" state=\"stale\" since=\"Wed 4 Nov\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

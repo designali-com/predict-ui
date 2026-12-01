@@ -1,0 +1,116 @@
+---
+title: App Field
+description: "Form fields of the PREDICT app: a label over a 48px pill input, helper text, and the code input."
+---
+
+## Demos
+
+A labelled pill input with helper text.
+
+<ComponentPreview name="app-field-demo" />
+
+## Usage
+
+Use these for forms in the PREDICT app. They are built on ui-sdk's Field, Input and OTP Input.
+
+Import them from `@workspace/ui/predict/app/app-field`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import {
+  AppField,
+  AppFieldDescription,
+  AppFieldLabel,
+  AppInput,
+} from "@workspace/ui/predict/app/app-field"
+```
+
+```tsx
+<AppField>
+  <AppFieldLabel>Full name</AppFieldLabel>
+  <AppInput placeholder="As on your ID" />
+  <AppFieldDescription>We use it on your reports.</AppFieldDescription>
+</AppField>
+```
+
+### Anatomy
+
+- **AppField** — The field. Links its label, input, description and error.
+- **AppFieldLabel** — The 13px label, inset 24px.
+- **AppFieldDescription** — Helper text under the input.
+- **AppFieldError** — Red text that shows while the field is invalid.
+- **AppInput** — The 48px pill input.
+- **AppPrefixInput** — A pill input with fixed text before the value, such as "+91".
+- **AppSearchInput** — A pill search box with a search icon.
+- **CodeInput** — The code cells for a one-time code.
+
+### Notes
+
+- Set `invalid` on `AppField` to show the error and the red outline.
+- `className` on `AppPrefixInput` and `AppSearchInput` goes on the wrapper. Other props go to the input.
+- `AppSearchInput` sets `type="search"`. Give it an `aria-label` when there is no label.
+- `CodeInput` accepts digits by default. It takes `value`, `defaultValue`, `onValueChange` and `onValueCommit` from ui-sdk's OTP Input.
+- `highlight` outlines one cell without focus. Use it for static pictures.
+- `invalid` on `CodeInput` outlines only the filled cells.
+
+## Examples
+
+### Prefix
+
+A phone number with a country code.
+
+<ComponentPreview name="app-field-prefix" />
+
+### Search
+
+The search box.
+
+<ComponentPreview name="app-field-search" />
+
+### Invalid
+
+A field marked invalid, with its error.
+
+<ComponentPreview name="app-field-invalid" />
+
+### Code input
+
+Empty, and part-filled with the next cell highlighted.
+
+<ComponentPreview name="app-field-code" />
+
+### Code input, invalid
+
+A wrong code in red, and a code that can be retried in amber.
+
+<ComponentPreview name="app-field-code-invalid" />
+
+## Props
+
+Unlisted props pass through to the ui-sdk part underneath.
+
+### AppField
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `invalid` | `boolean` | — | Show the field as invalid. |
+| `disabled` | `boolean` | `false` | Disable the field. |
+| `name` | `string` | — | The form field name. |
+
+### AppPrefixInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `prefix` | `ReactNode` | — | Text before the value. Required. |
+
+### CodeInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | How many cells. |
+| `invalid` | `boolean` | `false` | Outline the filled cells. |
+| `invalidTone` | `"danger" or "warning"` | `danger` | Red, or amber for a code that can be retried. |
+| `highlight` | `number` | — | Index of a cell to outline without focus. |
+| `value` | `string` | — | The code, when controlled. |
+| `defaultValue` | `string` | `""` | The starting code, when uncontrolled. |
+| `onValueChange` | `(value, details) => void` | — | Runs when the code changes. |
+| `onValueCommit` | `(value, details) => void` | — | Runs when every cell is filled. |

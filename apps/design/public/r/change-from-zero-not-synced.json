@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-not-synced",
+  "type": "registry:block",
+  "description": "Change from zero with nights not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero/change-from-zero-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZero } from \"@workspace/ui/predict/health/change-from-zero\"\n\nexport function ChangeFromZeroNotSynced() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChangeFromZero range={30} fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

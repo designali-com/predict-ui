@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-card-held-back",
+  "type": "registry:block",
+  "description": "Marker held back or not read",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-card/marker-card-held-back.tsx",
+      "content": "\"use client\"\n\nimport { MarkerCard } from \"@workspace/ui/predict/health/marker-card\"\n\nexport function MarkerCardHeldBack() {\n  return (\n    <div className=\"flex flex-wrap items-start justify-center gap-6\">\n      <MarkerCard state=\"waiting-on-unit\" />\n      <MarkerCard state=\"not-read\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

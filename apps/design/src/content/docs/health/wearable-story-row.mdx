@@ -1,0 +1,70 @@
+---
+title: Wearable Story Row
+description: "Lavender pill rows under a metric: its source, what it feeds, and what it measures."
+---
+
+## Demos
+
+The source: which device, and how often it was worn.
+
+<ComponentPreview name="wearable-story-row-demo" />
+
+## Usage
+
+Use them under a metric's chart in the Wearable metrics flow. Each leads somewhere, except "What this measures", which opens in place.
+
+Import it from `@workspace/ui/predict/health/wearable-story-row`.
+
+```tsx
+import { WearableStoryRow } from "@workspace/ui/predict/health/wearable-story-row"
+```
+
+```tsx
+<WearableStoryRow kind="plan" title="Magnesium trial, day 12 of 28" onClick={openPlan} />
+```
+
+### Anatomy
+
+- **Glyph** — On the Daily score kinds: the five readings in their pills. This measure is solid.
+- **Title** — Violet for a story, ink for a source.
+- **Description** — One line, or the explanation when open.
+- **Chevron** — Right, or down and up on the explain kinds.
+
+### Notes
+
+- Built on the app kit's `MetricStoryRow` and `MetricExplain`.
+- Daily score outside drops this measure's dot below its pill.
+- The explain kinds use a collapsible. `explain-open` starts open.
+
+## Examples
+
+### Daily score
+
+Inside and outside the usual.
+
+<ComponentPreview name="wearable-story-row-daily-score" />
+
+### Plan and doctor
+
+<ComponentPreview name="wearable-story-row-plans" />
+
+### What this measures
+
+Closed and open.
+
+<ComponentPreview name="wearable-story-row-explain" />
+
+## Props
+
+### WearableStoryRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"source" or "daily-score-inside" or "daily-score-outside" or "plan" or "doctor" or "explain-closed" or "explain-open"` | `source` | The kind of row. Sets the copy. |
+| `title` | `ReactNode` | by kind | The title. |
+| `description` | `ReactNode` | by kind | The line under it, or the explanation. |
+| `scoreIndex` | `number` | `1` | Which of the five is this measure, 0 to 4. |
+| `onClick` | `() => void` | — | Opens what the row leads to. |
+| `open` | `boolean` | — | Open state, on the explain kinds. |
+| `onOpenChange` | `(open: boolean) => void` | — | Runs when it opens or closes. |
+| `className` | `string` | — | Classes on the row. |

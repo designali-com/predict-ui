@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-not-synced",
+  "type": "registry:block",
+  "description": "No new readings since the last sync",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardNotSynced() {\n  return <NightsCard state=\"not-synced\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

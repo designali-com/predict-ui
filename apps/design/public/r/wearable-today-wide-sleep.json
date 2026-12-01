@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-today-wide-sleep",
+  "type": "registry:block",
+  "description": "Sleep card with usual tick",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-today-wide/wearable-today-wide-sleep.tsx",
+      "content": "\"use client\"\n\nimport { WearableTodayWide } from \"@workspace/ui/predict/health/wearable-today-wide\"\n\nexport function WearableTodayWideSleep() {\n  return <WearableTodayWide card=\"sleep\" asleep={7 + 40 / 60} usual={8 + 20 / 60} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

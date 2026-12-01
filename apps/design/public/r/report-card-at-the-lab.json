@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-card-at-the-lab",
+  "type": "registry:block",
+  "description": "Blood report waiting at the lab",
+  "files": [
+    {
+      "path": "registry/predict/health/report-card/report-card-at-the-lab.tsx",
+      "content": "\"use client\"\n\nimport { ReportCard } from \"@workspace/ui/predict/health/report-card\"\n\nexport function ReportCardAtTheLabDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <ReportCard state=\"at-the-lab\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

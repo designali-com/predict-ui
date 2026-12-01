@@ -1,0 +1,72 @@
+---
+title: Day Totals Card
+description: "A daily count, such as steps, one bar a day for a week."
+---
+
+## Demos
+
+Seven full days. The newest bar is solid.
+
+<ComponentPreview name="day-totals-card-demo" />
+
+## Usage
+
+Use it for counts that add up through the day.
+
+Import it from `@workspace/ui/predict/health/day-totals-card`.
+
+```tsx
+import { DayTotalsCard } from "@workspace/ui/predict/health/day-totals-card"
+```
+
+```tsx
+<DayTotalsCard days={[{ label: "M", value: 8700 }, { label: "Yesterday", value: 8420 }]} />
+```
+
+### Anatomy
+
+- **Head** — The newest day's total.
+- **Bars** — One a day, on a scale from 0 to `max`.
+- **Cap** — A dotted cap on a day that may be low.
+
+### Notes
+
+- Mark a day `partial` when it is still going or the watch was off for part of it.
+- With a phone and a watch, count once. Say which one you used.
+
+## Examples
+
+### Today so far
+
+Today is still going.
+
+<ComponentPreview name="day-totals-card-today" />
+
+### Part of a day missing
+
+The watch was off for part of Saturday.
+
+<ComponentPreview name="day-totals-card-part-missing" />
+
+### Phone and watch
+
+Counted once, never added.
+
+<ComponentPreview name="day-totals-card-phone-and-watch" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### DayTotalsCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"full-days" or "today-so-far" or "part-of-a-day-missing" or "phone-and-watch"` | `full-days` | Which design to draw. |
+| `value` | `number` | newest day | The number in the head. |
+| `unit` | `ReactNode` | per state | Unit after the number. |
+| `when` | `ReactNode` | per state | Which day. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `days` | `DayTotalsCardDay[]` | per state | Seven days of `{ label, value, partial? }`. |
+| `max` | `number` | `12000` | Top of the scale. |

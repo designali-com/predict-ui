@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-demo",
+  "type": "registry:block",
+  "description": "One night's sleep length against your usual",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night/sleep-night-demo.tsx",
+      "content": "\"use client\"\n\nimport { SleepNight } from \"@workspace/ui/predict/health/sleep-night\"\n\nexport function SleepNightDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepNight form=\"length\" fill=\"filled\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-story-row-explain",
+  "type": "registry:block",
+  "description": "What this measures, closed and open",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-story-row/wearable-story-row-explain.tsx",
+      "content": "\"use client\"\n\nimport { WearableStoryRow } from \"@workspace/ui/predict/health/wearable-story-row\"\n\nexport function WearableStoryRowExplain() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-3\">\n      <WearableStoryRow kind=\"explain-closed\" />\n      <WearableStoryRow kind=\"explain-open\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

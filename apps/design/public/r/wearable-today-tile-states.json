@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-today-tile-states",
+  "type": "registry:block",
+  "description": "Still learning and no reading tiles",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-today-tile/wearable-today-tile-states.tsx",
+      "content": "\"use client\"\n\nimport { WearableTodayTile } from \"@workspace/ui/predict/health/wearable-today-tile\"\n\nexport function WearableTodayTileStates() {\n  return (\n    <div className=\"grid w-full max-w-[364px] grid-cols-2 justify-items-center gap-3\">\n      <WearableTodayTile tile=\"still-learning\" nightsSoFar={6} />\n      <WearableTodayTile tile=\"no-reading\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

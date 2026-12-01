@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-five-marks-list",
+  "type": "registry:block",
+  "description": "Five marks as a list for the largest type",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-five-marks/chart-five-marks-list.tsx",
+      "content": "\"use client\"\n\nimport { ChartFiveMarks } from \"@workspace/ui/predict/health/chart-five-marks\"\n\nexport function ChartFiveMarksList() {\n  return <ChartFiveMarks inUsual={1} fill=\"list\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

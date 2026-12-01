@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-stats",
+  "type": "registry:block",
+  "description": "Report then-and-now stats",
+  "files": [
+    {
+      "path": "registry/predict/app/report/report-stats.tsx",
+      "content": "\"use client\"\n\nimport { ReportStat } from \"@workspace/ui/predict/app/report\"\n\nexport function ReportStats() {\n  return (\n    <div className=\"flex w-[370px] max-w-full gap-2 font-app\">\n      <ReportStat size=\"lg\" label=\"March\" value={18} unit=\"ng/mL\" note=\"Low\" valueClassName=\"text-subtle\" />\n      <ReportStat size=\"lg\" label=\"Now\" value={31} unit=\"ng/mL\" note=\"In range\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

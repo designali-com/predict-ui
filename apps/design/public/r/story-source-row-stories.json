@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-source-row-stories",
+  "type": "registry:block",
+  "description": "Story rows: score, plan, doctor, pressed",
+  "files": [
+    {
+      "path": "registry/predict/health/story-source-row/story-source-row-stories.tsx",
+      "content": "\"use client\"\n\nimport { StorySourceRow } from \"@workspace/ui/predict/health/story-source-row\"\n\nexport function StorySourceRowStories() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col\">\n      <StorySourceRow kind=\"daily-score\" />\n      <StorySourceRow kind=\"plan\" />\n      <StorySourceRow kind=\"doctor\" />\n      <StorySourceRow kind=\"daily-score\" pressed />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

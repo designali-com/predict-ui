@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "system-row-not-measured",
+  "type": "registry:block",
+  "description": "Body system not measured yet",
+  "files": [
+    {
+      "path": "registry/predict/health/system-row/system-row-not-measured.tsx",
+      "content": "\"use client\"\n\nimport { SystemRow } from \"@workspace/ui/predict/health/system-row\"\n\nexport function SystemRowNotMeasuredDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SystemRow state=\"not-measured\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

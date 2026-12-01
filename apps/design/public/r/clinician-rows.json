@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clinician-rows",
+  "type": "registry:block",
+  "description": "Clinician rows: icon, static, no chevron",
+  "files": [
+    {
+      "path": "registry/predict/app/clinician/clinician-rows.tsx",
+      "content": "\"use client\"\n\nimport { ClockIcon } from \"@workspace/ui/predict/app/icons\"\nimport {\n  ClinicianCard,\n  ClinicianDivider,\n  ClinicianRow,\n  ClinicianSection,\n} from \"@workspace/ui/predict/app/clinician\"\nimport { IconTile } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function ClinicianRows() {\n  return (\n    <ClinicianCard className=\"w-[382px] max-w-full font-app\">\n      <ClinicianSection>Today</ClinicianSection>\n      <ClinicianRow\n        leading={\n          <IconTile tone=\"white\">\n            <ClockIcon />\n          </IconTile>\n        }\n        title=\"Kabir M.\"\n        description=\"Waiting for a reply\"\n        meta=\"Message\"\n      />\n      <ClinicianDivider />\n      <ClinicianRow title=\"Visit notes\" description=\"Only you can see these\" static />\n      <ClinicianDivider />\n      <ClinicianRow title=\"Shared with family\" description=\"Asha can see the plan\" chevron={false} />\n    </ClinicianCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

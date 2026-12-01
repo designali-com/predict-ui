@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "system-row-demo",
+  "type": "registry:block",
+  "description": "Body system rows in every state",
+  "files": [
+    {
+      "path": "registry/predict/health/system-row/system-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { SystemRow } from \"@workspace/ui/predict/health/system-row\"\n\nexport function SystemRowDemo() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col\">\n      <SystemRow state=\"in-range\" />\n      <SystemRow state=\"watch\" />\n      <SystemRow state=\"not-measured\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

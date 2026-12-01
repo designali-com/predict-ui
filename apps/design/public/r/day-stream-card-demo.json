@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-stream-card-demo",
+  "type": "registry:block",
+  "description": "Heart rate hour by hour through a full day",
+  "files": [
+    {
+      "path": "registry/predict/health/day-stream-card/day-stream-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { DayStreamCard } from \"@workspace/ui/predict/health/day-stream-card\"\n\nexport function DayStreamCardDemo() {\n  return <DayStreamCard state=\"full-day\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

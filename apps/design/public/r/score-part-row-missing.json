@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "score-part-row-missing",
+  "type": "registry:block",
+  "description": "Score parts not worn and waiting",
+  "files": [
+    {
+      "path": "registry/predict/health/score-part-row/score-part-row-missing.tsx",
+      "content": "\"use client\"\n\nimport { ScorePartRow } from \"@workspace/ui/predict/health/score-part-row\"\n\nexport function ScorePartRowMissing() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ScorePartRow direction=\"not-worn\" name=\"Sleep\" />\n      <ScorePartRow direction=\"waiting\" name=\"Breathing\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-pairs-very-high",
+  "type": "registry:block",
+  "description": "Paired readings with a very high newest reading",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-pairs/chart-pairs-very-high.tsx",
+      "content": "\"use client\"\n\nimport { ChartPairs } from \"@workspace/ui/predict/health/chart-pairs\"\n\nexport function ChartPairsVeryHigh() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartPairs range={7} fill=\"very-high\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

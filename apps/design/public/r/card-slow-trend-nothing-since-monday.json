@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-slow-trend-nothing-since-monday",
+  "type": "registry:block",
+  "description": "Slow trend card with nothing new",
+  "files": [
+    {
+      "path": "registry/predict/health/card-slow-trend/card-slow-trend-nothing-since-monday.tsx",
+      "content": "\"use client\"\n\nimport { CardSlowTrend } from \"@workspace/ui/predict/health/card-slow-trend\"\n\nexport function CardSlowTrendNothingSinceMonday() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardSlowTrend state=\"nothing-since-monday\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

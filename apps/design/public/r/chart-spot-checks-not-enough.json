@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-spot-checks-not-enough",
+  "type": "registry:block",
+  "description": "Spot checks with too few readings",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-spot-checks/chart-spot-checks-not-enough.tsx",
+      "content": "\"use client\"\n\nimport { ChartSpotChecks } from \"@workspace/ui/predict/health/chart-spot-checks\"\n\nexport function ChartSpotChecksNotEnough() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSpotChecks form=\"place-lines\" range={7} fill=\"not-enough\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-week-selected",
+  "type": "registry:block",
+  "description": "Sleep week with one night selected",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-week/sleep-week-selected.tsx",
+      "content": "\"use client\"\n\nimport { SleepWeek } from \"@workspace/ui/predict/health/sleep-week\"\n\nexport function SleepWeekSelected() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepWeek form=\"when-you-slept\" range={7} fill=\"selected\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

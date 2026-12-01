@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-card-not-ready",
+  "type": "registry:block",
+  "description": "The watch is still setting its baseline",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero-card/change-from-zero-card-not-ready.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZeroCard } from \"@workspace/ui/predict/health/change-from-zero-card\"\n\nexport function ChangeFromZeroCardNotReady() {\n  return <ChangeFromZeroCard state=\"baseline-not-ready\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-methods-apart-demo",
+  "type": "registry:block",
+  "description": "Methods apart card with three methods",
+  "files": [
+    {
+      "path": "registry/predict/health/card-methods-apart/card-methods-apart-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardMethodsApart } from \"@workspace/ui/predict/health/card-methods-apart\"\n\nexport function CardMethodsApartDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMethodsApart />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

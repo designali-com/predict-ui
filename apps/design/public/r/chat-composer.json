@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-composer",
+  "type": "registry:block",
+  "description": "Chat composer",
+  "files": [
+    {
+      "path": "registry/predict/app/chat/chat-composer.tsx",
+      "content": "\"use client\"\n\nimport { ChatComposer } from \"@workspace/ui/predict/app/chat\"\n\nexport function ChatComposerDemo() {\n  return (\n    <div className=\"w-[380px] max-w-full rounded-[32px] bg-tint p-3 font-app\">\n      <ChatComposer placeholder=\"Ask about your sleep\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

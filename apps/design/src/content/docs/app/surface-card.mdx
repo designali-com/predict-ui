@@ -1,0 +1,120 @@
+---
+title: Surface Card
+description: "The rounded, inner-glowing cards every PREDICT flow is built from."
+---
+
+## Demos
+
+A card with an eyebrow, a title, a description and an action.
+
+<ComponentPreview name="surface-card-demo" />
+
+## Usage
+
+Use it to group content on a PREDICT app screen. Pick a tone for what the card holds.
+
+Import it from `@workspace/ui/predict/app/surface-card`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import {
+  SurfaceCard,
+  SurfaceCardDescription,
+  SurfaceCardEyebrow,
+  SurfaceCardHeader,
+  SurfaceCardTitle,
+} from "@workspace/ui/predict/app/surface-card"
+```
+
+```tsx
+<SurfaceCard className="gap-4">
+  <SurfaceCardHeader>
+    <SurfaceCardEyebrow>Your next step</SurfaceCardEyebrow>
+    <SurfaceCardTitle>Book your blood test</SurfaceCardTitle>
+    <SurfaceCardDescription>A nurse comes to your home.</SurfaceCardDescription>
+  </SurfaceCardHeader>
+</SurfaceCard>
+```
+
+### Anatomy
+
+- **SurfaceCard** — The card. A flex column with 40px corners by default.
+- **GlassSurfaceCard** — The same card made of clear liquid glass.
+- **SurfaceCardHeader** — A column of eyebrow, title and description, with an optional `action` at the end.
+- **SurfaceCardEyebrow** — A 13px violet line over a title.
+- **SurfaceCardTitle** — The card title, in an `h3`.
+- **SurfaceCardDescription** — Body text under a title.
+- **SurfaceCardValue** — A big reading with its unit.
+
+### Notes
+
+- The card is a flex column with no gap. Add `gap-*` to space its children.
+- On the `dark` tone, the eyebrow and description turn white.
+- `GlassSurfaceCard` is a [Glass Card](/docs/glass/glass-card) with a 0.55 tint. Use it over the body image or the violet glow, not on a plain surface.
+- `surfaceCardVariants` is exported for styling other elements the same way.
+
+## Examples
+
+### Tones
+
+`glow` for lists, `lavender` for highlights, `white` for a step, `dark` over the body image.
+
+<ComponentPreview name="surface-card-tones" />
+
+### Reading
+
+A big value with its unit, and a chip as the header action.
+
+<ComponentPreview name="surface-card-value" />
+
+### Glass
+
+`GlassSurfaceCard` over a gradient.
+
+<ComponentPreview name="surface-card-glass" />
+
+### Radius and padding
+
+The three corner sizes and padding sizes.
+
+<ComponentPreview name="surface-card-sizes" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### SurfaceCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"glow" or "lavender" or "white" or "dark"` | `glow` | The fill. |
+| `radius` | `"lg" or "md" or "sm"` | `lg` | 40px, 24px or 16px corners. |
+| `padding` | `"none" or "sm" or "md" or "lg"` | `md` | None, 16px, 20px or 24px. |
+
+### GlassSurfaceCard
+
+Takes the props of [Glass Card](/docs/glass/glass-card). It sets `tint` to `0.55`.
+
+### SurfaceCardHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `action` | `ReactNode` | — | Content at the end of the header, such as a chip or a button. |
+
+### SurfaceCardTitle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" or "md" or "lg"` | `md` | 18px medium, 21px regular, or 20px medium. |
+
+### SurfaceCardDescription
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"xs" or "sm"` | `sm` | 13px or 14px. |
+
+### SurfaceCardValue
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `ReactNode` | — | The reading, at 48px. Required. |
+| `unit` | `ReactNode` | — | The unit, in grey. |

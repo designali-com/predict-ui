@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "score-part-row-demo",
+  "type": "registry:block",
+  "description": "Score parts in, above and below usual",
+  "files": [
+    {
+      "path": "registry/predict/health/score-part-row/score-part-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { ScorePartRow } from \"@workspace/ui/predict/health/score-part-row\"\n\nexport function ScorePartRowDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ScorePartRow direction=\"in-your-usual\" name=\"Resting heart rate\" value=\"58 bpm\" usual=\"55 to 62\" />\n      <ScorePartRow direction=\"above\" name=\"Temperature\" value=\"+0.6 °C\" usual=\"−0.3 to +0.3\" />\n      <ScorePartRow direction=\"below\" name=\"HRV\" value=\"38 ms\" usual=\"42 to 61\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

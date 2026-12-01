@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-story-row-daily-score",
+  "type": "registry:block",
+  "description": "Daily score rows, inside and outside",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-story-row/wearable-story-row-daily-score.tsx",
+      "content": "\"use client\"\n\nimport { WearableStoryRow } from \"@workspace/ui/predict/health/wearable-story-row\"\n\nexport function WearableStoryRowDailyScore() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-3\">\n      <WearableStoryRow kind=\"daily-score-inside\" scoreIndex={1} />\n      <WearableStoryRow kind=\"daily-score-outside\" scoreIndex={4} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+---
+title: Body Hero
+description: "The top of Today, Twin and Family: a greeting, the dial ring with days or people on it, and the glowing body."
+---
+
+## Demos
+
+The Today hero: greeting, a week on the ring and the body render.
+
+<ComponentPreview name="body-hero-demo" />
+
+## Usage
+
+Use it at the top of a main phone screen. It is laid out for the 402px phone and fills its parent absolutely, so put it in a positioned screen.
+
+Import it from `@workspace/ui/predict/app/body-hero`.
+
+```tsx
+import { BodyHero, DialWeek, Greeting } from "@workspace/ui/predict/app/body-hero"
+```
+
+```tsx
+<div className="relative h-[874px] w-[402px] overflow-hidden">
+  <BodyHero
+    src="/app/body.png"
+    dial={<DialWeek days={["28", "29", "30", "1", "2", "3", "4"]} selected={3} />}
+  />
+  <Greeting name="Rohan" avatarSrc="/app/avatar-rohan.png" />
+</div>
+```
+
+### Anatomy
+
+- **BodyHero** — The layer that holds the body, ring, notch and dial. Cards go in `children`.
+- **BodyFigure** — The body render, drawn twice: once blurred behind for the glow.
+- **DialRing** — The 503px ring with 96 ticks. Violet at the top, fading out by the middle.
+- **DialNotch** — The short violet bar above the selected day.
+- **DialDay** — A day on the ring. The selected day is a 46px violet disc. The others are pale 40px discs.
+- **DialWeek** — A row of `DialDay`s centred on the selected day.
+- **DialMarker** — Anything placed on the ring, such as a person.
+- **Greeting** — "Good Morning, / Rohan" with the profile photo.
+- **pointOnRing** — Returns the `{ x, y }` of an angle on the ring, in degrees clockwise from the top.
+
+### Notes
+
+- The layout uses fixed pixel positions from Figma. The hero is always 402px wide.
+- One step on the ring is 16°. Step `0` is the top, negative steps go left.
+- `DialDay` and tilted `DialMarker`s rotate with the ring. Set `tilt={false}` to keep a marker upright.
+- `BodyHero` ignores pointer events. The dial and `children` still take them.
+- `Greeting` sits above the hero (`z-20`). Render it after `BodyHero`.
+
+## Examples
+
+### People
+
+`DialMarker`s with avatars and no notch, as on Family.
+
+<ComponentPreview name="body-hero-people" />
+
+### Greeting
+
+With a photo, or with `avatar` set to an initial.
+
+<ComponentPreview name="body-hero-greeting" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### BodyHero
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | The body render. No body is drawn without it. |
+| `dial` | `ReactNode` | — | Days or people on the ring: `DialDay`, `DialWeek`, `DialMarker`. |
+| `notch` | `boolean` | `true` | Draw the notch over the top of the ring. |
+| `children` | `ReactNode` | — | Cards laid over the hero. |
+
+### DialDay
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` | `number` | — | Position on the ring, in 16° steps from the top. |
+| `label` | `string` | — | The text in the disc. |
+| `selected` | `boolean` | `false` | The violet selected look. Sets `aria-pressed`. |
+
+### DialWeek
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `days` | `string[]` | — | Labels of the days, in order. |
+| `selected` | `number` | — | Index of the selected day. It sits at the top. |
+
+### DialMarker
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` | `number` | — | Position on the ring, in 16° steps from the top. |
+| `tilt` | `boolean` | `true` | Rotate with the ring. |
+
+### BodyFigure
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | The body render. |
+
+### Greeting
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `greeting` | `ReactNode` | `"Good Morning,"` | The small first line. |
+| `name` | `string` | — | The large second line. Also the avatar's fallback letter. |
+| `avatarSrc` | `string` | — | The profile photo. |
+| `avatar` | `ReactNode` | — | Replaces the photo, for example with an initial. |

@@ -1,0 +1,130 @@
+import type { Registry } from "shadcn/schema"
+
+export const items: Registry["items"] = [
+  {
+    name: "element-band-demo",
+    description: "Band of your usual with solid edges",
+    type: "registry:block",
+    files: [{ path: "health/element-band/element-band-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-band-bracket",
+    description: "Band as a bracket while the baseline is new",
+    type: "registry:block",
+    files: [{ path: "health/element-band/element-band-bracket.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-band-broken",
+    description: "Band with broken edges while it settles",
+    type: "registry:block",
+    files: [{ path: "health/element-band/element-band-broken.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-band-device-change",
+    description: "Band that restarts after a device change",
+    type: "registry:block",
+    files: [{ path: "health/element-band/element-band-device-change.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-dot-demo",
+    description: "Every kind of chart dot",
+    type: "registry:block",
+    files: [{ path: "health/element-dot/element-dot-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-dot-chart",
+    description: "Chart dots inside an SVG chart",
+    type: "registry:block",
+    files: [{ path: "health/element-dot/element-dot-chart.tsx", type: "registry:block" }],
+  },
+  {
+    name: "element-dot-off-scale",
+    description: "Off-scale marks above and below",
+    type: "registry:block",
+    files: [{ path: "health/element-dot/element-dot-off-scale.tsx", type: "registry:block" }],
+  },
+  {
+    name: "source-line-demo",
+    description: "Source line for one device",
+    type: "registry:block",
+    files: [{ path: "health/source-line/source-line-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "source-line-used-instead",
+    description: "Source line with one device used over another",
+    type: "registry:block",
+    files: [{ path: "health/source-line/source-line-used-instead.tsx", type: "registry:block" }],
+  },
+  {
+    name: "source-line-not-synced",
+    description: "Source line for a device not synced",
+    type: "registry:block",
+    files: [{ path: "health/source-line/source-line-not-synced.tsx", type: "registry:block" }],
+  },
+  {
+    name: "source-line-disconnected",
+    description: "Source line with access off, and pressed",
+    type: "registry:block",
+    files: [{ path: "health/source-line/source-line-disconnected.tsx", type: "registry:block" }],
+  },
+  {
+    name: "range-control-demo",
+    description: "Range control as a full track",
+    type: "registry:block",
+    files: [{ path: "health/range-control/range-control-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "range-control-day",
+    description: "Range control with a Day option",
+    type: "registry:block",
+    files: [{ path: "health/range-control/range-control-day.tsx", type: "registry:block" }],
+  },
+  {
+    name: "range-control-menu",
+    description: "Range control as a glass menu",
+    type: "registry:block",
+    files: [{ path: "health/range-control/range-control-menu.tsx", type: "registry:block" }],
+  },
+  {
+    name: "range-control-menu-open",
+    description: "Range control with its menu open",
+    type: "registry:block",
+    files: [{ path: "health/range-control/range-control-menu-open.tsx", type: "registry:block" }],
+  },
+  {
+    name: "quality-chip-demo",
+    description: "Every kind of quality chip",
+    type: "registry:block",
+    files: [{ path: "health/quality-chip/quality-chip-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "quality-chip-missing",
+    description: "Quality chips for missing data",
+    type: "registry:block",
+    files: [{ path: "health/quality-chip/quality-chip-missing.tsx", type: "registry:block" }],
+  },
+  {
+    name: "quality-chip-info",
+    description: "Quality chips for information",
+    type: "registry:block",
+    files: [{ path: "health/quality-chip/quality-chip-info.tsx", type: "registry:block" }],
+  },
+  {
+    name: "health-button-demo",
+    description: "Primary, glass and ghost buttons",
+    type: "registry:block",
+    files: [{ path: "health/health-button/health-button-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "health-button-states",
+    description: "Button states",
+    type: "registry:block",
+    files: [{ path: "health/health-button/health-button-states.tsx", type: "registry:block" }],
+  },
+  {
+    name: "health-button-working",
+    description: "Buttons while working",
+    type: "registry:block",
+    files: [{ path: "health/health-button/health-button-working.tsx", type: "registry:block" }],
+  },
+]

@@ -1,0 +1,61 @@
+---
+title: Estimate Card
+description: "A measure the watch estimates now and then, such as VO2 max."
+---
+
+## Demos
+
+One estimate a month. Each sits in a soft column, because it is an estimate.
+
+<ComponentPreview name="estimate-card-demo" />
+
+## Usage
+
+Use it for values the watch estimates from other signals.
+
+Import it from `@workspace/ui/predict/health/estimate-card`.
+
+```tsx
+import { EstimateCard } from "@workspace/ui/predict/health/estimate-card"
+```
+
+```tsx
+<EstimateCard points={[{ label: "Oct", value: 41 }, { label: "Nov", value: 42 }]} />
+```
+
+### Anatomy
+
+- **Head** — The newest estimate.
+- **Chip** — "Estimated by the watch".
+- **Plot** — One dot a month with its soft column.
+
+### Notes
+
+- Say it is an estimate. Never put it beside a lab test as the same thing.
+- Without an estimate, list related measures in `related`.
+
+## Examples
+
+### Not enough walks
+
+No estimate, with two related measures.
+
+<ComponentPreview name="estimate-card-not-enough-walks" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### EstimateCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"six-months" or "not-enough-walks"` | `six-months` | Which design to draw. |
+| `value` | `number` | newest point | The number in the head. |
+| `unit` | `ReactNode` | `ml/kg/min` | Unit after the number. |
+| `when` | `ReactNode` | `November` | When it was estimated. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `points` | `EstimateCardPoint[]` | six months | One `{ label, value }` a month. |
+| `scale` | `[number, number]` | `[36, 48]` | Scale, low to high. |
+| `related` | `EstimateCardRelated[]` | two rows | Rows for `not-enough-walks`. |

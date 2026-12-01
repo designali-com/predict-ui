@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-dot-demo",
+  "type": "registry:block",
+  "description": "Every kind of chart dot",
+  "files": [
+    {
+      "path": "registry/predict/health/element-dot/element-dot-demo.tsx",
+      "content": "\"use client\"\n\nimport { ElementDot, type ElementDotKind } from \"@workspace/ui/predict/health/element-dot\"\n\nconst kinds: ElementDotKind[] = [\n  \"reading\",\n  \"last-reading\",\n  \"missed\",\n  \"earlier\",\n  \"soft-edge\",\n  \"off-scale\",\n  \"off-scale-above\",\n  \"not-yet\",\n]\n\nexport function ElementDotDemo() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-6\">\n      {kinds.map((kind) => (\n        <ElementDot key={kind} kind={kind} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

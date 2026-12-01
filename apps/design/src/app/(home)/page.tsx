@@ -1,21 +1,58 @@
-import { ComponentShowcase } from "@/src/components/design/component-showcase"
-import { GlassButton } from '@workspace/ui/components/liquid-glass/glass-button'
-import { Play } from "lucide-react"
+import Link from "next/link"
 
-const COLS = 13
-const ROWS = 7
+import { Button } from "@workspace/ui/components/button"
 
-/** 1 around the middle of the grid, falling to 0 at its edge. */
-const fade = (col: number, row: number) => {
-  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (ROWS - 1) / 2) / (ROWS / 2))
-  return Math.min(1, Math.max(0, (1 - distance) / 0.45))
-}
+const sections = [
+  {
+    title: "Screens",
+    description: "The PREDICT app flows from Figma, built with the app kit.",
+    href: "/screens",
+  },
+  {
+    title: "Glass",
+    description: "Liquid glass buttons, cards, tabs and menus.",
+    href: "/docs/glass/glass-button",
+  },
+  {
+    title: "Brand",
+    description: "Logo, colours and type.",
+    href: "/docs/design/logos",
+  },
+  {
+    title: "Biomarkers",
+    description: "Every marker PREDICT reads, with its reference range.",
+    href: "/biomarkers",
+  },
+]
 
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-7xl border-x">
-      
-      <ComponentShowcase /> 
+      <section className="flex flex-col gap-4 border-b px-4 py-16 md:px-8 md:py-24">
+        <h1 className="max-w-2xl font-display text-heading-40 md:text-heading-56">
+          The PREDICT design system
+        </h1>
+        <p className="max-w-xl text-base text-muted-foreground">
+          The app kit, liquid glass and brand behind PREDICT, and every screen of the app built
+          with them.
+        </p>
+        <div className="flex gap-2 pt-2">
+          <Button nativeButton={false} render={<Link href="/screens">See the screens</Link>} />
+          <Button variant="outline" nativeButton={false} render={<Link href="/docs">Read the docs</Link>} />
+        </div>
+      </section>
+      <section className="grid md:grid-cols-2">
+        {sections.map((section) => (
+          <Link
+            key={section.href}
+            href={section.href}
+            className="flex flex-col gap-1 border-b p-6 transition-colors hover:bg-muted/40 md:p-8 md:odd:border-r"
+          >
+            <h2 className="text-heading-20 font-medium">{section.title}</h2>
+            <p className="text-sm text-muted-foreground">{section.description}</p>
+          </Link>
+        ))}
+      </section>
     </div>
   )
 }

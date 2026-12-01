@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "health-button-states",
+  "type": "registry:block",
+  "description": "Button states",
+  "files": [
+    {
+      "path": "registry/predict/health/health-button/health-button-states.tsx",
+      "content": "\"use client\"\n\nimport { HealthButton, type HealthButtonState, type HealthButtonStyle } from \"@workspace/ui/predict/health/health-button\"\n\nconst variants: HealthButtonStyle[] = [\"primary\", \"glass\", \"ghost\"]\nconst states: HealthButtonState[] = [\"default\", \"pressed\", \"disabled\", \"focus\"]\n\nexport function HealthButtonStates() {\n  return (\n    <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-3\">\n      {variants.map((variant) => (\n        <div key={variant} className=\"flex flex-col items-start gap-4\">\n          {states.map((state) => (\n            <HealthButton key={state} variant={variant} state={state} />\n          ))}\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

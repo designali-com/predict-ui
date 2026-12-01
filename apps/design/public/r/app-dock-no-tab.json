@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-dock-no-tab",
+  "type": "registry:block",
+  "description": "App dock with no tab selected",
+  "files": [
+    {
+      "path": "registry/predict/app/app-dock/app-dock-no-tab.tsx",
+      "content": "\"use client\"\n\nimport { AppDock } from \"@workspace/ui/predict/app/app-dock\"\n\nexport function AppDockNoTab() {\n  return (\n    <div\n      data-slot=\"app-screen\"\n      className=\"relative h-[140px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] font-app text-foreground ring-1 ring-foreground/10\"\n    >\n      <AppDock active={null} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

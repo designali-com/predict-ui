@@ -1,0 +1,70 @@
+---
+title: Compact State Card
+description: "A metric that cannot show its number yet, as a list row or a grid tile."
+---
+
+## Demos
+
+A row whose device has not synced, with a Sync now pill.
+
+<ComponentPreview name="compact-state-card-demo" />
+
+## Usage
+
+Use it in a list or grid of metrics when one of them has no number to show. Pick the `layout` from the list and the `state` from the data.
+
+Import it from `@workspace/ui/predict/health/compact-state-card`.
+
+```tsx
+import { CompactStateCard } from "@workspace/ui/predict/health/compact-state-card"
+```
+
+```tsx
+<CompactStateCard layout="row" state="stale" since="Wed 4 Nov" onAction={syncNow} />
+```
+
+### Anatomy
+
+- **Title** — The metric. On a row it is one line and truncates.
+- **State line** — What is wrong, in a few words.
+- **Chevron** — On states that open the metric page.
+- **Action** — A 44px glass pill on states with a fix: Sync now or Try again.
+
+### Notes
+
+- A row is 64px high. A tile is 180 by 166, with the action on the bottom edge.
+- No data yet, Disconnected, Devices disagree and Partial open the page. The whole card is the button; pass `onOpen`.
+- Stale and Error are not buttons. Only the pill is. Pass `onAction`.
+- Pressing a card that opens fills it grey and scales it to 0.97. `state="pressed"` draws that look.
+- Loading draws a skeleton line where the state goes.
+
+## Examples
+
+### Rows
+
+Every state as a row.
+
+<ComponentPreview name="compact-state-card-rows" />
+
+### Tiles
+
+Every state as a tile.
+
+<ComponentPreview name="compact-state-card-tiles" />
+
+## Props
+
+Unlisted props pass through to the outer `div`.
+
+### CompactStateCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `layout` | `"row" or "tile"` | `row` | A list row or a grid tile. |
+| `state` | `"loading" or "no-data" or "stale" or "disconnected" or "error" or "devices-disagree" or "partial" or "pressed"` | `stale` | What the card says. |
+| `title` | `ReactNode` | `Resting heart rate` | The metric. |
+| `status` | `ReactNode` | per state | Replaces the state line. |
+| `since` | `string` | `Wed 4 Nov` | Last sync, on `stale`. |
+| `actionLabel` | `ReactNode` | per state | The pill label. |
+| `onAction` | `() => void` | — | Called when the pill is pressed. |
+| `onOpen` | `() => void` | — | Called when a card that opens is pressed. |

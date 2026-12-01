@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "health-button-working",
+  "type": "registry:block",
+  "description": "Buttons while working",
+  "files": [
+    {
+      "path": "registry/predict/health/health-button/health-button-working.tsx",
+      "content": "\"use client\"\n\nimport { HealthButton } from \"@workspace/ui/predict/health/health-button\"\n\nexport function HealthButtonWorking() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <HealthButton variant=\"primary\" state=\"working\" workingLabel=\"Syncing\" />\n      <HealthButton variant=\"glass\" state=\"working\" workingLabel=\"Syncing\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+---
+title: Report Card
+description: "Where the blood report is, from the lab to the reviewed result."
+---
+
+## Demos
+
+The report is in. The card counts the markers and opens the report.
+
+<ComponentPreview name="report-card-demo" />
+
+## Usage
+
+Show it on the Twin and on the reports list, one card per report.
+
+Import it from `@workspace/ui/predict/health/report-card`.
+
+```tsx
+import { ReportCard } from "@workspace/ui/predict/health/report-card"
+```
+
+```tsx
+<ReportCard
+  state="some-in"
+  body={["21 of 28 markers are in.", "The rest appear here as they arrive."]}
+  actionLabel="See the 21 results"
+  onAction={() => openResults()}
+/>
+```
+
+### Anatomy
+
+- **Card** — Solid lavender, 20px corners, 20px padding.
+- **Title** — "Blood report".
+- **Body** — One or two lines on where the report is.
+- **Progress** — A 4px ink bar. Shown on `reading`.
+- **Action** — A white glass button. Not shown at the lab or while reading.
+
+### Notes
+
+- Date the wait at the lab. Never show a countdown.
+- When only some results are in, count what is in.
+- Pass an array to `body` for two lines.
+- The progress bar is a real `progressbar` with its value.
+
+## Examples
+
+### Reviewed
+
+A named doctor has reviewed the report.
+
+<ComponentPreview name="report-card-reviewed" />
+
+### At the lab
+
+The sample is at the lab. No button.
+
+<ComponentPreview name="report-card-at-the-lab" />
+
+### Reading pages
+
+An uploaded report is being read.
+
+<ComponentPreview name="report-card-reading" />
+
+### Some results in
+
+Part of the panel is back.
+
+<ComponentPreview name="report-card-some-in" />
+
+## Props
+
+Unlisted props pass through to the root `div`.
+
+### ReportCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"your-report" or "reviewed" or "at-the-lab" or "reading" or "some-in"` | `your-report` | Where the report is. Figma: State. |
+| `title` | `ReactNode` | `Blood report` | The card title. |
+| `body` | `ReactNode or ReactNode[]` | by state | Lines under the title. |
+| `actionLabel` | `ReactNode` | by state | The button label. |
+| `onAction` | `() => void` | — | Called when the button is pressed. |
+| `progress` | `number` | `0.5` | Reading progress on `reading`, 0 to 1. |

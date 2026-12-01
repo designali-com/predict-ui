@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pairs-card-very-high",
+  "type": "registry:block",
+  "description": "A very high reading with one action",
+  "files": [
+    {
+      "path": "registry/predict/health/pairs-card/pairs-card-very-high.tsx",
+      "content": "\"use client\"\n\nimport { PairsCard } from \"@workspace/ui/predict/health/pairs-card\"\n\nexport function PairsCardVeryHigh() {\n  return <PairsCard state=\"very-high\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

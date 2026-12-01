@@ -1,0 +1,69 @@
+---
+title: App Sheet
+description: "A still picture of an open bottom sheet inside the phone, with a scrim and a grab handle."
+---
+
+## Demos
+
+An open sheet with a title, text and actions.
+
+<ComponentPreview name="app-sheet-demo" />
+
+## Usage
+
+Use it on screens that show a sheet already open, such as "Book a visit". It does not open or close. Use the kit's Drawer when it must.
+
+Import it from `@workspace/ui/predict/app/app-sheet`.
+
+```tsx
+import { AppSheet, AppSheetDescription, AppSheetTitle } from "@workspace/ui/predict/app/app-sheet"
+```
+
+```tsx
+<div className="relative h-[874px] w-[402px] overflow-hidden">
+  <AppSheet aria-label="Book a visit">
+    <AppSheetTitle>Book a visit</AppSheetTitle>
+    <AppSheetDescription>Dr. Mehta can see you on Thursday.</AppSheetDescription>
+    <PredictButton block>Book</PredictButton>
+  </AppSheet>
+</div>
+```
+
+### Anatomy
+
+- **AppSheet** — A scrim over the screen and a `section` pinned 11px from the bottom and sides, with 40px corners.
+- **AppSheetTitle** — A 24px `h2`.
+- **AppSheetDescription** — Grey 14px text.
+
+### Notes
+
+- The sheet has `role="dialog"` and `aria-modal`. Give it an `aria-label`.
+- The scrim and sheet are absolutely positioned. The parent must be positioned.
+- Children stack with a 16px gap.
+
+## Examples
+
+### Plain
+
+No scrim and no handle.
+
+<ComponentPreview name="app-sheet-plain" />
+
+### Tinted
+
+A violet scrim and the 44 × 5 Figma handle.
+
+<ComponentPreview name="app-sheet-tinted" />
+
+## Props
+
+Unlisted props pass through to the `section`.
+
+### AppSheet
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scrim` | `boolean` | `true` | Dim the screen behind the sheet. |
+| `scrimClassName` | `string` | — | Restyle the scrim, for example a violet tint. |
+| `handle` | `boolean` | `true` | Draw the grab handle at the top. |
+| `handleClassName` | `string` | — | Restyle the handle. |

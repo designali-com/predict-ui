@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-sensor-day-sensor-off",
+  "type": "registry:block",
+  "description": "Sensor line with a named gap",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-sensor-day/chart-sensor-day-sensor-off.tsx",
+      "content": "\"use client\"\n\nimport { ChartSensorDay } from \"@workspace/ui/predict/health/chart-sensor-day\"\n\nexport function ChartSensorDaySensorOff() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSensorDay fill=\"sensor-off\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

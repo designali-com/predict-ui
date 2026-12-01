@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-wide-card-score",
+  "type": "registry:block",
+  "description": "Daily score and early score cards",
+  "files": [
+    {
+      "path": "registry/predict/health/today-wide-card/today-wide-card-score.tsx",
+      "content": "\"use client\"\n\nimport { TodayWideCard } from \"@workspace/ui/predict/health/today-wide-card\"\n\nexport function TodayWideCardScore() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-4\">\n      <TodayWideCard content=\"daily-score\" score={80} />\n      <TodayWideCard content=\"early-score\" score={60} nightsSoFar={10} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

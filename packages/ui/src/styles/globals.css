@@ -19,6 +19,21 @@
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Neue Montreal, the typeface of the PREDICT app screens. */
+  --font-app: var(--font-neue), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* PREDICT app (Figma "Proposed" flows): `bg-brand`, `bg-lavender`, `bg-tint`,
+     `text-subtle`, `shadow-surface`, `shadow-surface-raised`. */
+  --color-brand: var(--brand);
+  --color-lavender: var(--lavender);
+  --color-tint: var(--tint);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --shadow-surface: var(--surface-shadow);
+  --shadow-surface-raised: var(--surface-raised-shadow);
  
   /* One theme for the site and the app screens. Figma surfaces become
      `shadow-card`, `shadow-glass`, `shadow-button`, `shadow-button-soft`,
@@ -136,6 +151,18 @@
   --glass-shadow: 0 4px 8px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(255 255 255);
   --button-shadow: inset 0 4px 6px rgb(255 255 255 / 0.4), inset 0 -1px 8px rgb(255 255 255 / 0.2);
   --button-soft-shadow: inset 0 -1px 8px rgb(0 0 0 / 0.1);
+
+  /* PREDICT app */
+  --brand: #420080; /* surface/brand, action/primary */
+  --lavender: #ebe6fe; /* surface/lavender */
+  --tint: #f7f3fa; /* surface/tint, purple/50 */
+  --subtle: #525252; /* text/secondary */
+  --faint: #9a95a5; /* chevrons, disabled text */
+  --danger: #83000b; /* red text: delete, stop */
+  --danger-soft: #fbe9ea; /* pale red fill */
+  --warning: #8a5200; /* text/status-warning */
+  --surface-shadow: inset 0 0 30px rgb(66 0 128 / 0.2);
+  --surface-raised-shadow: 0 8px 24px rgb(66 0 128 / 0.08), inset 0 0 30px rgb(66 0 128 / 0.12);
 }
 
 .dark,
@@ -187,6 +214,18 @@
   --glass-shadow: 0 4px 12px rgb(0 0 0 / 0.4), inset 0 1px 1px rgb(255 255 255 / 0.15);
   --button-shadow: inset 0 4px 6px rgb(255 255 255 / 0.6), inset 0 -1px 8px rgb(66 0 128 / 0.15);
   --button-soft-shadow: inset 0 -1px 8px rgb(255 255 255 / 0.1);
+
+  /* PREDICT app, dark */
+  --brand: #7a3fd1;
+  --lavender: oklch(25.3% 0.1037 297.04);
+  --tint: oklch(20% 0.06 297.04);
+  --subtle: #b3adbf;
+  --faint: #7d778a;
+  --danger: #ff8a93;
+  --danger-soft: oklch(25% 0.08 25);
+  --warning: #f0b464;
+  --surface-shadow: inset 0 0 30px rgb(170 120 255 / 0.18);
+  --surface-raised-shadow: 0 8px 24px rgb(0 0 0 / 0.4), inset 0 0 30px rgb(170 120 255 / 0.14);
 }
   
 @layer base {

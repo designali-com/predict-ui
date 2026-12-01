@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-week-missed-night",
+  "type": "registry:block",
+  "description": "Sleep week with a missed night",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-week/sleep-week-missed-night.tsx",
+      "content": "\"use client\"\n\nimport { SleepWeek } from \"@workspace/ui/predict/health/sleep-week\"\n\nexport function SleepWeekMissedNight() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepWeek form=\"length\" range={7} fill=\"missed-night\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

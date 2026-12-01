@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-missed-night",
+  "type": "registry:block",
+  "description": "A night with no reading",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-missed-night.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardMissedNight() {\n  return <NightsCard state=\"missed-night\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

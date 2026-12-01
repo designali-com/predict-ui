@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-month-change-from-zero",
+  "type": "registry:block",
+  "description": "Month card, change from zero",
+  "files": [
+    {
+      "path": "registry/predict/health/card-month/card-month-change-from-zero.tsx",
+      "content": "\"use client\"\n\nimport { CardMonth } from \"@workspace/ui/predict/health/card-month\"\n\nexport function CardMonthChangeFromZero() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMonth form=\"change-from-zero\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

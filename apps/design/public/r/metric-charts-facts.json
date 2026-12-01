@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-charts-facts",
+  "type": "registry:block",
+  "description": "Metric facts and source row",
+  "files": [
+    {
+      "path": "registry/predict/app/metric-charts/metric-charts-facts.tsx",
+      "content": "\"use client\"\n\nimport { WatchIcon } from \"lucide-react\"\n\nimport { MetricFact, MetricStoryRow } from \"@workspace/ui/predict/app/metric-charts\"\nimport { IconTile } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function MetricChartsFacts() {\n  return (\n    <div className=\"flex w-[372px] max-w-full flex-col gap-2 font-app\">\n      <MetricFact title=\"Source\">Apple Watch, last night</MetricFact>\n      <MetricFact title=\"How it is measured\">The average of your slowest five minutes asleep.</MetricFact>\n      <MetricStoryRow\n        leading={\n          <IconTile tone=\"white\">\n            <WatchIcon strokeWidth={1.5} />\n          </IconTile>\n        }\n        title=\"Apple Watch\"\n        description=\"Synced 6 minutes ago\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

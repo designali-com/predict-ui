@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-card-status",
+  "type": "registry:block",
+  "description": "Offline and syncing notices",
+  "files": [
+    {
+      "path": "registry/predict/health/notice-card/notice-card-status.tsx",
+      "content": "\"use client\"\n\nimport { NoticeCard } from \"@workspace/ui/predict/health/notice-card\"\n\nexport function NoticeCardStatus() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-4\">\n      <NoticeCard kind=\"offline\" savedAt=\"08:14\" />\n      <NoticeCard kind=\"syncing\" device=\"Apple Watch\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

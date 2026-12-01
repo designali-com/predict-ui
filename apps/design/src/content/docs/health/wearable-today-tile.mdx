@@ -1,0 +1,68 @@
+---
+title: Wearable Today Tile
+description: "A square white Today tile with a reading and a small violet chart that fits the measure."
+---
+
+## Demos
+
+Resting heart, with the nights in a band of your usual.
+
+<ComponentPreview name="wearable-today-tile-demo" />
+
+## Usage
+
+Use it in the Today grid of the Wearable metrics flow, two to a row.
+
+Import it from `@workspace/ui/predict/health/wearable-today-tile`.
+
+```tsx
+import { WearableTodayTile } from "@workspace/ui/predict/health/wearable-today-tile"
+```
+
+```tsx
+<WearableTodayTile tile="steps" value="8,420" caption="Yesterday" onOpen={openSteps} />
+```
+
+### Anatomy
+
+- **Title** — The measure, 15px.
+- **Reading** — The value, 32px, and its unit.
+- **Chart** — 140 by 44, in brand violet.
+- **Caption** — One line under the chart.
+
+### Notes
+
+- The tile is a 176px square, white, with 32px corners and a lavender edge.
+- Past readings are pale violet. The newest is solid.
+- A night with no reading is a dashed ring, never a gap.
+- Still learning counts 14 nights in two rows of seven.
+- Pass `onOpen` and the whole tile becomes one button.
+
+## Examples
+
+### Measures
+
+Heart, HRV, steps, blood pressure, glucose and weight.
+
+<ComponentPreview name="wearable-today-tile-all" />
+
+### Still learning and no reading
+
+<ComponentPreview name="wearable-today-tile-states" />
+
+## Props
+
+Unlisted props pass through to the outer `div`.
+
+### WearableTodayTile
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tile` | `"resting-heart-rate" or "hrv" or "steps" or "blood-pressure" or "glucose" or "weight" or "still-learning" or "no-reading"` | `resting-heart-rate` | Which measure. Sets the chart and copy. |
+| `title` | `ReactNode` | by tile | The measure's name. |
+| `value` | `ReactNode` | by tile | The reading. |
+| `unit` | `ReactNode` | by tile | The unit. |
+| `caption` | `ReactNode` | by tile | The line under the chart. |
+| `values` | `(number or null)[]` | sample | Chart samples, oldest first, 0 to 1. `null` is a night with no reading. |
+| `nightsSoFar` | `number` | `6` | Nights so far, on `still-learning`. |
+| `onOpen` | `() => void` | — | Opens the metric page. |

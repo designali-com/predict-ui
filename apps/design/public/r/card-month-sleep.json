@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-month-sleep",
+  "type": "registry:block",
+  "description": "Month card, sleep",
+  "files": [
+    {
+      "path": "registry/predict/health/card-month/card-month-sleep.tsx",
+      "content": "\"use client\"\n\nimport { CardMonth } from \"@workspace/ui/predict/health/card-month\"\n\nexport function CardMonthSleep() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMonth form=\"sleep\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-demo",
+  "type": "registry:block",
+  "description": "Resting heart rate inside a settled usual",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardDemo() {\n  return <NightsCard state=\"usual\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

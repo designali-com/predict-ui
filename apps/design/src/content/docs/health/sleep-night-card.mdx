@@ -1,0 +1,82 @@
+---
+title: Sleep Night Card
+description: "Last night's sleep: how long, against your usual, with the stages underneath."
+---
+
+## Demos
+
+Sleep length on a 0 to 9.5 hour track, a tick at your usual, and four stage lanes.
+
+<ComponentPreview name="sleep-night-card-demo" />
+
+## Usage
+
+Use it at the top of the sleep page. It builds on the `SleepSegment` type from [Sleep Night](/docs/health/sleep-night).
+
+Import it from `@workspace/ui/predict/health/sleep-night-card`.
+
+```tsx
+import { SleepNightCard } from "@workspace/ui/predict/health/sleep-night-card"
+```
+
+```tsx
+<SleepNightCard state="stages" asleep={460} usual={500} />
+```
+
+### Anatomy
+
+- **Head** — The sleep length, "asleep", and when.
+- **Length bar** — Time asleep on the track. The black tick is your usual.
+- **Stages** — Awake, REM, Light and Deep lanes, from bedtime to wake time.
+
+### Notes
+
+- The usual tick shows only in `stages` and `no-stages`. While still learning there is no usual yet.
+- `no-stages` swaps the lanes for one bar: the watch knew when you slept, not how.
+- Times are in minutes. `formatSleep` turns them into "7 h 40 m".
+
+## Examples
+
+### No stages
+
+The watch recorded when you slept, not the stages.
+
+<ComponentPreview name="sleep-night-card-no-stages" />
+
+### Still learning
+
+No usual tick yet.
+
+<ComponentPreview name="sleep-night-card-learning" />
+
+### Two devices differ
+
+The device Predict uses is solid. The other is an outline.
+
+<ComponentPreview name="sleep-night-card-two-devices" />
+
+### No night recorded
+
+An empty dashed track and what to do next.
+
+<ComponentPreview name="sleep-night-card-no-night" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### SleepNightCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"stages" or "no-stages" or "still-learning" or "two-devices-differ" or "no-night-recorded"` | `stages` | Which design to draw. |
+| `asleep` | `number` | per state | Minutes asleep. |
+| `usual` | `number` | `500` | Your usual, in minutes. |
+| `when` | `ReactNode` | per state | When it was measured. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `note` | `ReactNode` | per state | A line under the plot. |
+| `segments` | `SleepSegment[]` | example night | The stages. |
+| `bedtime` | `string` | `11:10 pm` | Left time label. |
+| `wakeTime` | `string` | `7:10 am` | Right time label. |
+| `devices` | `SleepNightCardDevice[]` | per state | Both devices, for `two-devices-differ`. |

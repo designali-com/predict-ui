@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-spot-checks-demo",
+  "type": "registry:block",
+  "description": "Spot checks card by site",
+  "files": [
+    {
+      "path": "registry/predict/health/card-spot-checks/card-spot-checks-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardSpotChecks } from \"@workspace/ui/predict/health/card-spot-checks\"\n\nexport function CardSpotChecksDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardSpotChecks />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

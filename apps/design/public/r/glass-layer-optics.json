@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-layer-optics",
+  "type": "registry:block",
+  "description": "Glass layer refraction and blur",
+  "files": [
+    {
+      "path": "registry/predict/glass/glass-layer/glass-layer-optics.tsx",
+      "content": "\"use client\"\n\nimport { useId, useMemo, useState } from \"react\"\n\nimport { GlassLayer } from \"@workspace/ui/components/liquid-glass/glass-layer\"\n\nexport function GlassLayerOptics() {\n  const id = useId()\n  const [refraction, setRefraction] = useState(1)\n  const [blur, setBlur] = useState(0)\n  const optics = useMemo(() => ({ refraction }), [refraction])\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-6\">\n      <div className=\"relative flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-chart-2\">\n        <span\n          aria-hidden\n          className=\"absolute text-7xl font-semibold text-primary\"\n        >\n          PREDICT\n        </span>\n        <div data-glass-host=\"\" className=\"h-28 w-56 rounded-3xl\">\n          <GlassLayer tint={0.1} blur={blur} swell={false} optics={optics} />\n        </div>\n      </div>\n      <div className=\"grid gap-4 text-sm\">\n        <label htmlFor={`${id}-refraction`} className=\"grid gap-2\">\n          <span className=\"tabular-nums\">Refraction: {refraction.toFixed(1)}</span>\n          <input\n            id={`${id}-refraction`}\n            type=\"range\"\n            min={0}\n            max={3}\n            step={0.1}\n            value={refraction}\n            onChange={(event) => setRefraction(Number(event.target.value))}\n            className=\"w-full accent-primary\"\n          />\n        </label>\n        <label htmlFor={`${id}-blur`} className=\"grid gap-2\">\n          <span className=\"tabular-nums\">Blur: {blur} px</span>\n          <input\n            id={`${id}-blur`}\n            type=\"range\"\n            min={0}\n            max={16}\n            step={1}\n            value={blur}\n            onChange={(event) => setBlur(Number(event.target.value))}\n            className=\"w-full accent-primary\"\n          />\n        </label>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

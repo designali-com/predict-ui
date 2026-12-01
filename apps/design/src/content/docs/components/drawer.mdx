@@ -1,0 +1,108 @@
+---
+title: Drawer
+description: "A panel that slides in from an edge and closes with a swipe."
+---
+
+## Demos
+
+A bottom drawer inside a phone-sized frame. Swipe down or press Cancel to close it.
+
+<ComponentPreview name="drawer-demo" />
+
+## Usage
+
+Use a drawer for a short task on a phone screen: confirm a booking, pick a filter, read a tip. It keeps the screen behind it in view. For a large panel on desktop, use a [Sheet](/docs/components/sheet).
+
+Import it from `@workspace/ui/components/drawer`.
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@workspace/ui/components/drawer"
+```
+
+```tsx
+<Drawer showSwipeHandle>
+  <DrawerTrigger render={<Button />}>Book a test</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Book your next panel</DrawerTitle>
+      <DrawerDescription>A nurse visits your home.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+### Anatomy
+
+- **Drawer** — Holds the open state, the swipe direction and the snap points.
+- **DrawerTrigger** — Opens the drawer. Pass a button through `render`.
+- **DrawerContent** — The frosted panel. It renders the portal, the backdrop and the swipe handle for you.
+- **DrawerHeader** — Holds the title and description. Centred on bottom and top drawers.
+- **DrawerTitle** — Names the drawer for screen readers. Always include it.
+- **DrawerDescription** — Muted supporting text.
+- **DrawerFooter** — Actions, pushed to the bottom.
+- **DrawerClose** — Closes the drawer. Pass a button through `render`.
+- **DrawerSwipeHandle**, **DrawerOverlay**, **DrawerPortal** — The parts **DrawerContent** uses. Export them only to build your own content.
+
+### Notes
+
+- The backdrop and panel are positioned `absolute`. Pass `container` to **DrawerContent** to keep the drawer inside a frame, such as a phone screen. That frame needs `relative` and `overflow-hidden`.
+- The backdrop has no colour of its own. The panel is frosted glass.
+- `swipeDirection` is also the edge the drawer opens from. Left and right drawers take 75% of the width, and 24rem from `sm` up.
+- Bottom and top drawers stop 6rem short of the screen height.
+- With `snapPoints`, the drawer rests at each point and the backdrop stays at least half visible.
+- Nested drawers stack. The one behind shrinks and dims.
+
+## Examples
+
+### Snap points
+
+`snapPoints={[0.4, 1]}` opens the drawer at 40% height. Drag it up to see the rest.
+
+<ComponentPreview name="drawer-snap-points" />
+
+### Side
+
+Set `swipeDirection="right"` to open from the right edge.
+
+<ComponentPreview name="drawer-side" />
+
+### Non-modal
+
+Set `modal={false}`. There is no backdrop, and the screen behind stays usable.
+
+<ComponentPreview name="drawer-non-modal" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### Drawer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Open on first render. |
+| `open` | `boolean` | — | Open state when controlled. |
+| `onOpenChange` | `(open) => void` | — | Called when the drawer opens or closes. |
+| `swipeDirection` | `"down", "up", "left", or "right"` | `down` | Swipe that closes the drawer, and the edge it opens from. |
+| `snapPoints` | `(number or string)[]` | — | Resting heights. Numbers up to 1 are a share of the screen. Larger numbers and `px` or `rem` strings are fixed sizes. |
+| `modal` | `boolean or "trap-focus"` | `true` | `true` adds a backdrop and traps focus. `"trap-focus"` traps focus only. `false` does neither. |
+| `showSwipeHandle` | `boolean` | `false` | Show the grab bar on the panel. |
+
+### DrawerContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `container` | `HTMLElement` or ref | `document.body` | Element the drawer portals into. |
+| `className` | `string` | — | Classes merged onto the panel. |

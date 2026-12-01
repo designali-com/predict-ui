@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "twin-age-bar-demo",
+  "type": "registry:block",
+  "description": "Age bar with calendar and biological age",
+  "files": [
+    {
+      "path": "registry/predict/health/twin-age-bar/twin-age-bar-demo.tsx",
+      "content": "\"use client\"\n\nimport { TwinAgeBar } from \"@workspace/ui/predict/health/twin-age-bar\"\n\nexport function TwinAgeBarDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <TwinAgeBar fill=\"filled\" calendarAge={38} biologicalAge={41} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

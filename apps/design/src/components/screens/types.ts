@@ -1,6 +1,6 @@
 import type * as React from "react"
 
-/** One screen from the Figma "App Design" page: Section 8 (app) or Section 9 (desktop). */
+/** One phone screen from the Figma "Proposed" flows (Section 1 of the Predict file). */
 export interface ScreenEntry {
   /** URL-safe id, unique across all groups. */
   slug: string
@@ -23,10 +23,12 @@ export const screenSizes: Record<ScreenPlatform, { width: number; height: number
 export interface ScreenGroup {
   slug: string
   title: string
+  /** One line about the flow, shown under its title. */
+  description?: string
   screens: ScreenEntry[]
 }
 
-export const FIGMA_FILE_URL = "https://www.figma.com/design/gAnjUgpK63tTzC9AgOyGma/Predict"
+export const FIGMA_FILE_URL = "https://www.figma.com/design/wTe6Wm4VCxZ8AIOL1FPA6c/Predict"
 
 export function figmaNodeUrl(nodeId: string) {
   return `${FIGMA_FILE_URL}?node-id=${nodeId.replace(":", "-")}`

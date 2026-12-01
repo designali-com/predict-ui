@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-today-tile-all",
+  "type": "registry:block",
+  "description": "Every measure tile",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-today-tile/wearable-today-tile-all.tsx",
+      "content": "\"use client\"\n\nimport { WearableTodayTile, type WearableTodayTileKind } from \"@workspace/ui/predict/health/wearable-today-tile\"\n\nconst tiles: WearableTodayTileKind[] = [\"resting-heart-rate\", \"hrv\", \"steps\", \"blood-pressure\", \"glucose\", \"weight\"]\n\nexport function WearableTodayTileAll() {\n  return (\n    <div className=\"grid w-full max-w-[364px] grid-cols-2 justify-items-center gap-3\">\n      {tiles.map((tile) => (\n        <WearableTodayTile key={tile} tile={tile} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

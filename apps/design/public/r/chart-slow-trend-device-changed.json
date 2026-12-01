@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-slow-trend-device-changed",
+  "type": "registry:block",
+  "description": "Slow trend that restarts after a new scale",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-slow-trend/chart-slow-trend-device-changed.tsx",
+      "content": "\"use client\"\n\nimport { ChartSlowTrend } from \"@workspace/ui/predict/health/chart-slow-trend\"\n\nexport function ChartSlowTrendDeviceChanged() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSlowTrend range={30} fill=\"device-changed\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

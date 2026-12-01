@@ -1,0 +1,62 @@
+---
+title: Quality Chip
+description: "A short, neutral note on how good a measure's data is."
+---
+
+## Demos
+
+Every kind.
+
+<ComponentPreview name="quality-chip-demo" />
+
+## Usage
+
+Put it on a row or a tile. On a full page, say the state in a sentence instead.
+
+Import it from `@workspace/ui/predict/health/quality-chip`.
+
+```tsx
+import { QualityChip } from "@workspace/ui/predict/health/quality-chip"
+```
+
+```tsx
+<QualityChip kind="stale_sync">Not synced since 4 Nov</QualityChip>
+```
+
+### Anatomy
+
+- **Glyph** — 6px. An open ring when something is missing or in doubt, a filled dot for information.
+- **Label** — Medium, 13px, in the main text colour.
+
+### Notes
+
+- It is text, not a control. It has no hover, press or focus state.
+- It is always neutral. It never turns red or violet.
+- Open ring: `no_source`, `stale_sync`, `gap`, `conflict`. Filled dot: `device_switch`, `immature_baseline`, `sparse`, `clean`.
+- `clean` is only for the source sheet. Do not draw it on a filled card.
+- Each kind has a default label. Pass children to say more, like the date.
+
+## Examples
+
+### Missing data
+
+Open rings, with labels from the data.
+
+<ComponentPreview name="quality-chip-missing" />
+
+### Information
+
+Filled dots.
+
+<ComponentPreview name="quality-chip-info" />
+
+## Props
+
+Unlisted props pass through to the `span`.
+
+### QualityChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `QualityChipKind` | `no_source` | The data state. |
+| `children` | `ReactNode` | by kind | Replaces the default label. |

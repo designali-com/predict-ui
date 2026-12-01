@@ -62,7 +62,7 @@ export function DocsSidebar({
                         {name}
                       </Link>} 
                       isActive={
-                        href === "/docs" || href === "/docs/components" || href === "/biomarkers"
+                        href === "/docs" || href === "/biomarkers"
                           ? pathname === href
                           : pathname.startsWith(href)
                       }

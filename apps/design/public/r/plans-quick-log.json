@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plans-quick-log",
+  "type": "registry:block",
+  "description": "Food quick log with saved toast",
+  "files": [
+    {
+      "path": "registry/predict/app/plans/plans-quick-log.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { FoodQuickLog, PlanToast } from \"@workspace/ui/predict/app/plans\"\n\nexport function PlansQuickLog() {\n  const [saved, setSaved] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex min-h-[420px] w-[402px] max-w-full flex-col items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(160deg,#ebe6fe,#c9b6f2_60%,#420080)] p-6 font-app\">\n      {saved !== null ? (\n        <PlanToast\n          className=\"w-[354px]\"\n          title={`${saved || \"Meal\"} saved`}\n          description=\"About 24 g, 52 of 110 g today\"\n          actions={[{ label: \"Undo\", onClick: () => setSaved(null) }]}\n        />\n      ) : (\n        <FoodQuickLog usual={[\"Dal and rice\", \"Curd\", \"Two eggs\", \"Roti and sabzi\"]} onSave={setSaved} />\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

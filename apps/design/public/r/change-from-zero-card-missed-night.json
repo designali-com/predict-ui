@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-card-missed-night",
+  "type": "registry:block",
+  "description": "Change from zero with a missed night",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero-card/change-from-zero-card-missed-night.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZeroCard } from \"@workspace/ui/predict/health/change-from-zero-card\"\n\nexport function ChangeFromZeroCardMissedNight() {\n  return <ChangeFromZeroCard state=\"missed-night\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

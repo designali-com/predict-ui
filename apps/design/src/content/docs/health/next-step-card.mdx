@@ -1,0 +1,91 @@
+---
+title: Next Step Card
+description: "The one thing to do about a result, and who set it."
+---
+
+## Demos
+
+A result in range. The step is a date to retest.
+
+<ComponentPreview name="next-step-card-demo" />
+
+## Usage
+
+Put it under a result, on the result page or the Twin. Show one next step per result.
+
+Import it from `@workspace/ui/predict/health/next-step-card`.
+
+```tsx
+import { NextStepCard } from "@workspace/ui/predict/health/next-step-card"
+```
+
+```tsx
+<NextStepCard
+  route="severe"
+  title="Next step for LDL cholesterol"
+  body="Dr Rao has a slot on Tue 1 Dec."
+  source="Dr Rao reviewed this on 14 Nov"
+  actionLabel="Book Tue 10:30 with Dr Rao"
+  onAction={() => book()}
+/>
+```
+
+### Anatomy
+
+- **Card** — Lavender liquid glass, 20px corners, 20px padding.
+- **Title** — "Next step for" and the marker.
+- **Body** — What to do.
+- **Source** — Who set the step, and when.
+- **Action** — A white glass button. A violet button on `severe` and `extreme`.
+- **Share link** — An ink, underlined link. Shown on `moderate`.
+
+### Notes
+
+- The route comes from clinician-owned thresholds. Do not pick it on the client.
+- Always say who set the step. A step with no source should not be shown.
+- On `severe` and `extreme` the booking button outranks every other primary on the screen. Keep no other violet button next to it.
+- Every text has a default per route. Pass your own copy with `body`, `source` and `actionLabel`.
+
+## Examples
+
+### Mild
+
+One habit worth trying.
+
+<ComponentPreview name="next-step-card-mild" />
+
+### Moderate
+
+Talk it through and retest. A link shares the result with your own doctor.
+
+<ComponentPreview name="next-step-card-moderate" />
+
+### Severe
+
+A booking with a named doctor, on a violet button.
+
+<ComponentPreview name="next-step-card-severe" />
+
+### Extreme
+
+The doctor has kept a slot today.
+
+<ComponentPreview name="next-step-card-extreme" />
+
+## Props
+
+Unlisted props pass through to the card.
+
+### NextStepCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `route` | `"normal" or "mild" or "moderate" or "severe" or "extreme"` | `normal` | How far the result is from range. Figma: Route. |
+| `title` | `ReactNode` | `Next step for LDL cholesterol` | The card title. |
+| `body` | `ReactNode` | by route | What to do. |
+| `source` | `ReactNode` | by route | Who set the step, and when. |
+| `actionLabel` | `ReactNode` | by route | The button label. |
+| `onAction` | `() => void` | — | Called when the button is pressed. |
+| `showShare` | `boolean` | `true` on `moderate` | Show the share link. |
+| `shareLabel` | `ReactNode` | `Share this result with your own doctor` | The share link label. |
+| `onShare` | `() => void` | — | Called when the share link is pressed. |

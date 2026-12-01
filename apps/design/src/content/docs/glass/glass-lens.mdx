@@ -11,7 +11,7 @@ Tabs with a rounded lens. Switch tabs, or drag the lens.
 
 ## Usage
 
-Use it to put the lens on tabs you already have. For a ready-made control, use [Glass Tabs](/docs/components/glass-tabs).
+Use it to put the lens on tabs you already have. For a ready-made control, use [Glass Tabs](/docs/glass/glass-tabs).
 
 Import it from `@workspace/ui/components/liquid-glass/glass-lens`.
 
@@ -22,28 +22,43 @@ import { GlassLens } from "@workspace/ui/components/liquid-glass/glass-lens"
 ```tsx
 <TabsList data-glass-host="" className="relative isolate">
   <GlassLens value={value} />
-  {/* tabs */}
+  <TabsTab value="overview">
+    {value === "overview" && (
+      <span data-glass-highlight="" className="absolute inset-0 rounded-lg bg-secondary" />
+    )}
+    <span className="relative z-20">Overview</span>
+  </TabsTab>
 </TabsList>
 ```
 
 ### Anatomy
 
 - **GlassLens** — The lens. It must be the first child of the container.
-- **`data-glass-highlight`** — Marks the flat highlight inside the selected option. Its colour and corners become those of the lens.
+- **`data-glass-highlight`** — The flat highlight inside the selected option. Its colour and corners become those of the lens.
 
 ### Notes
 
-- Options need `role="tab"` or `role="radio"`, which tab and radio components set for you.
-- Hide the highlight while the lens moves with `[[data-glass-moving]_&]:opacity-0`.
+- Options need `role="tab"` or `role="radio"`. Tab and radio components set it for you.
+- When the value changes, the lens leaves the old highlight, swells into clear glass, and settles on the new one.
+- Press and hold opens the lens in place. Drag it and let go to select the nearest option.
+- While the lens moves, the container has `data-glass-moving`. Hide the highlight with `[[data-glass-moving]_&]:opacity-0`.
+- While it travels, the container also has `data-glass-traveling`. Use it to paint the selected label as unselected.
+- Keep labels above the lens with `relative z-20`.
 - Without WebGL2, or with reduced motion, the highlight jumps.
 
-## Props
+## Examples
 
-These are the props you set most often.
+### Radio group
+
+A pill lens on plain buttons with `role="radio"`.
+
+<ComponentPreview name="glass-lens-radio" />
+
+## Props
 
 ### GlassLens
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string, number, or null` | — | The selected value. A change slides the lens. |
-| `disabled` | `boolean` | `false` | Turn the lens off. |
+| `value` | `string, number, or null` | — | The selected value. A change slides the lens. `null` selects nothing. |
+| `disabled` | `boolean` | `false` | Turn the lens off. The highlight stays. |

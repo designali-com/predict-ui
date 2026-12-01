@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "by-moment-card-one-reading",
+  "type": "registry:block",
+  "description": "A first meter reading",
+  "files": [
+    {
+      "path": "registry/predict/health/by-moment-card/by-moment-card-one-reading.tsx",
+      "content": "\"use client\"\n\nimport { ByMomentCard } from \"@workspace/ui/predict/health/by-moment-card\"\n\nexport function ByMomentCardOneReading() {\n  return <ByMomentCard state=\"one-reading\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Components",
+  "pages": [
+    "accordion",
+    "badge",
+    "button",
+    "calendar",
+    "card",
+    "collapsible",
+    "drawer",
+    "input",
+    "label",
+    "number-field",
+    "popover",
+    "scroll-area",
+    "separator",
+    "sheet",
+    "sidebar",
+    "skeleton",
+    "tabs",
+    "tooltip"
+  ]
+}

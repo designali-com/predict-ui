@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-source-row-sources",
+  "type": "registry:block",
+  "description": "Source rows for each device state",
+  "files": [
+    {
+      "path": "registry/predict/health/story-source-row/story-source-row-sources.tsx",
+      "content": "\"use client\"\n\nimport { StorySourceRow } from \"@workspace/ui/predict/health/story-source-row\"\n\nexport function StorySourceRowSources() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col\">\n      <StorySourceRow kind=\"source-used\" device=\"Apple Watch\" />\n      <StorySourceRow kind=\"source-used-other\" device=\"Apple Watch\" otherDevice=\"Garmin\" />\n      <StorySourceRow kind=\"source-not-synced\" device=\"Apple Watch\" since=\"Wed 4 Nov\" />\n      <StorySourceRow kind=\"source-disconnected\" app=\"Apple Health\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

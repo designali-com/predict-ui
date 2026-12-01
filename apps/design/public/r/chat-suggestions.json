@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-suggestions",
+  "type": "registry:block",
+  "description": "Chat suggestions and context chip",
+  "files": [
+    {
+      "path": "registry/predict/app/chat/chat-suggestions.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ChatContextChip, ChatSuggestion } from \"@workspace/ui/predict/app/chat\"\n\nexport function ChatSuggestions() {\n  const [context, setContext] = React.useState(true)\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-2 rounded-[32px] bg-tint p-3 font-app\">\n      {context ? (\n        <ChatContextChip className=\"self-start\" label=\"From Today: daily brief\" onRemove={() => setContext(false)} />\n      ) : null}\n      <ChatSuggestion title=\"Why is my HRV low?\" description=\"It dropped 12 ms since Sunday\" />\n      <ChatSuggestion title=\"What should I eat tonight?\" description=\"You have 58 g of protein left today\" />\n      <ChatSuggestion title=\"Am I sleeping enough?\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

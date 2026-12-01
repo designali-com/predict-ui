@@ -1,0 +1,77 @@
+---
+title: Source Line
+description: "Where a measure comes from. The whole row opens how sure we are."
+---
+
+## Demos
+
+One device supplies the measure.
+
+<ComponentPreview name="source-line-demo" />
+
+## Usage
+
+Put it under a metric. The whole row is one button. Open the source sheet from `onClick`.
+
+Import it from `@workspace/ui/predict/health/source-line`.
+
+```tsx
+import { SourceLine } from "@workspace/ui/predict/health/source-line"
+```
+
+```tsx
+<SourceLine kind="one-device" device="Apple Watch" onClick={openSourceSheet} />
+```
+
+### Anatomy
+
+- **Glyph** — A filled dot when data flows, an open ring when it does not.
+- **Device line** — The device or app, in the main text colour.
+- **Reason** — Why one device was used, on its own line.
+- **Link line** — "How sure are we", in the secondary colour.
+- **Chevron** — Shows that the row opens something.
+
+### Notes
+
+- The row is at least 44px high and full width. Text wraps; it never truncates.
+- `disconnected` has no link line. The card's own action says "Open settings".
+- Pressing draws a grey fill 8px past the text, with 12px corners. `pressed` draws it on purpose.
+- The reason comes from the server. Pass it in `reason`.
+
+## Examples
+
+### Used instead
+
+One device was chosen over another, with the reason.
+
+<ComponentPreview name="source-line-used-instead" />
+
+### Not synced
+
+The device has not sent data for a while.
+
+<ComponentPreview name="source-line-not-synced" />
+
+### Disconnected and pressed
+
+Access is off, and a row drawn pressed.
+
+<ComponentPreview name="source-line-disconnected" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### SourceLine
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"one-device" or "used-instead" or "not-synced" or "disconnected"` | `one-device` | What the source is doing. |
+| `device` | `string` | `Apple Watch` | The device. |
+| `otherDevice` | `string` | `Garmin` | The device not used, on `used-instead`. |
+| `reason` | `ReactNode` | — | Why, on `used-instead`. |
+| `since` | `string` | `Wed 4 Nov` | Last sync, on `not-synced`. |
+| `app` | `string` | `Apple Health` | The app, on `disconnected`. |
+| `label` | `ReactNode` | — | Replaces the first line. |
+| `linkLabel` | `ReactNode` | `How sure are we` | The link line. |
+| `pressed` | `boolean` | `false` | Draw the pressed look. |

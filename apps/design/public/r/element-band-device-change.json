@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-band-device-change",
+  "type": "registry:block",
+  "description": "Band that restarts after a device change",
+  "files": [
+    {
+      "path": "registry/predict/health/element-band/element-band-device-change.tsx",
+      "content": "\"use client\"\n\nimport { ElementBand } from \"@workspace/ui/predict/health/element-band\"\n\nexport function ElementBandDeviceChange() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ElementBand maturity=\"device-change\" deviceLabel=\"New watch\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

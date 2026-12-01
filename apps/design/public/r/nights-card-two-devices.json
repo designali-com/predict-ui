@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-two-devices",
+  "type": "registry:block",
+  "description": "Two devices read different values",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-two-devices.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardTwoDevices() {\n  return <NightsCard state=\"two-devices-differ\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

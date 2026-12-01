@@ -7,45 +7,13 @@ import { Badge } from "@workspace/ui/components/badge"
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
 
 import { PhoneFrame, type ScreenTheme } from "./phone-frame"
-import { desktopScreenGroups } from "./desktop/registry"
 import { screenGroups } from "./registry"
-import type { ScreenPlatform } from "./types"
+import { FIGMA_FILE_URL } from "./types"
 
-const platforms: {
-  value: ScreenPlatform
-  label: string
-  heading: string
-  description: string
-  groups: typeof screenGroups
-  scales: { value: string; label: string }[]
-  defaultScale: string
-}[] = [
-  {
-    value: "app",
-    label: "App",
-    heading: "App screens",
-    description: "Every phone screen from the PREDICT app design",
-    groups: screenGroups,
-    scales: [
-      { value: "0.4", label: "40%" },
-      { value: "0.6", label: "60%" },
-      { value: "1", label: "100%" },
-    ],
-    defaultScale: "0.6",
-  },
-  {
-    value: "desktop",
-    label: "Desktop",
-    heading: "Desktop screens",
-    description: "Every desktop screen from the PREDICT web design",
-    groups: desktopScreenGroups,
-    scales: [
-      { value: "0.25", label: "25%" },
-      { value: "0.4", label: "40%" },
-      { value: "0.6", label: "60%" },
-    ],
-    defaultScale: "0.4",
-  },
+const scales = [
+  { value: "0.4", label: "40%" },
+  { value: "0.6", label: "60%" },
+  { value: "1", label: "100%" },
 ]
 
 type ThemeMode = ScreenTheme | "both"
@@ -58,61 +26,27 @@ const themes: { value: ThemeMode; label: string }[] = [
 ]
 
 export function ScreensGallery() {
-  const [platformValue, setPlatformValue] = React.useState<ScreenPlatform>("app")
-  const platform = platforms.find((item) => item.value === platformValue) ?? platforms[0]!
-  const [scale, setScale] = React.useState(platform.defaultScale)
-  const [theme, setTheme] = React.useState<ThemeMode>("system")
-  const groups = platform.groups.filter((group) => group.screens.length > 0)
-
-  // `?platform=desktop` (or a `#desktop-…` anchor) opens the Desktop tab.
-  React.useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    if (params.get("platform") === "desktop" || window.location.hash.startsWith("#desktop")) {
-      selectPlatform("desktop")
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  function selectPlatform(value: ScreenPlatform) {
-    const next = platforms.find((item) => item.value === value) ?? platforms[0]!
-    setPlatformValue(next.value)
-    setScale(next.defaultScale)
-    const url = new URL(window.location.href)
-    if (next.value === "app") url.searchParams.delete("platform")
-    else url.searchParams.set("platform", next.value)
-    window.history.replaceState(null, "", url)
-  }
+  const [scale, setScale] = React.useState("0.6")
+  const [theme, setTheme] = React.useState<ThemeMode>("light")
+  const groups = screenGroups.filter((group) => group.screens.length > 0)
   const total = groups.reduce((sum, group) => sum + group.screens.length, 0)
 
   return (
     <div className="mx-auto max-w-7xl border-x">
       <section className="flex flex-col gap-6 border-b px-4 py-12 md:px-8">
         <div className="flex flex-col gap-2">
-          <h1 className="font-display text-heading-40 md:text-heading-48">{platform.heading}</h1>
+          <h1 className="font-display text-heading-40 md:text-heading-48">App screens</h1>
           <p className="max-w-xl text-sm">
-            {platform.description} ({total} screens), built with the components in{" "}
-            <code>@workspace/ui</code>.
+            The PREDICT app flows from{" "}
+            <a href={FIGMA_FILE_URL} target="_blank" rel="noreferrer" className="underline">
+              Figma
+            </a>{" "}
+            ({total} screens), built with the app kit in <code>@workspace/ui/predict/app</code>.
           </p>
         </div>
 
-        <Tabs
-          value={platform.value}
-          onValueChange={(value) => selectPlatform(value as ScreenPlatform)}
-        >
-          <TabsList aria-label="Platform">
-            {platforms.map((item) => (
-              <TabsTrigger key={item.value} value={item.value} className="px-6 py-2 text-sm">
-                {item.label}
-                <span className="opacity-60 tabular-nums">
-                  {item.groups.reduce((sum, group) => sum + group.screens.length, 0)}
-                </span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <nav className="flex flex-wrap gap-2">
+          <nav aria-label="Flows" className="flex flex-wrap gap-2">
             {groups.map((group) => (
               <Link key={group.slug} href={`#${group.slug}`}>
                 <Badge variant="outline" className="gap-1.5">
@@ -124,6 +58,15 @@ export function ScreensGallery() {
           </nav>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Tabs value={scale} onValueChange={(value) => setScale(value as string)}>
+              <TabsList aria-label="Scale">
+                {scales.map((item) => (
+                  <TabsTrigger key={item.value} value={item.value} className="px-4 py-2 text-xs">
+                    {item.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
             <Tabs value={theme} onValueChange={(value) => setTheme(value as ThemeMode)}>
               <TabsList aria-label="Screen theme">
                 {themes.map((item) => (
@@ -132,25 +75,28 @@ export function ScreensGallery() {
                   </TabsTrigger>
                 ))}
               </TabsList>
-            </Tabs> 
+            </Tabs>
           </div>
         </div>
       </section>
 
       {groups.length === 0 ? (
-        <p className="px-4 py-16 text-center text-sm text-muted-foreground md:px-8">
-          No {platform.label.toLowerCase()} screens yet.
-        </p>
+        <p className="px-4 py-16 text-center text-sm text-muted-foreground md:px-8">No screens yet.</p>
       ) : null}
 
       {groups.map((group) => (
         <section key={group.slug} id={group.slug} className="scroll-mt-20 border-b">
-          <header className="flex items-center gap-3 px-4 pt-10 md:px-8">
-            <span className="h-6 w-1 rounded-full bg-primary" />
-            <h2 className="text-heading-20 font-medium">{group.title}</h2>
-            <span className="text-xs text-muted-foreground">
-              {group.screens.length} {group.screens.length === 1 ? "screen" : "screens"}
-            </span>
+          <header className="flex flex-col gap-1 px-4 pt-10 md:px-8">
+            <div className="flex items-center gap-3">
+              <span className="h-6 w-1 rounded-full bg-primary" />
+              <h2 className="text-heading-20 font-medium">{group.title}</h2>
+              <span className="text-xs text-muted-foreground">
+                {group.screens.length} {group.screens.length === 1 ? "screen" : "screens"}
+              </span>
+            </div>
+            {group.description ? (
+              <p className="ps-4 text-sm text-muted-foreground">{group.description}</p>
+            ) : null}
           </header>
           <div className="flex gap-6 overflow-x-auto px-4 pt-6 pb-10 md:px-8">
             {group.screens.map((screen) =>

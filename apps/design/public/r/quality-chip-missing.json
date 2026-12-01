@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quality-chip-missing",
+  "type": "registry:block",
+  "description": "Quality chips for missing data",
+  "files": [
+    {
+      "path": "registry/predict/health/quality-chip/quality-chip-missing.tsx",
+      "content": "\"use client\"\n\nimport { QualityChip } from \"@workspace/ui/predict/health/quality-chip\"\n\nexport function QualityChipMissing() {\n  return (\n    <div className=\"flex flex-wrap gap-2\">\n      <QualityChip kind=\"stale_sync\">Not synced since 28 Nov</QualityChip>\n      <QualityChip kind=\"gap\">3 nights without a reading</QualityChip>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

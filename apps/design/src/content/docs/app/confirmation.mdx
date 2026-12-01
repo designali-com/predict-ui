@@ -1,0 +1,91 @@
+---
+title: Confirmation
+description: "Pages that confirm or ask before something happens, the red actions for deleting, and the frosted toast that reports a change."
+---
+
+## Demos
+
+"You are booked": a lavender disc, a violet line, a title and grey text.
+
+<ComponentPreview name="confirmation-demo" />
+
+## Usage
+
+Use these parts at the top of a confirmation page, and for destructive actions.
+
+Import them from `@workspace/ui/predict/app/confirmation`.
+
+```tsx
+import { ConfirmationHero, ConfirmationText } from "@workspace/ui/predict/app/confirmation"
+```
+
+```tsx
+<ConfirmationHero icon="M" eyebrow="You are booked" title="Thursday at 10:30 with Dr. Mehta">
+  <ConfirmationText>We will remind you the day before.</ConfirmationText>
+</ConfirmationHero>
+```
+
+### Anatomy
+
+- **ConfirmationHero** — A centred lavender disc with a letter or icon, an optional violet eyebrow, and a 28px `h1`. Children go below the title.
+- **ConfirmationText** — Centred grey text under the title, at most 330px wide.
+- **DangerButton** — The pale red pill for the one destructive action. 48px tall, 290px wide.
+- **DangerLink** — A red text action, 44px tall.
+- **DangerText** — Red text, for the title of a destructive row in a list.
+- **AppToast** — A frosted note that reports what just happened.
+
+### Notes
+
+- The disc is hidden from screen readers. Say what happened in the title.
+- Icons in the disc are sized for you: 52px in `lg`, 28px in `md`. Give the icon a `size-*` class to override it.
+- `AppToast` has `role="status"` and is announced politely. Set its position with `className`.
+- Use one `DangerButton` per page.
+
+## Examples
+
+### Small
+
+`size="md"`: the 64px disc with tighter spacing, and smaller text.
+
+<ComponentPreview name="confirmation-small" />
+
+### Danger
+
+A delete confirmation with `DangerButton`, `DangerLink`, and `DangerText` in a list row.
+
+<ComponentPreview name="confirmation-danger" />
+
+### Toast
+
+<ComponentPreview name="confirmation-toast" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### ConfirmationHero
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | — | A letter or an icon in the disc. |
+| `size` | `"lg" or "md"` | `lg` | The 120px disc, or the 64px one. |
+| `eyebrow` | `ReactNode` | — | Violet line under the disc. |
+| `title` | `ReactNode` | — | The page title. |
+
+### ConfirmationText
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"md" or "sm" or "xs"` | `md` | 16px, 15px or 14px text. |
+
+### DangerButton
+
+Takes the props of Base UI's `Button`.
+
+### DangerLink
+
+Takes the props of Base UI's `Button`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `weight` | `"regular" or "medium"` | `regular` | 16px regular, or 15px medium. |

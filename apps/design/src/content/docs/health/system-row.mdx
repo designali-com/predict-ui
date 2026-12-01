@@ -1,0 +1,69 @@
+---
+title: System Row
+description: "One body system on the Twin, and how its markers read."
+---
+
+## Demos
+
+The three states in a list.
+
+<ComponentPreview name="system-row-demo" />
+
+## Usage
+
+List the body systems on the Twin. Each row opens its system page.
+
+Import it from `@workspace/ui/predict/health/system-row`.
+
+```tsx
+import { SystemRow } from "@workspace/ui/predict/health/system-row"
+```
+
+```tsx
+<SystemRow
+  state="watch"
+  name="Liver"
+  detail="ALT and GGT outside the lab range"
+  onClick={() => openSystem("liver")}
+/>
+```
+
+### Anatomy
+
+- **Name** — The system, in ink.
+- **Detail** — One line on its markers.
+- **Glyph** — A check in a circle, "Watch" and a solid dot, or a hollow dot.
+- **Chevron** — Says the row opens a page.
+
+### Notes
+
+- Name the markers, not a count. "ALT and GGT", not "2 markers".
+- Not measured says what adds it.
+- The row is a real button, at least 60px high, with a 1px line under it.
+
+## Examples
+
+### N to watch
+
+Markers outside the lab range.
+
+<ComponentPreview name="system-row-watch" />
+
+### Not measured
+
+No markers yet.
+
+<ComponentPreview name="system-row-not-measured" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### SystemRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"in-range" or "watch" or "not-measured"` | `in-range` | How the markers read. Figma: State. |
+| `name` | `ReactNode` | by state | The system. |
+| `detail` | `ReactNode` | by state | One line on its markers. |
+| `watchLabel` | `ReactNode` | `Watch` | The word before the dot on `watch`. |

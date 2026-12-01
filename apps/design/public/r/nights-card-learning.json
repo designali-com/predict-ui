@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-learning",
+  "type": "registry:block",
+  "description": "First night, still learning, and a usual so far",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardLearning() {\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <NightsCard state=\"night-1\" />\n      <NightsCard state=\"still-learning\" />\n      <NightsCard state=\"usual-so-far\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

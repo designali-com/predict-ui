@@ -1,0 +1,68 @@
+---
+title: Change From Zero Card
+description: "A measure shown as change from the watch's own baseline, such as wrist temperature."
+---
+
+## Demos
+
+Each night is a stem from zero to its change.
+
+<ComponentPreview name="change-from-zero-card-demo" />
+
+## Usage
+
+Use it when the watch reports a change, not an absolute value.
+
+Import it from `@workspace/ui/predict/health/change-from-zero-card`.
+
+```tsx
+import { ChangeFromZeroCard } from "@workspace/ui/predict/health/change-from-zero-card"
+```
+
+```tsx
+<ChangeFromZeroCard value={0.1} nights={[-0.1, 0.2, 0, 0.1, -0.2, 0.1, 0.1]} />
+```
+
+### Anatomy
+
+- **Head** — The change, signed, with its unit.
+- **Zero line** — The watch's own baseline.
+- **Stems** — One a night. Last night is the solid dot.
+
+### Notes
+
+- Zero is the watch's baseline, not a healthy value. The caption says so.
+- `limit` sets how far the scale reaches each way. Values past it sit on the edge.
+- Until the baseline is set, the card counts nights instead of drawing stems.
+
+## Examples
+
+### Baseline not ready
+
+The watch is still setting its baseline.
+
+<ComponentPreview name="change-from-zero-card-not-ready" />
+
+### Missed night
+
+A dotted ring marks the night with no reading.
+
+<ComponentPreview name="change-from-zero-card-missed-night" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### ChangeFromZeroCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"usual" or "baseline-not-ready" or "missed-night"` | `usual` | Which design to draw. |
+| `value` | `number` | `0.1` | Last night's change. |
+| `unit` | `ReactNode` | `°C, wrist` | Unit after the number. |
+| `when` | `ReactNode` | `Last night` | When it was measured. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `nights` | `(number or null)[]` | per state | Seven nights of change. |
+| `days` | `string[]` | `T F S S M T Last night` | Labels under the nights. |
+| `limit` | `number` | `0.5` | Reach of the scale above and below zero. |
+| `progress` | `{ done, total }` | `{ done: 3, total: 5 }` | Nights for `baseline-not-ready`. |

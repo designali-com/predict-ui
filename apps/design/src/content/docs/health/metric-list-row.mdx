@@ -1,0 +1,78 @@
+---
+title: Metric List Row
+description: "One measure in the All metrics list: name, date, value and usual."
+---
+
+## Demos
+
+Resting heart rate with its usual under the value.
+
+<ComponentPreview name="metric-list-row-demo" />
+
+## Usage
+
+Use it in the All metrics list. Stack rows with no gap; each draws its own divider.
+
+Import it from `@workspace/ui/predict/health/metric-list-row`.
+
+```tsx
+import { MetricListRow } from "@workspace/ui/predict/health/metric-list-row"
+```
+
+```tsx
+<MetricListRow glyph="nights" value="58 bpm" usual="usual 55 to 62" onClick={openMetric} />
+```
+
+### Anatomy
+
+- **Glyph** — A 24px [Today glyph](/docs/health/today-tile#todayglyph) for the form of the measure.
+- **Name and date** — Body text, and the date under it.
+- **Value group** — The value, then the usual line.
+- **Chevron** — The row opens the metric page.
+- **Divider** — 1px, inset to 50px.
+
+### Notes
+
+- The row is 64px high and one button.
+- Every row keeps the usual line. It is a no-break space when there is none, so rows never change height.
+- Learning keeps the value and the date. Night measures say "9 nights to your usual"; the others say "Building your usual".
+- Wrist temperature hides its value while learning.
+- Holding the row fills it grey. `state="pressed"` draws that look.
+- Pass `divider={false}` on the last row of a group.
+
+## Examples
+
+### Filled
+
+All 12 glyphs.
+
+<ComponentPreview name="metric-list-row-filled" />
+
+### Learning
+
+All 12 glyphs while the usual is being learned.
+
+<ComponentPreview name="metric-list-row-learning" />
+
+### Pressed
+
+The held look.
+
+<ComponentPreview name="metric-list-row-pressed" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### MetricListRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glyph` | `TodayGlyphForm` | `nights` | The form of the measure. Sets the glyph and sample copy. |
+| `state` | `"filled" or "learning" or "pressed"` | `filled` | Learning changes the usual line. |
+| `name` | `ReactNode` | by glyph | The measure's name. |
+| `date` | `ReactNode` | `Sun 22 Nov` | When it was measured. |
+| `value` | `ReactNode` | by glyph | The value with its unit. |
+| `usual` | `ReactNode` | by glyph | The line under the value. |
+| `nightsToGo` | `number` | `9` | Nights left, on learning night measures. |
+| `divider` | `boolean` | `true` | Draw the inset divider. |

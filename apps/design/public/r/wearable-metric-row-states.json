@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-metric-row-states",
+  "type": "registry:block",
+  "description": "Learning and no reading rows",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-metric-row/wearable-metric-row-states.tsx",
+      "content": "\"use client\"\n\nimport { WearableMetricRow } from \"@workspace/ui/predict/health/wearable-metric-row\"\n\nexport function WearableMetricRowStates() {\n  return (\n    <div className=\"flex w-full max-w-[366px] flex-col gap-px overflow-hidden rounded-[28px]\">\n      <WearableMetricRow glyph=\"learning\" />\n      <WearableMetricRow glyph=\"no-reading\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

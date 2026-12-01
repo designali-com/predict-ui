@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "predict-button-variants",
+  "type": "registry:block",
+  "description": "Variants",
+  "files": [
+    {
+      "path": "registry/predict/app/predict-button/predict-button-variants.tsx",
+      "content": "\"use client\"\n\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function PredictButtonVariants() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 font-app\">\n      <PredictButton variant=\"primary\">Primary</PredictButton>\n      <PredictButton variant=\"soft\">Soft</PredictButton>\n      <PredictButton variant=\"accent\">Accent</PredictButton>\n      <PredictButton variant=\"outline\">Outline</PredictButton>\n      <PredictButton variant=\"ghost\">Ghost</PredictButton>\n      <PredictButton variant=\"destructive\">Delete</PredictButton>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

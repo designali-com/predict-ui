@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface-card-tones",
+  "type": "registry:block",
+  "description": "Tones",
+  "files": [
+    {
+      "path": "registry/predict/app/surface-card/surface-card-tones.tsx",
+      "content": "\"use client\"\n\nimport {\n  SurfaceCard,\n  SurfaceCardDescription,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nconst tones = [\n  { tone: \"glow\", title: \"Glow\", text: \"Lists and groups.\" },\n  { tone: \"lavender\", title: \"Lavender\", text: \"Examples and highlights.\" },\n  { tone: \"white\", title: \"White\", text: \"A step inside a page.\" },\n  { tone: \"dark\", title: \"Dark\", text: \"Over the body image.\" },\n] as const\n\nexport function SurfaceCardTones() {\n  return (\n    <div className=\"grid w-full max-w-2xl gap-4 font-app sm:grid-cols-2\">\n      {tones.map(({ tone, title, text }) => (\n        <SurfaceCard key={tone} tone={tone}>\n          <SurfaceCardHeader>\n            <SurfaceCardTitle size=\"sm\">{title}</SurfaceCardTitle>\n            <SurfaceCardDescription>{text}</SurfaceCardDescription>\n          </SurfaceCardHeader>\n        </SurfaceCard>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

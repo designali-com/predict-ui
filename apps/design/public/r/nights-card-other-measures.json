@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-other-measures",
+  "type": "registry:block",
+  "description": "Oxygen with no usual, HRV and walking heart rate",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-other-measures.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardOtherMeasures() {\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <NightsCard state=\"no-usual\" />\n      <NightsCard state=\"hrv\" />\n      <NightsCard state=\"walking\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

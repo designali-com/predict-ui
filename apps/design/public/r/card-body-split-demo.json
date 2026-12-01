@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-body-split-demo",
+  "type": "registry:block",
+  "description": "Body split card from a clinic analyser",
+  "files": [
+    {
+      "path": "registry/predict/health/card-body-split/card-body-split-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardBodySplit } from \"@workspace/ui/predict/health/card-body-split\"\n\nexport function CardBodySplitDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardBodySplit />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

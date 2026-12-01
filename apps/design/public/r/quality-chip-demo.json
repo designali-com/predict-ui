@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quality-chip-demo",
+  "type": "registry:block",
+  "description": "Every kind of quality chip",
+  "files": [
+    {
+      "path": "registry/predict/health/quality-chip/quality-chip-demo.tsx",
+      "content": "\"use client\"\n\nimport { QualityChip, type QualityChipKind } from \"@workspace/ui/predict/health/quality-chip\"\n\nconst kinds: QualityChipKind[] = [\n  \"no_source\",\n  \"stale_sync\",\n  \"gap\",\n  \"device_switch\",\n  \"immature_baseline\",\n  \"sparse\",\n  \"conflict\",\n  \"clean\",\n]\n\nexport function QualityChipDemo() {\n  return (\n    <div className=\"flex max-w-xl flex-wrap gap-2\">\n      {kinds.map((kind) => (\n        <QualityChip key={kind} kind={kind} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

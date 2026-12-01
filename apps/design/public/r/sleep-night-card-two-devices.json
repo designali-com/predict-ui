@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-card-two-devices",
+  "type": "registry:block",
+  "description": "Two devices measured different sleep",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night-card/sleep-night-card-two-devices.tsx",
+      "content": "\"use client\"\n\nimport { SleepNightCard } from \"@workspace/ui/predict/health/sleep-night-card\"\n\nexport function SleepNightCardTwoDevices() {\n  return <SleepNightCard state=\"two-devices-differ\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

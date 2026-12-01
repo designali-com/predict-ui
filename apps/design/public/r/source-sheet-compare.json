@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-sheet-compare",
+  "type": "registry:block",
+  "description": "Compare devices sheet with two lanes",
+  "files": [
+    {
+      "path": "registry/predict/health/source-sheet/source-sheet-compare.tsx",
+      "content": "\"use client\"\n\nimport { SourceSheet } from \"@workspace/ui/predict/health/source-sheet\"\n\nexport function SourceSheetCompare() {\n  return <SourceSheet kind=\"compare-devices\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

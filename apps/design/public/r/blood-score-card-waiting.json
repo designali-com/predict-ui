@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blood-score-card-waiting",
+  "type": "registry:block",
+  "description": "Blood score waiting and under 18",
+  "files": [
+    {
+      "path": "registry/predict/health/blood-score-card/blood-score-card-waiting.tsx",
+      "content": "\"use client\"\n\nimport { BloodScoreCard } from \"@workspace/ui/predict/health/blood-score-card\"\n\nexport function BloodScoreCardWaiting() {\n  return (\n    <div className=\"flex flex-wrap items-start justify-center gap-6\">\n      <BloodScoreCard state=\"waiting-for-a-report\" />\n      <BloodScoreCard state=\"not-shown-under-18\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

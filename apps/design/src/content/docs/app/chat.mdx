@@ -1,0 +1,156 @@
+---
+title: Chat
+description: "The Predict AI thread: the top bar and mode switch, messages, sources, suggestions and the composer."
+---
+
+## Demos
+
+A thread: the topic, a question, and a reply with its sources.
+
+<ComponentPreview name="chat-demo" />
+
+## Usage
+
+Use these parts to build the Predict AI screens.
+
+Import them from `@workspace/ui/predict/app/chat`.
+
+```tsx
+import {
+  ChatAiMessage,
+  ChatText,
+  ChatThreadHeader,
+  ChatUserMessage,
+} from "@workspace/ui/predict/app/chat"
+```
+
+```tsx
+<ChatThreadHeader title="Sleep last night" />
+<ChatUserMessage time="7:42 am">Why did I sleep so badly?</ChatUserMessage>
+<ChatAiMessage>
+  <ChatText>You fell asleep 50 minutes later than usual.</ChatText>
+</ChatAiMessage>
+```
+
+### Anatomy
+
+- **ChatTopBar** — The bar 55px from the top: a menu button at the start, `center` in the middle and `end` at the end.
+- **ChatIconButton** — The 48px outlined round button of the top bar.
+- **ChatModeSwitch** — Chat, voice or camera: three round tabs in a white pill.
+- **ChatAvatar** — Predict's mark on a violet disc. 20px, or 40px with `size="md"`.
+- **ChatThreadHeader** — A white card with the thread's topic and a menu button.
+- **ChatSuggestion** — A question Predict suggests, with why it suggests it.
+- **ChatContextChip** — What the question came from, with a Remove button.
+- **ChatUserMessage** — What the person wrote: a lavender bubble on the right with its time under it.
+- **ChatAiMessage** — Predict's reply: the mark, then a column of text, sources and cards.
+- **ChatText** — A paragraph of the reply. `tone="muted"` is a 14px grey aside.
+- **ChatCard** — A white card inside a reply.
+- **ChatSources** — Wraps a `ChatSourcesTrigger` and a `ChatSourcesPanel` so the trigger opens the panel.
+- **ChatSourcesTrigger** — The lavender pill that opens the sources.
+- **ChatSourcesPanel** — The white card of sources.
+- **ChatSourceRow** — One source: an icon on lavender, what was read and where from.
+- **ChatLink** — A violet text button with a chevron.
+- **ChatComposer** — Add, type or speak: the row over the dock.
+
+### Notes
+
+- `ChatTopBar` always draws the menu button. When there is no `end`, it keeps an empty 48px space so the middle stays centred.
+- `ChatModeSwitch` starts on chat. Pass `value` and `onValueChange` to control it. The values are `"chat"`, `"voice"` and `"camera"` (the `ChatMode` type).
+- `ChatSources` is ui-sdk's Collapsible. Put the trigger and panel inside it.
+- `ChatAvatar` is hidden from screen readers.
+- `ChatComposer` has a fixed 236px input between two 48px buttons. Give it at least 348px.
+- Use `inputProps` to control the composer's input, for example `value` and `onChange`.
+
+## Examples
+
+### Top bar
+
+The top bar with the mode switch in the middle and a new chat button at the end.
+
+<ComponentPreview name="chat-top-bar" />
+
+### Suggestions
+
+Suggested questions under a context chip. Press Remove to drop the chip.
+
+<ComponentPreview name="chat-suggestions" />
+
+### Card
+
+A reply with a card and a muted aside.
+
+<ComponentPreview name="chat-card" />
+
+### Composer
+
+The row to add, type or speak.
+
+<ComponentPreview name="chat-composer" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### ChatTopBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `center` | `ReactNode` | — | The middle, usually `ChatModeSwitch`. |
+| `end` | `ReactNode` | — | The end, usually a `ChatIconButton`. |
+| `onMenu` | `() => void` | — | Called by the menu button. |
+
+### ChatAvatar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" or "md"` | `sm` | 20px or 40px. |
+
+### ChatThreadHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The topic. Required. Long titles are cut off. |
+| `onMore` | `() => void` | — | Called by the menu button. |
+
+### ChatSuggestion
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The question. Required. |
+| `description` | `ReactNode` | — | Why Predict suggests it. |
+
+### ChatContextChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Where the question came from. Required. |
+| `onRemove` | `() => void` | — | Called by the Remove button. |
+
+### ChatUserMessage
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `time` | `ReactNode` | — | The time under the bubble. |
+
+### ChatText
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"default" or "muted"` | `default` | A 16px paragraph, or a 14px grey aside. |
+
+### ChatSourceRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | — | The device's icon. Required. |
+| `title` | `ReactNode` | — | What was read. Required. |
+| `source` | `ReactNode` | — | Where it came from. |
+
+### ChatComposer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `"Ask anything"` | The input's placeholder and label. |
+| `onAdd` | `() => void` | — | Called by the add button. |
+| `onVoice` | `() => void` | — | Called by the speak button. |
+| `inputProps` | `InputProps` | — | Props for the input. |

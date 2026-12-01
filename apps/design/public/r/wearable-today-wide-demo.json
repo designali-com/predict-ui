@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-today-wide-demo",
+  "type": "registry:block",
+  "description": "Last night card with five measures",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-today-wide/wearable-today-wide-demo.tsx",
+      "content": "\"use client\"\n\nimport { WearableTodayWide } from \"@workspace/ui/predict/health/wearable-today-wide\"\n\nexport function WearableTodayWideDemo() {\n  return <WearableTodayWide card=\"five-measures\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

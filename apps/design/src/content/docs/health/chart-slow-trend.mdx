@@ -1,0 +1,80 @@
+---
+title: Chart Slow Trend
+description: "A measure that moves slowly, such as weight. Dots are weigh-ins and the line is their 7-day mean."
+---
+
+## Demos
+
+Weight over 7, 30 or 90 days. The glass range control switches the range.
+
+<ComponentPreview name="chart-slow-trend-demo" />
+
+## Usage
+
+Use it for a measure that drifts over weeks. The middle line is drawn for you from the points.
+
+Import it from `@workspace/ui/predict/health/chart-slow-trend`.
+
+```tsx
+import { ChartSlowTrend } from "@workspace/ui/predict/health/chart-slow-trend"
+```
+
+```tsx
+<ChartSlowTrend
+  range={30}
+  points={[
+    { day: 0, value: 72.5 },
+    { day: 12, value: 72.7 },
+    { day: 29, value: 72.4 },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Scale** — "75" and "70 kg" on the left.
+- **Dots** — 6px. Each one is a weigh-in, or a weekly mean at 90 days.
+- **Middle line** — The centred 7-day mean of weigh-ins from one scale.
+- **Newest** — A 2px ink ring.
+- **Post** — A 1px line where a new scale starts, with its label to the left.
+
+### Notes
+
+- `y` is 32 at `scale[1]` and 112 at `scale[0]`. The plot runs from x 56 to 330.
+- The line never spans two scales. Before the change, dots and line are in the secondary colour.
+- On `few-weigh-ins` there is no line, and the count sits above the plot.
+- Weight moves through the day. Say so in the measure's text, not on the chart.
+
+## Examples
+
+### Few weigh-ins
+
+Three weigh-ins in 90 days. Dots only, no line.
+
+<ComponentPreview name="chart-slow-trend-few" />
+
+### Device changed
+
+A new scale on 18 Nov. The line restarts after the post.
+
+<ComponentPreview name="chart-slow-trend-device-changed" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartSlowTrend
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | Days the chart covers. |
+| `fill` | `"filled" or "few-weigh-ins" or "device-changed"` | `filled` | Which state to draw. |
+| `points` | `{ day, value }[]` | example data | Oldest first. The last one gets the ring. |
+| `changeDay` | `number` | by range | The first day on the new scale. |
+| `changeLabel` | `ReactNode` | `New scale, 18 Nov` | Label by the post. |
+| `unit` | `string` | `kg` | The unit label. |
+| `scale` | `[number, number]` | `[70, 75]` | Values at the bottom and top. |
+| `startLabel` | `ReactNode` | by range | First date under the plot. |
+| `endLabel` | `ReactNode` | by range | Last date under the plot. |
+| `note` | `ReactNode` | built from the count | The count on `few-weigh-ins`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

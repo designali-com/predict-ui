@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-checks",
+  "type": "registry:block",
+  "description": "Report checks before saving",
+  "files": [
+    {
+      "path": "registry/predict/app/report/report-checks.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ReportCheck } from \"@workspace/ui/predict/app/report\"\n\nexport function ReportChecks() {\n  const [fixed, setFixed] = React.useState(false)\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-2 font-app\">\n      <ReportCheck title=\"24 markers read\" description=\"From City Labs, 24 Nov\" />\n      <ReportCheck title=\"Date of the test\" description=\"Tue 24 Nov, 8:10 am\" />\n      <ReportCheck\n        attention={!fixed}\n        title={fixed ? \"Unit fixed\" : \"Check one unit\"}\n        description={fixed ? \"Vitamin D is in ng/mL\" : \"Vitamin D looks like nmol/L. Press to fix.\"}\n        onClick={() => setFixed((value) => !value)}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

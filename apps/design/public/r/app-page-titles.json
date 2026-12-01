@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-page-titles",
+  "type": "registry:block",
+  "description": "Title sizes",
+  "files": [
+    {
+      "path": "registry/predict/app/app-page/app-page-titles.tsx",
+      "content": "\"use client\"\n\nimport { PageLead, PageTitle } from \"@workspace/ui/predict/app/app-page\"\n\nexport function AppPageTitles() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-6 font-app\">\n      <div className=\"flex flex-col gap-2\">\n        <PageTitle size=\"lg\">Good morning</PageTitle>\n        <PageLead>Large, 40px.</PageLead>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <PageTitle size=\"md\">Care team</PageTitle>\n        <PageLead>Medium, 36px.</PageLead>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <PageTitle size=\"sm\">Plans</PageTitle>\n        <PageLead tone=\"subtle\">Small, 28px, with a subtle lead.</PageLead>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

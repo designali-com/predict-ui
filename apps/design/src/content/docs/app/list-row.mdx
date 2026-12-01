@@ -1,0 +1,81 @@
+---
+title: List Row
+description: "Rows inside a surface card: a person, a test, or a reading with its unit."
+---
+
+## Demos
+
+A care team list with a letter tile, a photo and an icon tile.
+
+<ComponentPreview name="list-row-demo" />
+
+## Usage
+
+Use it for lists inside a [Surface Card](/docs/app/surface-card). Wrap the rows in a `ListGroup`.
+
+Import them from `@workspace/ui/predict/app/list-row`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import { ListGroup, ListRow } from "@workspace/ui/predict/app/list-row"
+```
+
+```tsx
+<ListGroup>
+  <ListRow leading={<IconTile>M</IconTile>} title="Dr. Mehta" description="Your doctor" meta="Book" />
+  <ListRow title="Resting heart rate" value="58" unit="bpm" />
+</ListGroup>
+```
+
+### Anatomy
+
+- **ListGroup** — A column of rows with `role="list"`.
+- **ListRow** — One row: leading content, title and description lines, then meta, value, trailing content and a chevron.
+
+### Notes
+
+- A row is a Base UI button by default. Pass `onClick` to make it do something.
+- Set `static` for a row that does nothing. It renders a plain `div`, with no hover and no chevron.
+- The chevron shows on button rows and hides on static rows. Set `chevron` to override.
+- Pass an array to `description` for several lines.
+- The value shows whenever `value` is set, including `0`.
+
+## Examples
+
+### Metrics
+
+A divided list of readings with units.
+
+<ComponentPreview name="list-row-metrics" />
+
+### Static and dense
+
+Static rows with less padding, as in report lists, and a chip at the end.
+
+<ComponentPreview name="list-row-static" />
+
+## Props
+
+### ListGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `divided` | `boolean` | `false` | Draw hairlines between rows. |
+
+### ListRow
+
+Unlisted props pass through to the Base UI Button.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The main line. Required. |
+| `leading` | `ReactNode` | — | Content at the start, such as an `IconTile` or a `PersonAvatar`. |
+| `description` | `ReactNode or ReactNode[]` | — | One line under the title, or one line per array item. |
+| `meta` | `ReactNode` | — | Grey text at the end, such as "Book". |
+| `value` | `ReactNode` | — | A large reading at the end. |
+| `unit` | `ReactNode` | — | The unit after the value. |
+| `trailing` | `ReactNode` | — | Anything else at the end, before the chevron. |
+| `chevron` | `boolean` | `!static` | Show the chevron. |
+| `static` | `boolean` | `false` | Render as plain content instead of a button. |
+| `dense` | `boolean` | `false` | 7px instead of 12px above and below. |
+| `valueClassName` | `string` | — | Classes for the value. |
+| `unitClassName` | `string` | — | Classes for the unit. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface-card-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/app/surface-card/surface-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\nimport {\n  SurfaceCard,\n  SurfaceCardDescription,\n  SurfaceCardEyebrow,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nexport function SurfaceCardDemo() {\n  return (\n    <SurfaceCard className=\"w-[370px] max-w-full gap-4 font-app\">\n      <SurfaceCardHeader>\n        <SurfaceCardEyebrow>Your next step</SurfaceCardEyebrow>\n        <SurfaceCardTitle>Book your blood test</SurfaceCardTitle>\n        <SurfaceCardDescription>A nurse comes to your home. It takes about 15 minutes.</SurfaceCardDescription>\n      </SurfaceCardHeader>\n      <PredictButton size=\"md\" className=\"self-start\">\n        Pick a time\n      </PredictButton>\n    </SurfaceCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

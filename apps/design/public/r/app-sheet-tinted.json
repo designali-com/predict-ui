@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-sheet-tinted",
+  "type": "registry:block",
+  "description": "Bottom sheet with violet scrim",
+  "files": [
+    {
+      "path": "registry/predict/app/app-sheet/app-sheet-tinted.tsx",
+      "content": "\"use client\"\n\nimport { AppSheet, AppSheetDescription, AppSheetTitle } from \"@workspace/ui/predict/app/app-sheet\"\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppSheetTinted() {\n  return (\n    <div className=\"relative h-[360px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10\">\n      <p className=\"p-8 text-2xl\">Your plan</p>\n      <AppSheet\n        aria-label=\"Pause your plan\"\n        scrimClassName=\"bg-brand/30\"\n        handleClassName=\"h-[5px] w-11 bg-[#dadada] dark:bg-white/25\"\n      >\n        <AppSheetTitle>Pause your plan?</AppSheetTitle>\n        <AppSheetDescription>You can start it again at any time.</AppSheetDescription>\n        <PredictButton variant=\"soft\" block>\n          Pause for a week\n        </PredictButton>\n      </AppSheet>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

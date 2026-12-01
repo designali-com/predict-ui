@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-device-changed",
+  "type": "registry:block",
+  "description": "A new watch, so the usual starts again",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-device-changed.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardDeviceChanged() {\n  return <NightsCard state=\"device-changed\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

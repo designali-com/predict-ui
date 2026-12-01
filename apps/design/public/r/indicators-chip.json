@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicators-chip",
+  "type": "registry:block",
+  "description": "Chips",
+  "files": [
+    {
+      "path": "registry/predict/app/indicators/indicators-chip.tsx",
+      "content": "\"use client\"\n\nimport { AppChip } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsChip() {\n  return (\n    <div className=\"flex flex-col items-center gap-4 font-app\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <AppChip>From Today: daily brief</AppChip>\n        <AppChip tone=\"outline\">Example</AppChip>\n        <AppChip tone=\"brand\">New</AppChip>\n        <AppChip tone=\"warning\">Needs review</AppChip>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <AppChip size=\"sm\">In range</AppChip>\n        <AppChip size=\"sm\" tone=\"warning\">Low</AppChip>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

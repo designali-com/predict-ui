@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-nights-demo",
+  "type": "registry:block",
+  "description": "Nights chart over 30 nights with a solid usual band",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-nights/chart-nights-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChartNights } from \"@workspace/ui/predict/health/chart-nights\"\n\nexport function ChartNightsDemo() {\n  return <ChartNights range={30} fill=\"solid-band\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

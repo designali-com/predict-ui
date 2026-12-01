@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-sheet-fix-reading",
+  "type": "registry:block",
+  "description": "Leave a reading out sheet",
+  "files": [
+    {
+      "path": "registry/predict/health/source-sheet/source-sheet-fix-reading.tsx",
+      "content": "\"use client\"\n\nimport { SourceSheet } from \"@workspace/ui/predict/health/source-sheet\"\n\nexport function SourceSheetFixReading() {\n  return <SourceSheet kind=\"fix-reading\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

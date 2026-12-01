@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-month-day-totals",
+  "type": "registry:block",
+  "description": "Month card, day totals",
+  "files": [
+    {
+      "path": "registry/predict/health/card-month/card-month-day-totals.tsx",
+      "content": "\"use client\"\n\nimport { CardMonth } from \"@workspace/ui/predict/health/card-month\"\n\nexport function CardMonthDayTotals() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMonth form=\"day-totals\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

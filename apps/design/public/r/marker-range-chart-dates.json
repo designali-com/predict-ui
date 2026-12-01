@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-range-chart-dates",
+  "type": "registry:block",
+  "description": "Marker range with earlier results",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-range-chart/marker-range-chart-dates.tsx",
+      "content": "\"use client\"\n\nimport { MarkerRangeChart } from \"@workspace/ui/predict/health/marker-range-chart\"\n\nexport function MarkerRangeChartDates() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-6\">\n      <MarkerRangeChart severity=\"normal\" value={3.4} earlier={[{ value: 2.6, otherLab: true }]} />\n      <MarkerRangeChart\n        severity=\"mild\"\n        value={4.62}\n        earlier={[\n          { value: 2.6, otherLab: true },\n          { value: 3.1 },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "App kit",
+  "pages": [
+    "app-page",
+    "predict-button",
+    "surface-card",
+    "list-row",
+    "person-avatar",
+    "app-field",
+    "indicators",
+    "body-hero",
+    "app-dock",
+    "app-sheet",
+    "app-glass",
+    "care",
+    "confirmation",
+    "icons",
+    "clinician",
+    "family",
+    "report",
+    "chat",
+    "metric-charts",
+    "plans"
+  ]
+}

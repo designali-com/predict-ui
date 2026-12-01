@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-band-broken",
+  "type": "registry:block",
+  "description": "Band with broken edges while it settles",
+  "files": [
+    {
+      "path": "registry/predict/health/element-band/element-band-broken.tsx",
+      "content": "\"use client\"\n\nimport { ElementBand } from \"@workspace/ui/predict/health/element-band\"\n\nexport function ElementBandBroken() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ElementBand maturity=\"broken\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

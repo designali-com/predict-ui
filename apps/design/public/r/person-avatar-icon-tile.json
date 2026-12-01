@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "person-avatar-icon-tile",
+  "type": "registry:block",
+  "description": "Icon tile",
+  "files": [
+    {
+      "path": "registry/predict/app/person-avatar/person-avatar-icon-tile.tsx",
+      "content": "\"use client\"\n\nimport { BloodTestIcon, ClockIcon } from \"@workspace/ui/predict/app/icons\"\nimport { IconTile } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function PersonAvatarIconTile() {\n  return (\n    <div className=\"flex items-center gap-4 rounded-[24px] bg-lavender/30 p-6 font-app\">\n      <IconTile>M</IconTile>\n      <IconTile>\n        <BloodTestIcon />\n      </IconTile>\n      <IconTile tone=\"white\">\n        <ClockIcon />\n      </IconTile>\n      <IconTile tone=\"brand\">A</IconTile>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

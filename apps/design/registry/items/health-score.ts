@@ -1,0 +1,142 @@
+import type { Registry } from "shadcn/schema"
+
+export const items: Registry["items"] = [
+  {
+    name: "daily-score-card-demo",
+    description: "Daily score card with a score",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "daily-score-card-early",
+    description: "Early score from fewer nights",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-early.tsx", type: "registry:block" }],
+  },
+  {
+    name: "daily-score-card-learning",
+    description: "Learning nights before a score",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-learning.tsx", type: "registry:block" }],
+  },
+  {
+    name: "daily-score-card-stale",
+    description: "Stale and recalculating scores",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-stale.tsx", type: "registry:block" }],
+  },
+  {
+    name: "daily-score-card-unscored",
+    description: "Not enough nights and under 18",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-unscored.tsx", type: "registry:block" }],
+  },
+  {
+    name: "daily-score-card-loading",
+    description: "Daily score card loading",
+    type: "registry:block",
+    files: [{ path: "health/daily-score-card/daily-score-card-loading.tsx", type: "registry:block" }],
+  },
+  {
+    name: "score-part-row-demo",
+    description: "Score parts in, above and below usual",
+    type: "registry:block",
+    files: [{ path: "health/score-part-row/score-part-row-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "score-part-row-missing",
+    description: "Score parts not worn and waiting",
+    type: "registry:block",
+    files: [{ path: "health/score-part-row/score-part-row-missing.tsx", type: "registry:block" }],
+  },
+  {
+    name: "blood-score-card-demo",
+    description: "Blood score with eight parts",
+    type: "registry:block",
+    files: [{ path: "health/blood-score-card/blood-score-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "blood-score-card-missing",
+    description: "Blood score with parts missing",
+    type: "registry:block",
+    files: [{ path: "health/blood-score-card/blood-score-card-missing.tsx", type: "registry:block" }],
+  },
+  {
+    name: "blood-score-card-waiting",
+    description: "Blood score waiting and under 18",
+    type: "registry:block",
+    files: [{ path: "health/blood-score-card/blood-score-card-waiting.tsx", type: "registry:block" }],
+  },
+  {
+    name: "blood-score-card-loading",
+    description: "Blood score card loading",
+    type: "registry:block",
+    files: [{ path: "health/blood-score-card/blood-score-card-loading.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-range-chart-demo",
+    description: "Marker against the lab range",
+    type: "registry:block",
+    files: [{ path: "health/marker-range-chart/marker-range-chart-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-range-chart-severities",
+    description: "Marker range at every severity",
+    type: "registry:block",
+    files: [{ path: "health/marker-range-chart/marker-range-chart-severities.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-range-chart-dates",
+    description: "Marker range with earlier results",
+    type: "registry:block",
+    files: [{ path: "health/marker-range-chart/marker-range-chart-dates.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-card-demo",
+    description: "Marker card in the normal range",
+    type: "registry:block",
+    files: [{ path: "health/marker-card/marker-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-card-severities",
+    description: "Marker cards mild and extreme",
+    type: "registry:block",
+    files: [{ path: "health/marker-card/marker-card-severities.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-card-older",
+    description: "Marker card with an older result",
+    type: "registry:block",
+    files: [{ path: "health/marker-card/marker-card-older.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-card-held-back",
+    description: "Marker held back or not read",
+    type: "registry:block",
+    files: [{ path: "health/marker-card/marker-card-held-back.tsx", type: "registry:block" }],
+  },
+  {
+    name: "marker-card-no-range",
+    description: "Marker with no lab range",
+    type: "registry:block",
+    files: [{ path: "health/marker-card/marker-card-no-range.tsx", type: "registry:block" }],
+  },
+  {
+    name: "compare-tests-card-demo",
+    description: "Two tests from the same lab",
+    type: "registry:block",
+    files: [{ path: "health/compare-tests-card/compare-tests-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "compare-tests-card-differs",
+    description: "Two tests from different labs",
+    type: "registry:block",
+    files: [{ path: "health/compare-tests-card/compare-tests-card-differs.tsx", type: "registry:block" }],
+  },
+  {
+    name: "compare-tests-card-refused",
+    description: "Comparison refused, method unknown",
+    type: "registry:block",
+    files: [{ path: "health/compare-tests-card/compare-tests-card-refused.tsx", type: "registry:block" }],
+  },
+]

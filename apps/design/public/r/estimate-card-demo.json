@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "estimate-card-demo",
+  "type": "registry:block",
+  "description": "VO2 max estimates over six months",
+  "files": [
+    {
+      "path": "registry/predict/health/estimate-card/estimate-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { EstimateCard } from \"@workspace/ui/predict/health/estimate-card\"\n\nexport function EstimateCardDemo() {\n  return <EstimateCard state=\"six-months\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

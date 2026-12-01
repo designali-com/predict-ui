@@ -1,0 +1,68 @@
+---
+title: Health Button
+description: "The button of the health cards: violet primary, white glass, and an underlined ghost."
+---
+
+## Demos
+
+The three styles.
+
+<ComponentPreview name="health-button-demo" />
+
+## Usage
+
+Use one primary per card. Use glass for a second action, and ghost for a quiet link-like action.
+
+Import it from `@workspace/ui/predict/health/health-button`.
+
+```tsx
+import { HealthButton } from "@workspace/ui/predict/health/health-button"
+```
+
+```tsx
+<HealthButton variant="primary" onClick={ask}>Ask Predict AI</HealthButton>
+```
+
+### Anatomy
+
+- **Surface** — Violet tinted glass on primary, clear glass on glass, none on ghost. Built on `GlassLayer`.
+- **Label** — 17px Medium. Ghost is ink with a 1px underline, never violet.
+- **Spinner** — 16px, 8px before the label, while working.
+- **Focus ring** — 2px ink, 2px outside the button.
+
+### Notes
+
+- Every button is at least 48px high.
+- `variant` is Figma's Style. It is not called `style`, which React uses.
+- `state` draws a state on purpose. Real presses and keyboard focus draw the same looks.
+- `working` shows the spinner and `workingLabel`, and the button stops taking presses. Use a verb in -ing: "Syncing".
+- Glass pressed shrinks to 0.97 and turns grey, so it separates on a lavender card.
+- Disabled glass is an outline only.
+
+## Examples
+
+### States
+
+Default, pressed, disabled and focus, for each style.
+
+<ComponentPreview name="health-button-states" />
+
+### Working
+
+The label stays at full strength next to the spinner.
+
+<ComponentPreview name="health-button-working" />
+
+## Props
+
+Unlisted props pass through to the Base UI `Button`.
+
+### HealthButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"primary" or "glass" or "ghost"` | `primary` | The style. |
+| `state` | `"default" or "pressed" or "disabled" or "working" or "focus"` | `default` | A state to draw. |
+| `workingLabel` | `ReactNode` | `Syncing` | The label while working. |
+| `disabled` | `boolean` | `false` | Turns the button off. |
+| `children` | `ReactNode` | `Ask Predict AI` | The label. |

@@ -1,0 +1,74 @@
+---
+title: Twin Age Bar
+description: "Calendar age and biological age on one scale, each named in a legend."
+---
+
+## Demos
+
+A full panel. The ink span joins the calendar tick and the biological needle.
+
+<ComponentPreview name="twin-age-bar-demo" />
+
+## Usage
+
+Use it inside the Twin age card, or on the biological age page.
+
+Import it from `@workspace/ui/predict/health/twin-age-bar`.
+
+```tsx
+import { TwinAgeBar } from "@workspace/ui/predict/health/twin-age-bar"
+```
+
+```tsx
+<TwinAgeBar fill="filled" calendarAge={38} biologicalAge={41} />
+```
+
+### Anatomy
+
+- **Track** — A 12px rounded bar across the scale.
+- **Span** — Joins the two ages. Ink on `filled`, a pale band on `partial`.
+- **Calendar tick** — A 2px line at the calendar age.
+- **Needle** — A 16px ink dot at the biological age.
+- **Scale** — The end and middle years under the track.
+- **Legend** — Names both marks in words. Adds "Partial panel" on `partial`.
+
+### Notes
+
+- The scale runs 30 to 50 years by default. Change it with `min` and `max`.
+- Ages outside the scale sit at its ends.
+- The chart is `role="img"`. Its label says both ages and the scale.
+- The legend wraps at large text sizes. Marks never overlap words.
+
+## Examples
+
+### Coverage partial
+
+From a partial panel. The span is a pale band.
+
+<ComponentPreview name="twin-age-bar-partial" />
+
+### Learning
+
+No full panel yet. A faint track and one line.
+
+<ComponentPreview name="twin-age-bar-learning" />
+
+## Props
+
+Unlisted props pass through to the root `div`.
+
+### TwinAgeBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `fill` | `"filled" or "partial" or "learning"` | `filled` | How complete the panel is. Figma: Fill. |
+| `calendarAge` | `number` | `38` | Age in years from the birth date. |
+| `biologicalAge` | `number` | `41` | Biological age in years. |
+| `min` | `number` | `30` | Left end of the scale. |
+| `max` | `number` | `50` | Right end of the scale. |
+| `ticks` | `number[]` | ends and middle | Years shown under the track. |
+| `calendarLabel` | `ReactNode` | `Calendar 38` | Legend label for the tick. |
+| `biologicalLabel` | `ReactNode` | `Biological 41` | Legend label for the needle. |
+| `partialLabel` | `ReactNode` | `Partial panel` | Legend label on `partial`. |
+| `learningLabel` | `ReactNode` | `Appears after a full panel` | The line on `learning`. |
+| `aria-label` | `string` | from the ages | What a screen reader says. |

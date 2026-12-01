@@ -1,0 +1,84 @@
+---
+title: Chart Dots on Scale
+description: "One dot per night between two hairlines that mark the scale. No usual band."
+---
+
+## Demos
+
+Overnight SpO2 over 30 nights.
+
+<ComponentPreview name="chart-dots-on-scale-demo" />
+
+## Usage
+
+Use it for measures that have no usual band, like overnight SpO2 or walking heart rate.
+
+Import it from `@workspace/ui/predict/health/chart-dots-on-scale`.
+
+```tsx
+import { ChartDotsOnScale } from "@workspace/ui/predict/health/chart-dots-on-scale"
+```
+
+```tsx
+<ChartDotsOnScale
+  range={30}
+  values={nights}
+  scale={[90, 100]}
+  maxLabel="100%"
+  minLabel="90%"
+/>
+```
+
+### Anatomy
+
+- **Hairlines** — 1px lines at the top and bottom of the scale.
+- **Bound labels** — Right-aligned, 4px above each hairline.
+- **Marks** — One dot per night, with the newest inside a ring.
+- **Off scale** — A chevron at the edge and the value, never cut off.
+- **Axis** — The first and last night, with a note when nights are missing or unsynced.
+
+### Notes
+
+- Bounds come from the server for each measure. Never show a bound that reads as a clinical threshold.
+- Each dot is the night's value from the server, not its lowest reading.
+- It shares its geometry with [Chart Nights](/docs/health/chart-nights).
+- The default `aria-label` says the latest value and any night beyond the scale.
+
+## Examples
+
+### Missed and not synced
+
+Missed nights get rings and a count. Unsynced nights are said in the axis row.
+
+<ComponentPreview name="chart-dots-on-scale-gaps" />
+
+### Device changed
+
+Nights on the old watch are muted, behind a dotted post.
+
+<ComponentPreview name="chart-dots-on-scale-device-changed" />
+
+### Off scale
+
+A night below the scale, at 7 and 90 nights.
+
+<ComponentPreview name="chart-dots-on-scale-off-scale" />
+
+## Props
+
+### ChartDotsOnScale
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | Nights the chart spans. |
+| `fill` | `"filled" or "missed-nights" or "not-synced" or "device-changed" or "off-scale"` | `filled` | The state to draw. |
+| `values` | `(number or null or undefined)[]` | sample | One value per night, oldest first. |
+| `scale` | `[number, number]` | `[90, 100]` | The scale's bounds, low to high. |
+| `maxLabel` / `minLabel` | `ReactNode` | `"Scale max"` / `"Scale min"` | Bound labels. |
+| `deviceChangeAt` | `number` | 6 nights from the end | First night on the new device. |
+| `notSynced` | `number` | `4` on `not-synced` | Trailing nights not synced. |
+| `formatValue` | `(value: number) => string` | `"96%"` | Formats off-scale values and the accessible name. |
+| `startLabel` / `endLabel` | `ReactNode` | by range | Axis labels. |
+| `deviceLabel` | `ReactNode` | `"New watch"` | The post's label. |
+| `metric` | `string` | `"Overnight SpO2"` | Used in the accessible name. |
+| `latestDate` | `string` | — | Date of the newest reading. |

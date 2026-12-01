@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-card-demo",
+  "type": "registry:block",
+  "description": "Last night with sleep stages",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night-card/sleep-night-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { SleepNightCard } from \"@workspace/ui/predict/health/sleep-night-card\"\n\nexport function SleepNightCardDemo() {\n  return <SleepNightCard state=\"stages\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

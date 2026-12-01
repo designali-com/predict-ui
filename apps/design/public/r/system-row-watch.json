@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "system-row-watch",
+  "type": "registry:block",
+  "description": "Body system with markers to watch",
+  "files": [
+    {
+      "path": "registry/predict/health/system-row/system-row-watch.tsx",
+      "content": "\"use client\"\n\nimport { SystemRow } from \"@workspace/ui/predict/health/system-row\"\n\nexport function SystemRowWatchDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SystemRow state=\"watch\" name=\"Liver\" detail=\"ALT and GGT outside the lab range\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

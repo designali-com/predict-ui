@@ -6,6 +6,8 @@
     "ui",
     "glass",
     "tools",
-    "components"
+    "components",
+    "app",
+    "health"
   ]
 }

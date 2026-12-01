@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-dots-on-scale-demo",
+  "type": "registry:block",
+  "description": "Dots between scale bounds over 30 nights",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-dots-on-scale/chart-dots-on-scale-demo.tsx",
+      "content": "\"use client\"\n\nimport { ChartDotsOnScale } from \"@workspace/ui/predict/health/chart-dots-on-scale\"\n\nexport function ChartDotsOnScaleDemo() {\n  return <ChartDotsOnScale range={30} fill=\"filled\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

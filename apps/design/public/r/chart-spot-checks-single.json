@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-spot-checks-single",
+  "type": "registry:block",
+  "description": "Spot checks of one measure",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-spot-checks/chart-spot-checks-single.tsx",
+      "content": "\"use client\"\n\nimport { ChartSpotChecks } from \"@workspace/ui/predict/health/chart-spot-checks\"\n\nexport function ChartSpotChecksSingle() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSpotChecks form=\"single-checks\" range={30} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+---
+title: Change From Zero
+description: "Each night as a stem from your usual up or down to that night's change."
+---
+
+## Demos
+
+Wrist temperature as a change from your usual. Pick the range with the glass control.
+
+<ComponentPreview name="change-from-zero-demo" />
+
+## Usage
+
+Use it for measures read as a change, such as wrist temperature.
+
+Import it from `@workspace/ui/predict/health/change-from-zero`.
+
+```tsx
+import { ChangeFromZero } from "@workspace/ui/predict/health/change-from-zero"
+```
+
+```tsx
+<ChangeFromZero range={7} values={[0.2, -0.1, 0.3, -0.2, -0.4, -0.3, 0.3]} unit="°C" />
+```
+
+### Anatomy
+
+- **Zero line** — Your usual, labelled "Your usual".
+- **Scale labels** — The top and bottom of the scale, such as +0.5 °C and −0.5 °C.
+- **Stems** — One per night, with a round head. Thinner at 30 and 90 days.
+- **Halo** — A ring around the newest night.
+- **Device post** — On `device-changed`, a dotted line where the new device starts.
+- **Note** — A count at the bottom right, such as "4 nights not synced".
+
+### Notes
+
+- The newest change is read out in the chart's label, with its sign.
+- On `learning` there is no usual yet. The nights so far are small dots, with "4 of 28 nights".
+- On `device-changed`, stems before the post go grey. The new device draws dots, not stems, until its own usual exists.
+- At 90 days only the newest dot is drawn on `learning` and `device-changed`. The count carries the rest.
+
+## Examples
+
+### Learning
+
+No usual yet, so no zero line and no stems.
+
+<ComponentPreview name="change-from-zero-learning" />
+
+### Not synced
+
+The last four nights are not synced. The halo moves to the newest reading.
+
+<ComponentPreview name="change-from-zero-not-synced" />
+
+### Device changed
+
+A new watch. Its nights wait for their own usual.
+
+<ComponentPreview name="change-from-zero-device-changed" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### ChangeFromZero
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | How many nights the chart covers. |
+| `fill` | `"filled" or "learning" or "not-synced" or "device-changed"` | `filled` | The state. |
+| `values` | `(number or null)[]` | sample values | One change per night, oldest first. |
+| `scale` | `number` | `0.5` | The value at the top and bottom of the scale. |
+| `unit` | `string` | `°C` | The unit on the scale. |
+| `nightsSoFar`, `nightsNeeded` | `number` | `4`, `28` | Counts on `learning`. |
+| `unsynced` | `number` | `4` | Nights not synced, on `not-synced`. |
+| `newDeviceNights`, `nightsToGo` | `number` | `2`, `1` | Counts on `device-changed`. |
+| `deviceLabel` | `string` | `New watch` | The label over the post. |
+| `zeroLabel` | `string` | `Your usual` | The label on the zero line. |
+| `startLabel`, `endLabel` | `string` | by range | The axis dates. |
+| `note` | `ReactNode` | — | Replaces the bottom-right note. |

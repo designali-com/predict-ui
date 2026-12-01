@@ -1,0 +1,85 @@
+---
+title: Chart Estimate
+description: "Estimates a watch makes now and then, such as VO2 max. A lab test keeps its own row."
+---
+
+## Demos
+
+Estimates over 30 or 90 days. The glass tabs switch the range.
+
+<ComponentPreview name="chart-estimate-demo" />
+
+## Usage
+
+Use it for a measure the device estimates from time to time. Each estimate is a dot. The newest has the only ring.
+
+Import it from `@workspace/ui/predict/health/chart-estimate`.
+
+```tsx
+import { ChartEstimate } from "@workspace/ui/predict/health/chart-estimate"
+```
+
+```tsx
+<ChartEstimate
+  range={30}
+  estimates={[
+    { day: 5, value: 41.9 },
+    { day: 12, value: 42.4 },
+    { day: 26, value: 42.1 },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Unit** — Above the plot. With a lab test it reads "Watch estimates, ml/kg/min".
+- **Scale** — Two values on the left. The lower one sits on the floor line.
+- **Estimates** — 8px ink dots. The newest has a 1.5px ring in the secondary colour.
+- **Lab test row** — An 8px square with its value, or one line when the test is outside the range.
+- **State line** — Under the dates on `few-estimates`. It says how to get more.
+
+### Notes
+
+- The chart is 342px wide and always 210px tall, so a state line does not move the card.
+- `y` runs from `scale[0]` on the floor line to `scale[1]` 72px above it.
+- Never join or average a lab test with watch estimates. Pass it as `lab`.
+- The lab value is an example. Bind it to the lab report.
+
+## Examples
+
+### Few estimates
+
+Only three estimates in 90 days. The state line says how to get more.
+
+<ComponentPreview name="chart-estimate-few" />
+
+### With lab test
+
+The lab test falls inside the range, so it gets a square on its own row.
+
+<ComponentPreview name="chart-estimate-lab-test" />
+
+### Lab test outside the range
+
+The row names the test and says it is outside this range.
+
+<ComponentPreview name="chart-estimate-lab-outside" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartEstimate
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `30 or 90` | `30` | Days the chart covers. |
+| `fill` | `"filled" or "few-estimates" or "with-lab-test"` | `filled` | Which state to draw. |
+| `estimates` | `{ day, value }[]` | example data | Oldest first. The last one gets the ring. |
+| `lab` | `{ date, value, day? }` | example on `with-lab-test` | A lab test. Leave out `day` when it falls outside the range. |
+| `unit` | `string` | `ml/kg/min` | The unit label. |
+| `scale` | `[number, number]` | `[30, 50]` | Values at the floor and at the top. |
+| `startLabel` | `ReactNode` | by range | First date under the plot. |
+| `endLabel` | `ReactNode` | by range | Last date under the plot. |
+| `note` | `ReactNode` | by range | The state line on `few-estimates`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

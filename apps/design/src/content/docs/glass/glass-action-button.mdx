@@ -11,7 +11,7 @@ Press it: the droplet merges while the test is booked.
 
 ## Usage
 
-Use it for a single action that takes a moment and can succeed or fail, such as booking a test or uploading a report. For an action with no progress to show, use a [Glass Button](/docs/components/glass-button).
+Use it for a single action that takes a moment and can succeed or fail, such as booking a test or uploading a report. For an action with no progress to show, use a [Glass Button](/docs/glass/glass-button).
 
 Import it from `@workspace/ui/components/liquid-glass/glass-action-button`.
 
@@ -39,6 +39,8 @@ import { GlassActionButton } from "@workspace/ui/components/liquid-glass/glass-a
 
 - Return a promise from `onAction`. The button stays pending until it settles and ignores further presses.
 - If the action throws, the droplet splits off again and `onActionError` is called. Show the error next to the button.
+- `resetAfter` returns the button to idle after a success. By default it stays merged.
+- The pending and success labels are announced to screen readers.
 - Without WebGL2 it is a plain button with a divider.
 
 ## Examples

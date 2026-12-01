@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-week-card-gap",
+  "type": "registry:block",
+  "description": "A week with one night not recorded",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-week-card/sleep-week-card-gap.tsx",
+      "content": "\"use client\"\n\nimport { SleepWeekCard } from \"@workspace/ui/predict/health/sleep-week-card\"\n\nexport function SleepWeekCardGap() {\n  return <SleepWeekCard state=\"week-with-a-gap\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

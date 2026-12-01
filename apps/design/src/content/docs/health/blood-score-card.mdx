@@ -1,0 +1,83 @@
+---
+title: Blood Score Card
+description: "A score from a blood report, built from the eight parts of Life's Essential 8."
+---
+
+## Demos
+
+A scored report. The sentence names the two lowest parts.
+
+<ComponentPreview name="blood-score-card-demo" />
+
+## Usage
+
+Use it on the Health score page once a report is in. The method and "Not a diagnosis" stay on the card.
+
+Import it from `@workspace/ui/predict/health/blood-score-card`.
+
+```tsx
+import { BloodScoreCard } from "@workspace/ui/predict/health/blood-score-card"
+```
+
+```tsx
+<BloodScoreCard
+  state="scored"
+  score={68}
+  date="12 Nov"
+  parts={[
+    { label: "Diet", value: 63 },
+    { label: "Activity", value: 72 },
+    // … the eight parts in LE8 order
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Shell** — Lavender tinted glass, built on `GlassCard`.
+- **Value** — 40px score and "of 100". With parts missing it counts parts instead: "6 of 8 parts".
+- **Parts** — `BloodScoreParts`. One 6px bar per part, label on the left.
+- **Note** — "Method: AHA Life's Essential 8. Not a diagnosis."
+- **Action** — A glass `HealthButton`.
+
+### Notes
+
+- Keep the parts in LE8 order: Diet, Activity, Nicotine, Sleep, Weight (BMI), Cholesterol, Glucose, Blood pressure.
+- A part with `value: null` reads "Not scored yet".
+- The default sentence comes from `parts`. The server rule picks the two lowest parts. Pass `summary` to use the server's text.
+- The bars have `role="img"` and a label that lists every part.
+
+## Examples
+
+### Some parts missing
+
+<ComponentPreview name="blood-score-card-missing" />
+
+### Waiting and under 18
+
+No report yet, and not shown before age 20.
+
+<ComponentPreview name="blood-score-card-waiting" />
+
+### Loading
+
+<ComponentPreview name="blood-score-card-loading" />
+
+## Props
+
+Unlisted props pass through to the card's `GlassCard`.
+
+### BloodScoreCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"scored" or "some-parts-missing" or "waiting-for-a-report" or "not-shown-under-18" or "loading"` | `scored` | Figma: State. |
+| `title` | `ReactNode` | `Blood score` | Header title. |
+| `date` | `ReactNode` | `12 Nov` | The report date. |
+| `score` | `number` | `68` | 0 to 100, on `scored`. |
+| `parts` | `BloodScorePart[]` | example parts | `{ label, value: number or null }`. |
+| `summary` | `ReactNode` | per state | The sentence under the value. |
+| `note` | `ReactNode` | method line | Pass `null` to hide it. |
+| `actionLabel` | `ReactNode` | per state | "What each part means" or "Upload a report". |
+| `actionVariant` | `"primary" or "glass" or "ghost"` | `glass` | Button style. |
+| `onAction` | `() => void` | — | Called when the action is pressed. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-partial",
+  "type": "registry:block",
+  "description": "Metric page card with missed nights",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-partial.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardPartial() {\n  return <MetricPageCard state=\"partial\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

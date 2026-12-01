@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-nights-outside-usual",
+  "type": "registry:block",
+  "description": "Nights chart with nights above the usual",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-nights/chart-nights-outside-usual.tsx",
+      "content": "\"use client\"\n\nimport { ChartNights } from \"@workspace/ui/predict/health/chart-nights\"\n\nexport function ChartNightsOutsideUsual() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartNights range={30} fill=\"outside-usual\" />\n      <ChartNights range={7} fill=\"outside-usual-three-nights\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-glass-menu",
+  "type": "registry:block",
+  "description": "Glass circle that opens a menu",
+  "files": [
+    {
+      "path": "registry/predict/app/app-glass/app-glass-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarIcon, FileTextIcon, UsersIcon } from \"lucide-react\"\nimport { AppGlassMenu } from \"@workspace/ui/predict/app/app-glass\"\nimport { GridIcon } from \"@workspace/ui/predict/app/icons\"\n\nexport function AppGlassMenuDemo() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div\n      data-slot=\"app-screen\"\n      className=\"relative flex h-[340px] w-[402px] max-w-full items-end overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-6 font-app text-foreground ring-1 ring-foreground/10\"\n    >\n      <AppGlassMenu\n        label=\"Everything\"\n        open={open}\n        onOpenChange={setOpen}\n        items={[\n          { label: \"Care\", icon: <CalendarIcon /> },\n          { label: \"Family\", icon: <UsersIcon /> },\n          { label: \"Reports\", icon: <FileTextIcon /> },\n        ]}\n      >\n        <GridIcon />\n      </AppGlassMenu>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

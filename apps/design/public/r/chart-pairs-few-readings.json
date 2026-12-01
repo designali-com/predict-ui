@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-pairs-few-readings",
+  "type": "registry:block",
+  "description": "Paired readings with only a few readings",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-pairs/chart-pairs-few-readings.tsx",
+      "content": "\"use client\"\n\nimport { ChartPairs } from \"@workspace/ui/predict/health/chart-pairs\"\n\nexport function ChartPairsFewReadings() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartPairs range={7} fill=\"few-readings\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

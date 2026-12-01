@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-note",
+  "type": "registry:block",
+  "description": "Report notes",
+  "files": [
+    {
+      "path": "registry/predict/app/report/report-note.tsx",
+      "content": "\"use client\"\n\nimport { ReportNote } from \"@workspace/ui/predict/app/report\"\n\nexport function ReportNoteDemo() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-2 font-app\">\n      <ReportNote title=\"What it is\">LDL carries cholesterol to your arteries. Lower is better.</ReportNote>\n      <ReportNote title=\"What moves it\">Fibre, movement and sleep bring it down. So can medicine.</ReportNote>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

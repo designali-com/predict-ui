@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicators-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/app/indicators/indicators-demo.tsx",
+      "content": "\"use client\"\n\nimport { StageTrack } from \"@workspace/ui/predict/app/indicators\"\nimport {\n  SurfaceCard,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nexport function IndicatorsDemo() {\n  return (\n    <SurfaceCard tone=\"dark\" className=\"w-[370px] max-w-full gap-4 bg-[rgb(51_0_102)] font-app\">\n      <SurfaceCardHeader>\n        <SurfaceCardTitle>Your sample is at the lab</SurfaceCardTitle>\n      </SurfaceCardHeader>\n      <StageTrack stages={[\"Collected\", \"At the lab\", \"Report\"]} current={1} />\n    </SurfaceCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

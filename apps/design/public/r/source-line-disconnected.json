@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-line-disconnected",
+  "type": "registry:block",
+  "description": "Source line with access off, and pressed",
+  "files": [
+    {
+      "path": "registry/predict/health/source-line/source-line-disconnected.tsx",
+      "content": "\"use client\"\n\nimport { SourceLine } from \"@workspace/ui/predict/health/source-line\"\n\nexport function SourceLineDisconnected() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-2\">\n      <SourceLine kind=\"disconnected\" app=\"Apple Health\" />\n      <SourceLine kind=\"one-device\" pressed />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

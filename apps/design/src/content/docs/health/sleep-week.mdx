@@ -1,0 +1,82 @@
+---
+title: Sleep Week
+description: "Many nights of sleep: how long you slept against your usual, or when you went to bed and woke."
+---
+
+## Demos
+
+Sleep length. Pick the range with the glass control. Tap a night to select it.
+
+<ComponentPreview name="sleep-week-demo" />
+
+## Usage
+
+Put a Range Control above it and pass the range down.
+
+Import it from `@workspace/ui/predict/health/sleep-week`.
+
+```tsx
+import { SleepWeek } from "@workspace/ui/predict/health/sleep-week"
+```
+
+```tsx
+<SleepWeek form="length" range={7} nights={nights} source="Oura Ring" />
+```
+
+### Anatomy
+
+- **Readout** — The average and the source. When a night is selected, it names that night instead.
+- **Usual band** — On `length`, your usual length between two dashed edges.
+- **Bars** — One per night. At 90 days, one per week (13 weekly averages).
+- **Halo** — A ring around the newest night. It hides while a night is selected.
+- **Missed ring** — An open ring under a night with no reading.
+- **Axis** — The first and last date.
+
+### Notes
+
+- Each night is a real button. Its label reads the date, the length and the times.
+- Selecting a night greys the others. Tap it again to clear.
+- Pass `selected` and `onSelectedChange` to control the selection, for example to open Sleep Night in a sheet.
+- `when-you-slept` draws bedtime to wake time on a 22:00 to 07:00 scale.
+- At 90 days the missed ring sits under the week that holds the night.
+
+## Examples
+
+### When you slept
+
+Each capsule runs from bedtime to wake time.
+
+<ComponentPreview name="sleep-week-when-you-slept" />
+
+### Missed night
+
+The night with no reading leaves a gap and a ring.
+
+<ComponentPreview name="sleep-week-missed-night" />
+
+### Selected
+
+One night is selected and named in the readout.
+
+<ComponentPreview name="sleep-week-selected" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### SleepWeek
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"length" or "when-you-slept"` | `length` | Length bars or bedtime capsules. |
+| `range` | `7 or 30 or 90` | `7` | How many days the chart covers. |
+| `fill` | `"filled" or "missed-night" or "selected"` | `filled` | The state. `selected` starts with Sat 21 selected. |
+| `nights` | `(SleepWeekNight or null)[]` | sample nights | `{ label, bedtime, wake, asleep? }`. Times are hours after 21:00. |
+| `missed` | `number[]` | from `null` nights | Slots that get a missed ring. |
+| `usual` | `{ low, high }` | `350 to 460` | Your usual length, in minutes. |
+| `source` | `string` | `Oura Ring` | Named in the readout. |
+| `nightCount` | `number` | nights with a reading | The count in the readout. |
+| `selected` | `number or null` | — | The selected slot, when you control it. |
+| `onSelectedChange` | `(index) => void` | — | Called when a night is tapped. |
+| `startLabel`, `endLabel` | `string` | by range | The axis dates. |
+| `readout` | `ReactNode` | — | Replaces the readout line. |

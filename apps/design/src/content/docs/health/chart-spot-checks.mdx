@@ -1,0 +1,78 @@
+---
+title: Chart Spot Checks
+description: "Readings taken now and then, never joined by a line. Places get lanes of their own."
+---
+
+## Demos
+
+Temperature by mouth and by ear. The glass range control switches the range.
+
+<ComponentPreview name="chart-spot-checks-demo" />
+
+## Usage
+
+Use `place-lines` when the same measure is taken in different places. Use `single-checks` for one measure, such as a spot HRV check.
+
+Import it from `@workspace/ui/predict/health/chart-spot-checks`.
+
+```tsx
+import { ChartSpotChecks } from "@workspace/ui/predict/health/chart-spot-checks"
+```
+
+```tsx
+<ChartSpotChecks
+  form="single-checks"
+  range={30}
+  scale={[20, 80]}
+  scaleLabels={["20 ms", "80"]}
+  lanes={[{ label: "RMSSD", readings: [{ day: 3, value: 48 }, { day: 29, value: 42 }] }]}
+/>
+```
+
+### Anatomy
+
+- **Lane name** — In a left gutter: "Mouth", "Ear", or the measure.
+- **Lane** — Hairlines at its top and bottom. Place lanes are 36px tall.
+- **Marks** — 8px dots, or 7px squares for a second place. No line joins them.
+- **Newest** — The newest reading of all has a 2px ink ring.
+- **Scale** — On the right, stated once on the first lane.
+
+### Notes
+
+- Both place lanes share one scale, so it is labelled once.
+- An open ring means missed, so marks are always filled.
+- On `not-enough` a line above the plot gives the counts. Keep it to one line.
+- The plot runs from x 68 (places) or 76 (single checks) to 288.
+
+## Examples
+
+### Single checks
+
+One lane for RMSSD over 30 days.
+
+<ComponentPreview name="chart-spot-checks-single" />
+
+### Not enough
+
+One by mouth and one by ear so far.
+
+<ComponentPreview name="chart-spot-checks-not-enough" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartSpotChecks
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"place-lines" or "single-checks"` | `place-lines` | Lanes by place, or one lane. |
+| `range` | `7 or 30 or 90` | `7` | Days the chart covers. |
+| `fill` | `"filled" or "not-enough"` | `filled` | Which state to draw. |
+| `lanes` | `{ label, shape?, readings }[]` | example data | One lane per place, or one for the measure. |
+| `scale` | `[number, number]` | by form | Values at the bottom and top of every lane. |
+| `scaleLabels` | `[ReactNode, ReactNode]` | by form | Labels of the scale. |
+| `startLabel` | `ReactNode` | by range | First date under the plot. |
+| `endLabel` | `ReactNode` | by range | Last date under the plot. |
+| `note` | `ReactNode` | built from the counts | The line on `not-enough`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

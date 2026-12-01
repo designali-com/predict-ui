@@ -1,0 +1,120 @@
+---
+title: Daily Score Card
+description: "The daily wellness score from your watch's nights, with five parts against your usual."
+---
+
+## Demos
+
+A scored day. Four of five parts sit inside your usual.
+
+<ComponentPreview name="daily-score-card-demo" />
+
+## Usage
+
+Use it on Today and on the Health score page. It is a wellness score, not a diagnosis, and the card says so.
+
+Import it from `@workspace/ui/predict/health/daily-score-card`.
+
+```tsx
+import { DailyScoreCard } from "@workspace/ui/predict/health/daily-score-card"
+```
+
+```tsx
+<DailyScoreCard
+  state="scored"
+  score={80}
+  date="Sun 22 Nov"
+  parts={[
+    { label: "Resting HR", direction: "inside" },
+    { label: "HRV", direction: "inside" },
+    { label: "Breathing", direction: "inside" },
+    { label: "Temp", direction: "above" },
+    { label: "Sleep", direction: "inside" },
+  ]}
+  onAction={openWhatMoved}
+/>
+```
+
+### Anatomy
+
+- **Shell** — Lavender tinted glass, built on `GlassCard`. 20px corners and padding.
+- **Header** — Title on the left, date on the right.
+- **Ring** — `ScoreRing`, 88px. It fills clockwise from the top.
+- **Five marks** — `ScoreFiveMarks`. Each column has a 56 × 24 capsule for your usual and a 12px dot for last night.
+- **Nights marks** — `ScoreNightsMarks`. One slot per night while the score is learning.
+- **Note** — "A wellness score from your watch's nights. Not a diagnosis."
+- **Action** — A `HealthButton`, glass by default.
+
+### Notes
+
+- A dot above or below the capsule always gets the word "Above" or "Below". Position never carries the state alone.
+- A part that was not worn keeps an empty capsule and reads "Not worn".
+- The sentence next to the ring is worked out from `parts` on `scored`. Pass `summary` to replace it.
+- `stale` and `recalculating` draw the ring and dots in the secondary colour.
+- `stale` uses a primary action. Set `actionVariant="primary"` elsewhere only when this card holds the view's one violet.
+- The charts have `role="img"` and a label such as "4 of 5 inside your usual".
+
+## Examples
+
+### Early score
+
+A score from fewer nights. It settles at 14.
+
+<ComponentPreview name="daily-score-card-early" />
+
+### Learning
+
+No score yet. The ring counts nights so far.
+
+<ComponentPreview name="daily-score-card-learning" />
+
+### Stale and recalculating
+
+An older score while the watch has not synced, or while today's score is worked out.
+
+<ComponentPreview name="daily-score-card-stale" />
+
+### Not scored
+
+Not enough nights this week, and under 18.
+
+<ComponentPreview name="daily-score-card-unscored" />
+
+### Loading
+
+<ComponentPreview name="daily-score-card-loading" />
+
+## Props
+
+Unlisted props pass through to the card's `GlassCard`.
+
+### DailyScoreCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"scored" or "early-score" or "learning-no-score" or "not-enough-nights" or "off-under-18" or "stale" or "recalculating" or "loading"` | `scored` | Figma: State. |
+| `title` | `ReactNode` | `Daily score` | "Early score" on `early-score`. |
+| `date` | `ReactNode` | `Sun 22 Nov` | Caption on the right of the header. |
+| `score` | `number` | `80` | 0 to 100. `60` on `early-score`. |
+| `summary` | `ReactNode` | — | The sentence next to the ring. Each state has a default. |
+| `parts` | `DailyScorePart[]` | five parts | `{ label, direction: "inside" or "above" or "below" or "not-worn" }`. |
+| `nightsSoFar` | `number` | `6` | Learning: nights recorded. |
+| `nightsNeeded` | `number` | `14` | Nights before a score shows. |
+| `missedNights` | `number` | `0` | Each missed night adds a slot. |
+| `earlyNights` | `number` | `10` | Early score: nights it is from. |
+| `lastScoreDate` | `string` | `Sat 21 Nov` | Stale and recalculating. |
+| `device` | `string` | `Apple Watch` | Stale: the device that has not synced. |
+| `note` | `ReactNode` | "Not a diagnosis" line | Pass `null` to hide it. |
+| `actionLabel` | `ReactNode` | per state | Recalculating has no action. |
+| `actionVariant` | `"primary" or "glass" or "ghost"` | `glass` | `primary` on `stale`. |
+| `onAction` | `() => void` | — | Called when the action is pressed. |
+
+### ScoreRing
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | 0 to 100. Leave out to draw the track only. |
+| `label` | `ReactNode` | `value` | The big number. |
+| `caption` | `ReactNode` | — | Small line under the number, "of 14". |
+| `dim` | `boolean` | `false` | Draw in the secondary colour. |
+| `size` | `number` | `88` | Width and height in px. |

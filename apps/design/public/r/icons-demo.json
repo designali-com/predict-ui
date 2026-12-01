@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icons-demo",
+  "type": "registry:block",
+  "description": "All PREDICT app icons",
+  "files": [
+    {
+      "path": "registry/predict/app/icons/icons-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  AppleIcon,\n  BloodTestIcon,\n  ChevronLeftIcon,\n  ChevronRightIcon,\n  ClockIcon,\n  GridIcon,\n  PredictMark,\n  TodayIcon,\n  TwinIcon,\n} from \"@workspace/ui/predict/app/icons\"\n\nconst icons = [\n  { name: \"PredictMark\", icon: <PredictMark className=\"h-6 w-auto\" /> },\n  { name: \"TodayIcon\", icon: <TodayIcon /> },\n  { name: \"TwinIcon\", icon: <TwinIcon /> },\n  { name: \"GridIcon\", icon: <GridIcon /> },\n  { name: \"ChevronLeftIcon\", icon: <ChevronLeftIcon /> },\n  { name: \"ChevronRightIcon\", icon: <ChevronRightIcon /> },\n  { name: \"BloodTestIcon\", icon: <BloodTestIcon /> },\n  { name: \"ClockIcon\", icon: <ClockIcon /> },\n  { name: \"AppleIcon\", icon: <AppleIcon /> },\n]\n\nexport function IconsDemo() {\n  return (\n    <div className=\"grid w-full max-w-xl grid-cols-2 gap-3 font-app sm:grid-cols-3\">\n      {icons.map(({ name, icon }) => (\n        <div\n          key={name}\n          className=\"flex flex-col items-center gap-3 rounded-2xl border border-border p-4 text-foreground\"\n        >\n          <div className=\"flex h-8 items-center justify-center\">{icon}</div>\n          <span className=\"text-xs text-muted-foreground\">{name}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

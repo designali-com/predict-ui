@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-card-today",
+  "type": "registry:block",
+  "description": "Steps so far today",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals-card/day-totals-card-today.tsx",
+      "content": "\"use client\"\n\nimport { DayTotalsCard } from \"@workspace/ui/predict/health/day-totals-card\"\n\nexport function DayTotalsCardToday() {\n  return <DayTotalsCard state=\"today-so-far\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

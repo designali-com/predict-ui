@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-card-no-range",
+  "type": "registry:block",
+  "description": "Marker with no lab range",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-card/marker-card-no-range.tsx",
+      "content": "\"use client\"\n\nimport { MarkerCard } from \"@workspace/ui/predict/health/marker-card\"\n\nexport function MarkerCardNoRange() {\n  return <MarkerCard state=\"no-lab-range\" severity=\"none\" value={4.62} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

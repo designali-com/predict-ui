@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-no-number",
+  "type": "registry:block",
+  "description": "Metric page cards with no number: no data, error, disconnected",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-no-number.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardNoNumber() {\n  return (\n    <div className=\"flex w-full flex-wrap items-start justify-center gap-6\">\n      <MetricPageCard state=\"no-data\" />\n      <MetricPageCard state=\"error\" />\n      <MetricPageCard state=\"disconnected\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

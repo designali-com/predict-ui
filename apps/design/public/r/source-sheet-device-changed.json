@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-sheet-device-changed",
+  "type": "registry:block",
+  "description": "New device sheet",
+  "files": [
+    {
+      "path": "registry/predict/health/source-sheet/source-sheet-device-changed.tsx",
+      "content": "\"use client\"\n\nimport { SourceSheet } from \"@workspace/ui/predict/health/source-sheet\"\n\nexport function SourceSheetDeviceChanged() {\n  return <SourceSheet kind=\"device-changed\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

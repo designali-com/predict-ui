@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "change-from-zero-device-changed",
+  "type": "registry:block",
+  "description": "Change from zero after a new device",
+  "files": [
+    {
+      "path": "registry/predict/health/change-from-zero/change-from-zero-device-changed.tsx",
+      "content": "\"use client\"\n\nimport { ChangeFromZero } from \"@workspace/ui/predict/health/change-from-zero\"\n\nexport function ChangeFromZeroDeviceChanged() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChangeFromZero range={7} fill=\"device-changed\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

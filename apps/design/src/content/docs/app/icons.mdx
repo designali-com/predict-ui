@@ -1,0 +1,65 @@
+---
+title: Icons
+description: "The icons drawn in the PREDICT app flows. They follow the text colour."
+---
+
+## Demos
+
+Every icon in the kit.
+
+<ComponentPreview name="icons-demo" />
+
+## Usage
+
+Import icons from `@workspace/ui/predict/app/icons`.
+
+```tsx
+import { PredictMark, TodayIcon } from "@workspace/ui/predict/app/icons"
+```
+
+```tsx
+<TodayIcon filled className="text-white" />
+```
+
+### Anatomy
+
+- **PredictMark** — The PREDICT mark, two interlocking corners. 64 × 72.
+- **TodayIcon** — A clock, for the Today tab. 20px.
+- **TwinIcon** — A dashed ring with a centre dot, for the Twin tab. 20px.
+- **GridIcon** — Nine dots, for the Everything menu. 24px.
+- **ChevronLeftIcon** — Back. 20px.
+- **ChevronRightIcon** — A row's chevron. 16px.
+- **BloodTestIcon** — A capsule, for blood tests. 20px.
+- **ClockIcon** — A clock with a 1.6px stroke. 20px.
+- **AppleIcon** — The Apple logo, for "Continue with Apple". 14px.
+
+### Notes
+
+- Icons use `currentColor`. Set the colour with a `text-*` class.
+- Each icon has its own default size. Override it with `width` and `height`, or a `size-*` class.
+- Icons are hidden from screen readers. Label the button that holds them.
+- `TodayIcon filled` draws its hands in `--brand`. Use it on a brand-coloured fill.
+
+## Examples
+
+### Filled
+
+`TodayIcon` and `TwinIcon` take `filled` for the selected tab.
+
+<ComponentPreview name="icons-filled" />
+
+### Colour
+
+Icons take the colour of their text.
+
+<ComponentPreview name="icons-colors" />
+
+## Props
+
+All icons take the props of an `svg` element.
+
+### TodayIcon, TwinIcon
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filled` | `boolean` | `false` | The selected look. |

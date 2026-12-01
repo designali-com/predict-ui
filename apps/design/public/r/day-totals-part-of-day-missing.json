@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-part-of-day-missing",
+  "type": "registry:block",
+  "description": "Day totals with part of today missing",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals/day-totals-part-of-day-missing.tsx",
+      "content": "\"use client\"\n\nimport { DayTotals } from \"@workspace/ui/predict/health/day-totals\"\n\nexport function DayTotalsPartOfDayMissing() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <DayTotals range={30} fill=\"part-of-day-missing\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

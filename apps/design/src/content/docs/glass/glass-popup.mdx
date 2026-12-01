@@ -11,7 +11,7 @@ A popover that swells out of its button.
 
 ## Usage
 
-Use it for a popup the other glass components do not cover. For a menu or a list of values, use [Glass Dropdown Menu](/docs/components/glass-dropdown-menu) or [Glass Select](/docs/components/glass-select).
+Use it for a popup the other glass components do not cover. For a menu or a list of values, use [Glass Dropdown Menu](/docs/glass/glass-dropdown-menu) or [Glass Select](/docs/glass/glass-select).
 
 Import it from `@workspace/ui/components/liquid-glass/glass-popup`.
 
@@ -32,29 +32,48 @@ const popup = useGlassPopup()
 </PopoverTrigger>
 <PopoverContent data-glass-popup="" data-glass-skip="">
   <GlassPopupSurface popup={popup} />
-  <div data-glass-list="">…</div>
+  <div data-glass-list="">
+    <p data-glass-item="">…</p>
+  </div>
 </PopoverContent>
 ```
 
 ### Anatomy
 
-- **useGlassPopup** — Creates the shared glass.
-- **GlassPopupAnchor** — First child of the control.
-- **GlassPopupSurface** — First child of the popup.
-- **`data-glass-list`** and **`data-glass-item`** — Mark the content that fades in.
+- **useGlassPopup** — Creates the glass that the control and the popup share.
+- **GlassPopupAnchor** — First child of the control, marked `data-glass-host`.
+- **GlassPopupSurface** — First child of the popup content, marked `data-glass-popup` and `data-glass-skip`.
+- **`data-glass-list`** and **`data-glass-item`** — Mark the content that fades in. `role="listbox"`, `role="menu"`, `role="option"`, and `role="menuitem"` work too.
 
 ### Notes
 
-- Use it with popups from `@ui-sdk/react`. They set the state attributes the glass needs and wait for its exit.
+- The popup swells out of the control, holds on by a neck, and snaps free. Closing plays it backwards.
+- Use it with popups from `@ui-sdk/react`. They set `data-open` and `data-ending-style`, and wait for the glass to finish before they unmount.
+- The control and the popup get `data-glass-tone`. Use it to pick the text colour.
 - Set `--glass-i` on an item to its place in the queue, so items arrive one after another.
+- Add `data-glass-fill` to a control with its own background colour. The glass and the popup take that colour.
+- Add `data-glass-glow="off"` to stop the press light on a saturated fill.
+- Without WebGL2 the popup is a plain frosted panel and the control keeps its CSS look.
+
+## Examples
+
+### Match width
+
+`matchWidth` keeps the popup as wide as its control.
+
+<ComponentPreview name="glass-popup-match-width" />
+
+### Filled
+
+A control in the primary colour, with `data-glass-fill`.
+
+<ComponentPreview name="glass-popup-filled" />
 
 ## Props
 
-These are the props you set most often.
-
 ### useGlassPopup
 
-| Prop | Type | Default | Description |
+| Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `matchWidth` | `boolean` | `false` | Keep the popup as wide as its control. |
 
@@ -62,4 +81,4 @@ These are the props you set most often.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `popup` | `GlassPopup` | — | The result of `useGlassPopup`. |
+| `popup` | `GlassPopup` | — | The result of `useGlassPopup`. Pass the same one to both. |

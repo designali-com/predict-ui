@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "body-hero-demo",
+  "type": "registry:block",
+  "description": "Body hero with greeting, week dial and body",
+  "files": [
+    {
+      "path": "registry/predict/app/body-hero/body-hero-demo.tsx",
+      "content": "\"use client\"\n\nimport { BodyHero, DialWeek, Greeting } from \"@workspace/ui/predict/app/body-hero\"\n\nconst week = [\"28\", \"29\", \"30\", \"1\", \"2\", \"3\", \"4\"]\n\nexport function BodyHeroDemo() {\n  return (\n    <div className=\"relative h-[620px] w-[402px] overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10\">\n      <BodyHero src=\"/app/body.png\" dial={<DialWeek days={week} selected={3} />} />\n      <Greeting name=\"Rohan\" avatarSrc=\"/app/avatar-rohan.png\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

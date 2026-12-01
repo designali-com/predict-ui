@@ -11,7 +11,7 @@ A badge on the corner of a card. Hover the card to speed up the text.
 
 ## Usage
 
-Use it to draw the eye to something new or live. The text moves, so use one at a time, and use a [Badge](/docs/components/badge) for ordinary labels.
+Use it to draw the eye to something new or live. The text moves, so use one at a time, and use a Badge for ordinary labels.
 
 Import it from `@workspace/ui/components/liquid-glass/glass-badge`.
 
@@ -35,6 +35,9 @@ import { GlassBadge } from "@workspace/ui/components/liquid-glass/glass-badge"
 - Keep the text to one short word. It repeats as it flows.
 - Colour comes from its own `bg-*` and `text-*` classes.
 - With reduced motion the text is still and centred.
+- It is 64 px wide by default. Set a `w-*` class for longer words.
+- It ignores the pointer. Screen readers read the text once.
+- Without WebGL2 a CSS marquee runs instead.
 
 ## Examples
 

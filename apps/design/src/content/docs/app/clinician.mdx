@@ -1,0 +1,145 @@
+---
+title: Clinician
+description: "Pages, cards, rows, tabs and form parts of the clinician app."
+---
+
+## Demos
+
+The patients page: a title, two header pills and a card of patients sorted by how long they have waited.
+
+<ComponentPreview name="clinician-demo" />
+
+## Usage
+
+Use these parts to build the clinician app. Its pages are denser than the patient app, with a 10px gutter and 30px titles.
+
+Import them from `@workspace/ui/predict/app/clinician`.
+
+```tsx
+import {
+  ClinicianCard,
+  ClinicianPage,
+  ClinicianRow,
+  ClinicianSection,
+  ClinicianTitle,
+  WaitBadge,
+} from "@workspace/ui/predict/app/clinician"
+```
+
+```tsx
+<ClinicianPage>
+  <ClinicianTitle>Patients</ClinicianTitle>
+  <ClinicianCard>
+    <ClinicianSection>Needs review, 3</ClinicianSection>
+    <ClinicianRow leading={<WaitBadge days={23} />} title="Rohan K." description="LDL up" />
+  </ClinicianCard>
+</ClinicianPage>
+```
+
+### Anatomy
+
+- **ClinicianPage** — The scrolling column of a page. 48px from the top, 10px gutter, 16px between blocks. The scrollbar is hidden.
+- **ClinicianTitle** — The 30px page title, an `h1`.
+- **ClinicianLead** — The 15px grey line under the title.
+- **ClinicianPill** — A 44px header button. `tone="tint"` ("More") or `tone="lavender"` ("Add patient").
+- **ClinicianCard** — The lavender card rows sit in. It has `role="list"`, 40px corners and an 8px inset.
+- **ClinicianSection** — A violet 14px heading inside a card.
+- **ClinicianDivider** — The 1px rule between rows.
+- **ClinicianRow** — A row with an optional leading item, a title, a description, grey `meta`, `trailing` content and a chevron.
+- **WaitBadge** — How long a patient has waited: the number of days on a white tile.
+- **MetricRow** — A wearable reading with a 56 × 36 glyph, a title, a value and a unit.
+- **StatusChip** — A small lavender pill with a note ("Was 18").
+- **NoteCard** — A lavender card with a title and a paragraph.
+- **ClinicianTabs**, **ClinicianTabsList**, **ClinicianTabsTrigger** — The patient's sections. The selected tab is marked by a travelling glass lens.
+- **ClinicianInput** — The tinted 52px input of the clinician forms.
+- **ChoiceGroup** — A labelled row of choice pills on ui-sdk's toggle group.
+- **ChoiceChip** — A pill in a `ChoiceGroup`.
+
+### Notes
+
+- `ClinicianRow` and `MetricRow` are buttons wrapped in a `listitem`. Put them in a `ClinicianCard` or another `role="list"` parent.
+- `ClinicianRow` shows a chevron by default. `static` renders plain content with no chevron. `chevron={false}` keeps the button but hides the chevron.
+- `WaitBadge` says "day" for 1 and "days" otherwise. Screen readers hear "Waiting 23 days".
+- `ClinicianTabs` is the kit's `AppTabs`. Use `TabsContent` from `@workspace/ui/components/tabs` for the panels.
+- `ChoiceGroup` is single choice unless you pass `multiple`. A single choice cannot be cleared once picked.
+- `MetricRow` draws its glyph in violet. The glyphs in [Metric Charts](/docs/app/metric-charts) fit its 56 × 36 slot.
+
+## Examples
+
+### Patient
+
+Tabs with a reading, a status chip, metric rows and a note card.
+
+<ComponentPreview name="clinician-patient" />
+
+### Rows
+
+A row with an icon tile and `meta`, a `static` row, and a row with no chevron.
+
+<ComponentPreview name="clinician-rows" />
+
+### Form
+
+An input, a single-choice group and a multiple-choice group.
+
+<ComponentPreview name="clinician-form" />
+
+## Props
+
+These are the props you set most often. Unlisted props pass through to the underlying element.
+
+### ClinicianPill
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"tint" or "lavender"` | `tint` | The fill of the pill. |
+
+### ClinicianRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Medium 16px title. Required. |
+| `description` | `ReactNode` | — | 14px grey line under the title. |
+| `leading` | `ReactNode` | — | A `WaitBadge`, an `IconTile` or a glyph at the start. |
+| `meta` | `ReactNode` | — | Grey text at the end ("102 mg/dL"). |
+| `trailing` | `ReactNode` | — | Anything else at the end, before the chevron. |
+| `chevron` | `boolean` | `!static` | Show the chevron. |
+| `static` | `boolean` | `false` | Render a plain `div` instead of a button. |
+
+### WaitBadge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `days` | `number` | — | Days waited. Required. |
+
+### MetricRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glyph` | `ReactNode` | — | The 56 × 36 picture at the start. Required. |
+| `title` | `ReactNode` | — | The metric name. Required. |
+| `description` | `ReactNode` | — | 13px grey line ("Last night"). |
+| `value` | `ReactNode` | — | The reading. Required. |
+| `unit` | `ReactNode` | — | Grey unit after the value. |
+
+### NoteCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The card heading. Required. `children` is the paragraph. |
+
+### ChoiceGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | The label over the pills. Required. |
+| `multiple` | `boolean` | `false` | Allow more than one choice. |
+| `value` | `string[]` | — | The chosen values, when controlled. |
+| `defaultValue` | `string[]` | — | The chosen values at first. |
+| `onValueChange` | `(value) => void` | — | Called when the choice changes. |
+
+### ChoiceChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | The value this pill stands for. |

@@ -1,0 +1,89 @@
+---
+title: Chart Sensor Day
+description: "Today's line from a sensor, such as a glucose monitor, from midnight to now."
+---
+
+## Demos
+
+One line from 00:00 to now, with the newest reading ringed.
+
+<ComponentPreview name="chart-sensor-day-demo" />
+
+## Usage
+
+Use it for a sensor that reads every few minutes. It is the only joined line in this family.
+
+Import it from `@workspace/ui/predict/health/chart-sensor-day`.
+
+```tsx
+import { ChartSensorDay } from "@workspace/ui/predict/health/chart-sensor-day"
+```
+
+```tsx
+<ChartSensorDay
+  points={[
+    { minute: 0, value: 98 },
+    { minute: 10, value: 97 },
+    // …
+    { minute: 1040, value: 110 },
+  ]}
+  now={1040}
+/>
+```
+
+### Anatomy
+
+- **Scale** — The unit, "200" and "40" on the left, each at its own value.
+- **Line** — 2px ink with round caps and joins.
+- **Newest** — The last point has a 1.5px ring.
+- **Warm-up block** — A tinted block for a new sensor, with its clock times to the left.
+- **State text** — Above the plot on `sensor-off` and `not-synced`.
+
+### Notes
+
+- The plot runs from x 48 at 00:00 to x 330 at `now`. `y` runs from `scale[0]` at 116 to `scale[1]` at 24.
+- A warm-up names clock times, never a countdown. Nothing is drawn inside the block.
+- A gap is named and never bridged. The line ends with round caps on both sides.
+- On `not-synced` the axis still ends at now and the line stops at the last sync.
+
+## Examples
+
+### Warm-up
+
+A new sensor went in at 07:40. Readings start at 08:40.
+
+<ComponentPreview name="chart-sensor-day-warm-up" />
+
+### Sensor off gap
+
+No readings from 02:10 to 03:05. The line breaks there.
+
+<ComponentPreview name="chart-sensor-day-sensor-off" />
+
+### Not synced
+
+The line ends at the last sync, 17:20.
+
+<ComponentPreview name="chart-sensor-day-not-synced" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartSensorDay
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `fill` | `"filled" or "warm-up" or "sensor-off" or "not-synced"` | `filled` | Which state to draw. |
+| `points` | `{ minute, value }[]` | an example day | Oldest first. The last one gets the ring. |
+| `now` | `number` | 17:20, or 21:00 on `not-synced` | Minutes since 00:00 at the right end. |
+| `gap` | `[number, number]` | `[130, 185]` | Minutes with no readings, on `sensor-off`. |
+| `warmUp` | `[number, number]` | `[460, 520]` | Sensor put in and first reading, on `warm-up`. |
+| `lastSync` | `number` | `1040` | Minutes since 00:00 of the last sync. |
+| `unit` | `string` | `mg/dL` | The unit label. |
+| `scale` | `[number, number]` | `[36, 216]` | Values at the bottom and top. |
+| `ticks` | `[number, number]` | `[40, 200]` | Values labelled on the left. |
+| `startLabel` | `ReactNode` | `00:00` | Start of the axis. |
+| `endLabel` | `ReactNode` | `Now` | End of the axis. |
+| `stateLabel` | `ReactNode` | by fill | Replaces the state text. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

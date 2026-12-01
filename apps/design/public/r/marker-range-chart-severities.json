@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-range-chart-severities",
+  "type": "registry:block",
+  "description": "Marker range at every severity",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-range-chart/marker-range-chart-severities.tsx",
+      "content": "\"use client\"\n\nimport { MarkerRangeChart, type MarkerSeverity } from \"@workspace/ui/predict/health/marker-range-chart\"\n\nconst results: { severity: MarkerSeverity; value: number }[] = [\n  { severity: \"normal\", value: 3.4 },\n  { severity: \"mild\", value: 4.62 },\n  { severity: \"moderate\", value: 5.1 },\n  { severity: \"severe\", value: 5.8 },\n  { severity: \"extreme\", value: 6.9 },\n]\n\nexport function MarkerRangeChartSeverities() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-6\">\n      {results.map((r) => (\n        <MarkerRangeChart key={r.severity} severity={r.severity} value={r.value} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-tests-card-refused",
+  "type": "registry:block",
+  "description": "Comparison refused, method unknown",
+  "files": [
+    {
+      "path": "registry/predict/health/compare-tests-card/compare-tests-card-refused.tsx",
+      "content": "\"use client\"\n\nimport { CompareTestsCard } from \"@workspace/ui/predict/health/compare-tests-card\"\n\nexport function CompareTestsCardRefused() {\n  return <CompareTestsCard match=\"method-unknown-refused\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

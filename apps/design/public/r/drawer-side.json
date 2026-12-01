@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-side",
+  "type": "registry:block",
+  "description": "Side drawer",
+  "files": [
+    {
+      "path": "registry/predict/components/drawer/drawer-side.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Button } from \"@workspace/ui/components/button\"\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@workspace/ui/components/drawer\"\n\nexport function DrawerSide() {\n  const [container, setContainer] = React.useState<HTMLDivElement | null>(null)\n\n  return (\n    <div\n      ref={setContainer}\n      className=\"relative flex h-[420px] w-full max-w-[320px] items-center justify-center overflow-hidden rounded-[32px] border bg-muted/40\"\n    >\n      <Drawer swipeDirection=\"right\" showSwipeHandle>\n        <DrawerTrigger render={<Button variant=\"outline\" />}>Filters</DrawerTrigger>\n        <DrawerContent container={container}>\n          <div className=\"flex flex-1 flex-col\">\n            <DrawerHeader>\n              <DrawerTitle>Filters</DrawerTitle>\n              <DrawerDescription>Swipe right to close.</DrawerDescription>\n            </DrawerHeader>\n            <div className=\"flex flex-col gap-2 p-4\">\n              <label className=\"flex items-center gap-2\">\n                <input type=\"checkbox\" defaultChecked className=\"accent-primary\" />\n                Out of range\n              </label>\n              <label className=\"flex items-center gap-2\">\n                <input type=\"checkbox\" className=\"accent-primary\" />\n                In range\n              </label>\n            </div>\n            <DrawerFooter>\n              <DrawerClose render={<Button />}>Apply</DrawerClose>\n            </DrawerFooter>\n          </div>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

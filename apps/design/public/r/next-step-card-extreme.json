@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "next-step-card-extreme",
+  "type": "registry:block",
+  "description": "Next step with a slot kept today",
+  "files": [
+    {
+      "path": "registry/predict/health/next-step-card/next-step-card-extreme.tsx",
+      "content": "\"use client\"\n\nimport { NextStepCard } from \"@workspace/ui/predict/health/next-step-card\"\n\nexport function NextStepCardExtremeDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <NextStepCard route=\"extreme\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

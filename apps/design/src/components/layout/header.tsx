@@ -8,8 +8,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 const navLinks = [
     { name: "Docs", href: "/docs" },
-    { name: "Components", href: "/docs/components/accordion" }, 
-    { name: "Blocks", href: "/blocks" },
+    { name: "Glass", href: "/docs/glass/glass-button" },
     { name: "Brand", href: "/docs/design/logos" },  
     { name: "Biomarkers", href: "/biomarkers" },
     { name: "Screens", href: "/screens" },

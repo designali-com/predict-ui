@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-source-row-measures",
+  "type": "registry:block",
+  "description": "What this measures, closed and open",
+  "files": [
+    {
+      "path": "registry/predict/health/story-source-row/story-source-row-measures.tsx",
+      "content": "\"use client\"\n\nimport { StorySourceRow } from \"@workspace/ui/predict/health/story-source-row\"\n\nexport function StorySourceRowMeasures() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col\">\n      <StorySourceRow kind=\"measures\" />\n      <StorySourceRow kind=\"measures\" defaultOpen />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

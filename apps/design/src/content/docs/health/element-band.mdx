@@ -1,0 +1,77 @@
+---
+title: Element Band
+description: "The band of your usual on a chart. How it is drawn shows how settled the baseline is."
+---
+
+## Demos
+
+The band once the baseline holds, from night 28 on.
+
+<ComponentPreview name="element-band-demo" />
+
+## Usage
+
+Put it behind the dots of a chart, where the usual range sits. Every chart of one measure should read the same range from the server.
+
+Import it from `@workspace/ui/predict/health/element-band`.
+
+```tsx
+import { ElementBand } from "@workspace/ui/predict/health/element-band"
+```
+
+```tsx
+<ElementBand
+  maturity="solid"
+  aria-label="Your usual: 55 to 62 bpm, from your last 30 nights on Apple Watch"
+/>
+```
+
+### Anatomy
+
+- **Fill** — The usual range, in the band colour. Not drawn on `bracket`.
+- **Edges** — 1px lines on top and bottom. Dashed on `broken`, solid on `solid`.
+- **Bracket** — A 6px bracket at the right end while the baseline is new.
+- **Post** — A dotted line where a new device starts the band, with its label above.
+- **Label** — "Your usual", 4px above the band.
+
+### Notes
+
+- The band is 80px tall and the range itself is 36px. It fills its width up to 342px.
+- Give it an `aria-label` that says the range, the window and the device.
+- On `device-change` the band starts 8px after the post. Move the post with `changeAt`.
+- Colours come from `--brand` and `--subtle`, so light and dark both work.
+
+## Examples
+
+### Bracket
+
+Nights 3 to 13. No fill yet, only a bracket at the end.
+
+<ComponentPreview name="element-band-bracket" />
+
+### Broken edges
+
+Nights 14 to 27. The range is filled and its edges are dashed.
+
+<ComponentPreview name="element-band-broken" />
+
+### Device change
+
+A new watch restarts the usual. The band begins after the post.
+
+<ComponentPreview name="element-band-device-change" />
+
+## Props
+
+Unlisted props pass through to the root `div`.
+
+### ElementBand
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `maturity` | `"bracket" or "broken" or "solid" or "device-change"` | `bracket` | How settled the baseline is. |
+| `showLabel` | `boolean` | `true` | Show "Your usual" above the band. |
+| `label` | `ReactNode` | `Your usual` | The band label. |
+| `deviceLabel` | `ReactNode` | `New watch` | The label over the post. |
+| `changeAt` | `number` | `0.585` | Where the post sits, 0 to 1 of the width. |
+| `aria-label` | `string` | by maturity | What a screen reader says. |

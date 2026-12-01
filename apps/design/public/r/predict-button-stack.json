@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "predict-button-stack",
+  "type": "registry:block",
+  "description": "Button stack",
+  "files": [
+    {
+      "path": "registry/predict/app/predict-button/predict-button-stack.tsx",
+      "content": "\"use client\"\n\nimport { AppleIcon } from \"@workspace/ui/predict/app/icons\"\nimport { ButtonStack, PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function PredictButtonStack() {\n  return (\n    <ButtonStack className=\"font-app\">\n      <PredictButton block>Send me a code</PredictButton>\n      <PredictButton block variant=\"soft\">\n        <AppleIcon />\n        Continue with Apple\n      </PredictButton>\n    </ButtonStack>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

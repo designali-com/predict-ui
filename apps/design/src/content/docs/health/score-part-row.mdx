@@ -1,0 +1,59 @@
+---
+title: Score Part Row
+description: "One part of the daily score in a list: number first, a small strip, and a chevron."
+---
+
+## Demos
+
+In your usual, above and below.
+
+<ComponentPreview name="score-part-row-demo" />
+
+## Usage
+
+Use it to list the parts of the daily score. The whole row opens the measure's page.
+
+Import it from `@workspace/ui/predict/health/score-part-row`.
+
+```tsx
+import { ScorePartRow } from "@workspace/ui/predict/health/score-part-row"
+```
+
+```tsx
+<ScorePartRow direction="above" name="Resting heart rate" value="65 bpm" usual="55 to 62" onClick={openMeasure} />
+```
+
+### Anatomy
+
+- **Name** — 15px body text.
+- **Detail** — The number first, then the word and your usual: "58 bpm, usual 55 to 62".
+- **Strip** — 72 × 20. A grey track, your usual as a band, and last night as a dot.
+- **Chevron** — Says the row opens a page.
+
+### Notes
+
+- The row is a real button, at least 56px high.
+- Not worn draws an open ring and says "Wear it tonight".
+- Waiting draws a short dash and says when the reading arrives.
+- `position` moves the dot along the strip, from 0 to 1.
+
+## Examples
+
+### Not worn and waiting
+
+<ComponentPreview name="score-part-row-missing" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### ScorePartRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `"in-your-usual" or "above" or "below" or "not-worn" or "waiting"` | `in-your-usual` | Figma: Direction. |
+| `name` | `ReactNode` | `Resting heart rate` | The measure. |
+| `value` | `string` | `58 bpm` | Last night's value with its unit. |
+| `usual` | `string` | `55 to 62` | Your usual range. |
+| `detail` | `ReactNode` | — | Replaces the second line. |
+| `position` | `number` | per direction | Where the dot sits, 0 to 1. |

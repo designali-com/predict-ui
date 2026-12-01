@@ -1,0 +1,142 @@
+---
+title: Metric Page Card
+description: "The card at the top of a metric's page: the number, one sentence, a chart, the source and one action."
+---
+
+## Demos
+
+A full month of nights inside the usual range.
+
+<ComponentPreview name="metric-page-card-demo" />
+
+## Usage
+
+Put it at the top of a metric's own page. Pick the `state` from the data. Each state has its own sentence, chart and action, so you only pass what changes.
+
+Import it from `@workspace/ui/predict/health/metric-page-card`.
+
+```tsx
+import { MetricPageCard } from "@workspace/ui/predict/health/metric-page-card"
+```
+
+```tsx
+<MetricPageCard
+  state="filled"
+  title="Resting heart rate"
+  value={58}
+  unit="bpm"
+  nights={nights}
+  usual={[54, 61]}
+  onSourceClick={openSourceSheet}
+  onAction={askPredict}
+/>
+```
+
+### Anatomy
+
+- **Header** — The metric glyph, the title and the date.
+- **Value** — The number and its unit on one baseline.
+- **Sentence** — One plain sentence on what the number means.
+- **Chart** — Nights on the usual band, the learning marks, or two lanes.
+- **Range** — 7, 30 or 90 days. A full track when Inline, a menu pill when Stacked.
+- **Source** — A [Source Line](/docs/health/source-line) that opens how sure we are.
+- **Action** — One [Health Button](/docs/health/health-button). Glass to ask Predict AI, violet when something needs fixing.
+
+### Notes
+
+- `layout="stacked"` is for the largest text sizes. The header stacks and the range becomes a menu.
+- Loading, No data yet, Error and Disconnected show no number.
+- Only Filled, Partial, Stale and Outside usual show the range control.
+- The sentence never repeats the action. Defaults use no-break spaces so a line never ends on a lone word.
+- The chart has `role="img"` and a spoken summary. Set `chartLabel` to your own.
+- Pass `chart` to put any other chart in the card.
+- The card is glass on the lavender surface, with 20px corners.
+
+## Examples
+
+### Loading
+
+Skeletons hold the space. `slowLoad` adds "Still reading your last night."
+
+<ComponentPreview name="metric-page-card-loading" />
+
+### Learning
+
+Nights so far, of the 14 a usual range needs.
+
+<ComponentPreview name="metric-page-card-learning" />
+
+### Partial
+
+Open rings are nights with no reading. The axis says how many.
+
+<ComponentPreview name="metric-page-card-partial" />
+
+### Stale
+
+The device has not synced. The last nights are missing, and the action is Sync now.
+
+<ComponentPreview name="metric-page-card-stale" />
+
+### Devices disagree
+
+Two lanes: the device in use, and the one left out.
+
+<ComponentPreview name="metric-page-card-devices-disagree" />
+
+### Outside usual
+
+The last night sits above the band. The colour stays neutral.
+
+<ComponentPreview name="metric-page-card-outside-usual" />
+
+### No number
+
+No data yet, Error and Disconnected.
+
+<ComponentPreview name="metric-page-card-no-number" />
+
+### Stacked
+
+The layout for the largest text sizes.
+
+<ComponentPreview name="metric-page-card-stacked" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### MetricPageCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"filled" or "loading" or "no-data" or "learning" or "partial" or "stale" or "devices-disagree" or "error" or "disconnected" or "outside-usual"` | `filled` | What the data allows the card to say. |
+| `layout` | `"inline" or "stacked"` | `inline` | Stacked is for the largest text sizes. |
+| `title` | `ReactNode` | `Resting heart rate` | The metric. |
+| `date` | `ReactNode` | `Sun 22 Nov` | Date in the header. |
+| `value` | `ReactNode` | `58` | The number. |
+| `unit` | `ReactNode` | `bpm` | The unit. |
+| `sentence` | `ReactNode` | per state | The plain sentence. |
+| `note` | `ReactNode` | — | A second line. On `error` it shows the last saved value. |
+| `nights` | `(number or null)[]` | sample | Nightly values, oldest first. `null` is a missed night. |
+| `usual` | `[number, number]` | `[54, 61]` | The usual band. |
+| `scale` | `[number, number]` | `[50, 66]` | The chart's value scale. |
+| `axis` | `[ReactNode, ReactNode]` | per range | Start and end labels. |
+| `chart` | `ReactNode` | — | Replaces the chart. |
+| `chartLabel` | `string` | — | Spoken summary of the chart. |
+| `range` | `7 or 30 or 90` | — | The range. Leave it out to let the card keep its own. |
+| `defaultRange` | `7 or 30 or 90` | `30` | The first range. |
+| `onRangeChange` | `(range) => void` | — | Called when the range changes. |
+| `nightsSoFar` | `number` | `5` | Nights recorded, on `learning`. |
+| `unsyncedNights` | `number` | `4` | Nights not synced, on `stale`. |
+| `lanes` | `[MetricLane, MetricLane]` | — | The two lanes, on `devices-disagree`. |
+| `slowLoad` | `boolean` | `true` | Show the slow load line, on `loading`. |
+| `device` | `string` | `Apple Watch` | The device. `Oura Ring` on `devices-disagree`. |
+| `otherDevice` | `string` | — | The device not used. |
+| `reason` | `ReactNode` | — | Why one device was used. |
+| `since` | `string` | `Wed 18 Nov` | Last sync, on `stale`. |
+| `app` | `string` | `Apple Health` | The app, on `disconnected`. |
+| `onSourceClick` | `() => void` | — | Opens the source sheet. |
+| `actionLabel` | `ReactNode` | per state | The button label. |
+| `actionVariant` | `"primary" or "glass" or "ghost"` | per state | The button style. |
+| `onAction` | `() => void` | — | Called when the button is pressed. |

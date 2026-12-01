@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-week-demo",
+  "type": "registry:block",
+  "description": "Sleep length over 7, 30 or 90 nights",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-week/sleep-week-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { RangeControl } from \"@workspace/ui/predict/health/range-control\"\nimport { SleepWeek } from \"@workspace/ui/predict/health/sleep-week\"\n\nexport function SleepWeekDemo() {\n  const [range, setRange] = React.useState<7 | 30 | 90>(7)\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-6\">\n      <RangeControl\n        selected={range}\n        onSelectedChange={(value) => {\n          if (value !== \"day\") setRange(value)\n        }}\n        aria-label=\"Chart range\"\n      />\n      <SleepWeek range={range} form=\"length\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

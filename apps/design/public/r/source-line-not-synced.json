@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-line-not-synced",
+  "type": "registry:block",
+  "description": "Source line for a device not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/source-line/source-line-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { SourceLine } from \"@workspace/ui/predict/health/source-line\"\n\nexport function SourceLineNotSynced() {\n  return <SourceLine kind=\"not-synced\" device=\"Apple Watch\" since=\"Wed 4 Nov\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

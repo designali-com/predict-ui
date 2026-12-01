@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-stale",
+  "type": "registry:block",
+  "description": "Metric page card when the device has not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-stale.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardStale() {\n  return <MetricPageCard state=\"stale\" unsyncedNights={4} since=\"Wed 18 Nov\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

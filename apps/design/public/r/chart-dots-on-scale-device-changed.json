@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-dots-on-scale-device-changed",
+  "type": "registry:block",
+  "description": "Dots on scale after a new watch",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-dots-on-scale/chart-dots-on-scale-device-changed.tsx",
+      "content": "\"use client\"\n\nimport { ChartDotsOnScale } from \"@workspace/ui/predict/health/chart-dots-on-scale\"\n\nexport function ChartDotsOnScaleDeviceChanged() {\n  return <ChartDotsOnScale range={30} fill=\"device-changed\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

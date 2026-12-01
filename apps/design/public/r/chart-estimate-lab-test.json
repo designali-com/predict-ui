@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-estimate-lab-test",
+  "type": "registry:block",
+  "description": "Estimate chart with a lab test on its own row",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-estimate/chart-estimate-lab-test.tsx",
+      "content": "\"use client\"\n\nimport { ChartEstimate } from \"@workspace/ui/predict/health/chart-estimate\"\n\nexport function ChartEstimateLabTest() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartEstimate range={90} fill=\"with-lab-test\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

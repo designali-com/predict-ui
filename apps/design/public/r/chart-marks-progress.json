@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-marks-progress",
+  "type": "registry:block",
+  "description": "Marks at 1, 10 and 14 nights",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-marks/chart-marks-progress.tsx",
+      "content": "\"use client\"\n\nimport { ChartMarks } from \"@workspace/ui/predict/health/chart-marks\"\n\nexport function ChartMarksProgress() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ChartMarks nightsSoFar={1} />\n      <ChartMarks nightsSoFar={10} />\n      <ChartMarks nightsSoFar={14} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

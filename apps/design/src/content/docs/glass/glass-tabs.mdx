@@ -11,7 +11,7 @@ Choose a date range. You can also drag the lens.
 
 ## Usage
 
-Use it to switch between two to five short options, such as a range or a unit. To switch between panels of content, use [Tabs](/docs/components/tabs).
+Use it to switch between two to five short options, such as a range or a unit. To switch between panels of content, use Tabs.
 
 Import it from `@workspace/ui/components/liquid-glass/glass-tabs`.
 
@@ -33,12 +33,14 @@ import { GlassTabs } from "@workspace/ui/components/liquid-glass/glass-tabs"
 
 ### Anatomy
 
-- **GlassTabs** — The container, the options, and the lens.
+- **GlassTabs** — The container, the options, and the lens. It uses [Glass Lens](/docs/glass/glass-lens).
 
 ### Notes
 
 - It is a radio group: one tab stop, and arrow keys move the selection.
+- It is always controlled. Hold the value in state.
 - Options without a visible label need an `aria-label`.
+- With `name`, the selected value submits with the form around it.
 - With reduced motion the highlight jumps.
 
 ## Examples
@@ -63,8 +65,6 @@ Set the lens colour with `highlightClassName`.
 
 ## Props
 
-These are the props you set most often.
-
 ### GlassTabs
 
 | Prop | Type | Default | Description |
@@ -75,4 +75,5 @@ These are the props you set most often.
 | `aria-label` | `string` | — | Name of the group. |
 | `name` | `string` | — | Field name for form submission. |
 | `size` | `"sm", "md", or "lg"` | `md` | Size of the options. |
-| `highlightClassName` | `string` | `bg-white dark:bg-neutral-700` | Classes of the selected pill. |
+| `highlightClassName` | `string` | `bg-white dark:bg-neutral-700` | Classes of the selected pill. Its background is the lens colour. |
+| `className` | `string` | — | Classes on the container. |

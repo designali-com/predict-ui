@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-score-card-loading",
+  "type": "registry:block",
+  "description": "Daily score card loading",
+  "files": [
+    {
+      "path": "registry/predict/health/daily-score-card/daily-score-card-loading.tsx",
+      "content": "\"use client\"\n\nimport { DailyScoreCard } from \"@workspace/ui/predict/health/daily-score-card\"\n\nexport function DailyScoreCardLoading() {\n  return <DailyScoreCard state=\"loading\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

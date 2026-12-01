@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-estimate-few",
+  "type": "registry:block",
+  "description": "Estimate chart with only a few estimates",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-estimate/chart-estimate-few.tsx",
+      "content": "\"use client\"\n\nimport { ChartEstimate } from \"@workspace/ui/predict/health/chart-estimate\"\n\nexport function ChartEstimateFew() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartEstimate range={90} fill=\"few-estimates\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

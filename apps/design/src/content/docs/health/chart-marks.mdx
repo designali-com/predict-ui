@@ -1,0 +1,63 @@
+---
+title: Chart Marks
+description: "A row of 14 slots that counts the nights recorded while your usual is learned."
+---
+
+## Demos
+
+Seven of 14 nights.
+
+<ComponentPreview name="chart-marks-demo" />
+
+## Usage
+
+Use it while a measure is still learning your usual range.
+
+Import it from `@workspace/ui/predict/health/chart-marks`.
+
+```tsx
+import { ChartMarks } from "@workspace/ui/predict/health/chart-marks"
+```
+
+```tsx
+<ChartMarks nightsSoFar={7} />
+```
+
+### Anatomy
+
+- **Recorded** — A 10px ink dot per recorded night.
+- **Last reading** — The newest night, inside a 20px ring.
+- **Missed night** — An 8px open ring, just before the newest.
+- **Empty slot** — A 4px dot for each night still to come.
+
+### Notes
+
+- The row is 342 x 40 and always runs from x 12 to x 330.
+- A missed night adds a slot, so 14 recorded-night slots always remain.
+- Shape, not colour, tells the slots apart.
+- The default `aria-label` reads "7 of 14 nights. 7 more before your usual range."
+
+## Examples
+
+### Progress
+
+One night, ten nights, and all 14.
+
+<ComponentPreview name="chart-marks-progress" />
+
+### Missed night
+
+The row tightens to fit a 15th slot.
+
+<ComponentPreview name="chart-marks-missed-night" />
+
+## Props
+
+### ChartMarks
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nightsSoFar` | `number` | `7` | Nights recorded, 1 to `nightsNeeded`. |
+| `missedNight` | `boolean` | `false` | Add one missed night before the newest. |
+| `missedNights` | `number` | — | More than one missed night. Overrides `missedNight`. |
+| `nightsNeeded` | `number` | `14` | Nights needed before the usual is ready. |

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-stream-not-synced",
+  "type": "registry:block",
+  "description": "Day stream not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/day-stream/day-stream-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { DayStream } from \"@workspace/ui/predict/health/day-stream\"\n\nexport function DayStreamNotSynced() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <DayStream range=\"day\" fill=\"not-synced\" workout=\"07:10\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

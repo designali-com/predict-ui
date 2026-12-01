@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compact-state-card-rows",
+  "type": "registry:block",
+  "description": "Every compact state as a row",
+  "files": [
+    {
+      "path": "registry/predict/health/compact-state-card/compact-state-card-rows.tsx",
+      "content": "\"use client\"\n\nimport { CompactStateCard, type CompactState } from \"@workspace/ui/predict/health/compact-state-card\"\n\nconst states: CompactState[] = [\"loading\", \"no-data\", \"stale\", \"disconnected\", \"error\", \"devices-disagree\", \"partial\", \"pressed\"]\n\nexport function CompactStateCardRows() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-3\">\n      {states.map((state) => (\n        <CompactStateCard key={state} layout=\"row\" state={state} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-field-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/app/app-field/app-field-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  AppField,\n  AppFieldDescription,\n  AppFieldLabel,\n  AppInput,\n} from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldDemo() {\n  return (\n    <AppField className=\"w-[290px] max-w-full font-app\">\n      <AppFieldLabel>Full name</AppFieldLabel>\n      <AppInput placeholder=\"As on your ID\" />\n      <AppFieldDescription>We use it on your reports.</AppFieldDescription>\n    </AppField>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

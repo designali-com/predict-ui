@@ -1,0 +1,79 @@
+---
+title: Element Dot
+description: "One night's mark on a chart: a reading, the last reading, a missed night, an estimate or a value off the scale."
+---
+
+## Demos
+
+Every kind, from left to right.
+
+<ComponentPreview name="element-dot-demo" />
+
+## Usage
+
+Use `ElementDotMark` inside your own chart SVG. Use `ElementDot` when a mark stands alone, for example in a legend.
+
+Import them from `@workspace/ui/predict/health/element-dot`.
+
+```tsx
+import { ElementDot, ElementDotMark } from "@workspace/ui/predict/health/element-dot"
+```
+
+```tsx
+<svg role="img" aria-label="Resting heart rate, last 7 nights" viewBox="0 0 342 96">
+  <ElementDotMark kind="reading" cx={24} cy={40} />
+  <ElementDotMark kind="last-reading" cx={318} cy={42} />
+</svg>
+
+<ElementDot kind="off-scale" value="88%" aria-label="88%, below the chart's scale, Tue 24 Nov" />
+```
+
+### Anatomy
+
+- **Dot** — 8px for a reading, 10px for the last one, 4px for a night not yet here.
+- **Halo** — A 20px ring around the last reading.
+- **Ring** — Open for a missed night. Dashed around an estimate.
+- **Chevron** — 10px, pointing out of the chart, with the value 4px after it.
+
+### Notes
+
+- The open ring means only "no reading this night". Say "not synced" in words, not with a ring.
+- An off-scale value is never cut off. The chevron sits at the axis edge.
+- Name each standalone mark: "58 bpm on Tue 24 Nov".
+- Ink is `foreground`; faded marks and rings are `--subtle`.
+
+## Examples
+
+### In a chart
+
+Marks drawn with `ElementDotMark` over a band.
+
+<ComponentPreview name="element-dot-chart" />
+
+### Off scale
+
+Below and above the chart's scale.
+
+<ComponentPreview name="element-dot-off-scale" />
+
+## Props
+
+### ElementDot
+
+Unlisted props pass through to the root `span`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `ElementDotKind` | `reading` | `reading`, `last-reading`, `missed`, `earlier`, `soft-edge`, `off-scale`, `off-scale-above` or `not-yet`. |
+| `value` | `ReactNode` | `88%` | The value next to an off-scale chevron. |
+| `aria-label` | `string` | by kind | What a screen reader says. |
+
+### ElementDotMark
+
+Unlisted props pass through to the SVG `g`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `ElementDotKind` without the off-scale kinds | `reading` | The mark to draw. |
+| `cx` | `number` | `12` | Centre x in your SVG. |
+| `cy` | `number` | `12` | Centre y in your SVG. |

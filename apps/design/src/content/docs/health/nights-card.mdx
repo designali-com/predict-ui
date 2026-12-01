@@ -1,0 +1,116 @@
+---
+title: Nights Card
+description: "One reading a night for the last seven nights, read against the band of your usual."
+---
+
+## Demos
+
+Resting heart rate inside a settled usual. The band has solid edges.
+
+<ComponentPreview name="nights-card-demo" />
+
+## Usage
+
+Use it for a measure the watch takes once a night: resting heart rate, HRV or oxygen. Pick the `state` that fits the data. Each state has example data, so pass only what changes.
+
+Import it from `@workspace/ui/predict/health/nights-card`.
+
+```tsx
+import { NightsCard } from "@workspace/ui/predict/health/nights-card"
+```
+
+```tsx
+<NightsCard
+  state="usual"
+  value={58}
+  unit="bpm"
+  text="58 bpm is inside your usual range, 55 to 62."
+  nights={[60, 57, 61, 59, 57, 60, 58]}
+  usual={[55, 62]}
+/>
+```
+
+### Anatomy
+
+- **Head** — The number, its unit and when it was measured.
+- **Chip** — An optional state, such as "6 of 14 nights".
+- **Sentence** — One plain sentence about the number.
+- **Plot** — Seven nights. Earlier nights are pale dots. Last night is the solid dot.
+- **Note** — An optional line under the plot.
+
+### Notes
+
+- A settled usual has solid edges. A usual that is still forming has dashed edges.
+- A night above or below the usual gets a ring around it.
+- `null` in `nights` is a missed night. `undefined` is a night not synced yet. Both draw a dotted ring under the plot.
+- The sentence is yours. Update `text` when you change the data.
+- The card uses the app tokens (`bg-lavender`, `text-subtle`, `brand`), so it works in light and dark.
+
+## Examples
+
+### Learning
+
+The first night, six nights in, and a usual so far.
+
+<ComponentPreview name="nights-card-learning" />
+
+### Above usual
+
+One night above the usual, then three in a row.
+
+<ComponentPreview name="nights-card-above-usual" />
+
+### Missed night
+
+A night with no reading. The count waits.
+
+<ComponentPreview name="nights-card-missed-night" />
+
+### Not synced
+
+No new readings. The head becomes a short title.
+
+<ComponentPreview name="nights-card-not-synced" />
+
+### Device changed
+
+A new watch. Earlier nights are pale and not compared.
+
+<ComponentPreview name="nights-card-device-changed" />
+
+### Two devices differ
+
+Both readings on one scale. The one Predict uses is solid.
+
+<ComponentPreview name="nights-card-two-devices" />
+
+### Other measures
+
+Oxygen with no usual, HRV, and walking heart rate on a plain scale.
+
+<ComponentPreview name="nights-card-other-measures" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### NightsCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"usual" or "usual-so-far" or "night-1" or "still-learning" or "above-usual" or "missed-night" or "not-synced" or "device-changed" or "two-devices-differ" or "no-usual" or "hrv" or "walking" or "above-three-nights"` | `usual` | Which design to draw. |
+| `value` | `ReactNode` | per state | The number, or a title with no reading. |
+| `unit` | `ReactNode` | per state | Unit after the number. |
+| `when` | `ReactNode` | per state | When it was measured. |
+| `text` | `ReactNode` | per state | The one plain sentence. |
+| `chip` | `ReactNode` | per state | The chip. `null` hides it. |
+| `note` | `ReactNode` | per state | A line under the plot. |
+| `nights` | `(number or null or undefined)[]` | per state | Seven nights, oldest first. |
+| `days` | `string[]` | `T F S S M T Last night` | Labels under the nights. |
+| `usual` | `[number, number]` | `[55, 62]` | Your usual, low to high. |
+| `scale` | `[number, number]` | per state | Scale for `no-usual` and `walking`. |
+| `progress` | `{ done, total }` | `{ done: 1, total: 14 }` | Nights so far, for `night-1`. |
+| `changeAt` | `number` | `3` | First night on the new device. |
+| `devices` | `[string, string]` | `["Garmin", "Apple Watch"]` | Old and new device. |
+| `readings` | `NightsCardDeviceReading[]` | per state | Both devices, for `two-devices-differ`. |
+| `readingScale` | `[number, number]` | `[50, 70]` | Scale for `two-devices-differ`. |

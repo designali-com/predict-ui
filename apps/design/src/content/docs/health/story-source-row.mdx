@@ -1,0 +1,81 @@
+---
+title: Story Source Row
+description: "Rows under a metric's chart: what the measure feeds, and where it comes from."
+---
+
+## Demos
+
+A story row: this measure is one of the five in your daily score.
+
+<ComponentPreview name="story-source-row-demo" />
+
+## Usage
+
+Use them in a list under a metric's chart. Story rows lead to a page. Source rows open [Source Sheet](/docs/health/source-sheet).
+
+Import it from `@workspace/ui/predict/health/story-source-row`.
+
+```tsx
+import { StorySourceRow } from "@workspace/ui/predict/health/story-source-row"
+```
+
+```tsx
+<StorySourceRow kind="source-used" device="Apple Watch" onClick={openHowSure} />
+```
+
+### Anatomy
+
+- **Mark** — 8px, on the first line. A filled ink dot is a story. A grey dot is a source in use. An open ring is a source that is off.
+- **Text** — The title in ink, and any reason in the secondary colour.
+- **Chevron** — Right on rows that open something. Down or up on "What this measures".
+- **Body** — The explanation, on `measures` when open.
+
+### Notes
+
+- Each row is at least 44px high, with a bottom divider.
+- Text wraps. It never truncates.
+- `measures` opens in place. Its button has `aria-expanded`.
+- Source disconnected opens the same settings route as the card's action.
+- `pressed` draws the held look.
+
+## Examples
+
+### Stories
+
+The daily score, a plan, a doctor, and the pressed look.
+
+<ComponentPreview name="story-source-row-stories" />
+
+### Sources
+
+One device, one device over another, not synced, and access off.
+
+<ComponentPreview name="story-source-row-sources" />
+
+### What this measures
+
+Closed and open.
+
+<ComponentPreview name="story-source-row-measures" />
+
+## Props
+
+Unlisted props pass through to the `button`.
+
+### StorySourceRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"daily-score" or "plan" or "doctor" or "source-used" or "source-used-other" or "source-not-synced" or "source-disconnected" or "measures"` | `daily-score` | The kind of row. Sets the mark and copy. |
+| `title` | `ReactNode` | by kind | Replaces the main text. |
+| `detail` | `ReactNode` | by kind | Replaces the quieter text. |
+| `device` | `string` | `Apple Watch` | The device in use. |
+| `otherDevice` | `string` | `Garmin` | The device not used. |
+| `reason` | `string` | — | Why one device was used. |
+| `since` | `string` | `Wed 4 Nov` | Last sync. |
+| `app` | `string` | `Apple Health` | The app whose access is off. |
+| `body` | `ReactNode` | sample | The explanation, on `measures`. |
+| `open` | `boolean` | — | Open state, on `measures`. |
+| `defaultOpen` | `boolean` | `false` | Starts open. |
+| `onOpenChange` | `(open: boolean) => void` | — | Runs when `measures` opens or closes. |
+| `pressed` | `boolean` | `false` | Draw the held look. |

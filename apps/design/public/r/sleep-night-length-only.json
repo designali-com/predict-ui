@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-length-only",
+  "type": "registry:block",
+  "description": "Sleep length when stages cannot be estimated",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night/sleep-night-length-only.tsx",
+      "content": "\"use client\"\n\nimport { SleepNight } from \"@workspace/ui/predict/health/sleep-night\"\n\nexport function SleepNightLengthOnly() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepNight form=\"stages\" fill=\"length-only\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

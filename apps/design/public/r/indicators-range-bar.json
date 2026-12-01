@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicators-range-bar",
+  "type": "registry:block",
+  "description": "Range bar",
+  "files": [
+    {
+      "path": "registry/predict/app/indicators/indicators-range-bar.tsx",
+      "content": "\"use client\"\n\nimport { RangeBar } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsRangeBar() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-6 rounded-[24px] bg-lavender p-6 font-app\">\n      <RangeBar min={50} max={130} low={70} high={99} value={102} valueLabel=\"102 mg/dL\" limitLabel=\"Your lab’s limit\" />\n      <RangeBar min={0} max={200} high={130} value={96} limitLabel=\"Upper limit\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

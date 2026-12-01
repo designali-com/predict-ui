@@ -1,0 +1,64 @@
+---
+title: Card Sensor Day
+description: "A day of glucose from a sensor, midnight to midnight, on a lavender glass card."
+---
+
+## Demos
+
+A full day. The line breaks where the sensor read nothing.
+
+<ComponentPreview name="card-sensor-day-demo" />
+
+## Usage
+
+Use it for a sensor that reads all day, such as a glucose sensor (CGM).
+
+```tsx
+import { CardSensorDay } from "@workspace/ui/predict/health/card-sensor-day"
+```
+
+```tsx
+<CardSensorDay state="full-day" value={98} date="Yesterday" />
+```
+
+### Anatomy
+
+- **Head** — The average, its unit and the day.
+- **Chip** — Says what kind of reading this is.
+- **Sentence** — One plain line about the day.
+- **Plot** — One line per run of readings, with grid lines at the bottom, middle and top of the scale.
+- **Open dots** — A row under the plot where the sensor read nothing.
+
+### Notes
+
+- The line never bridges a gap. Each entry in `segments` is its own line.
+- `warming-up` starts the line when the new sensor did. The hours before are open dots.
+- The plot has `role="img"` and a summary label. Pass `chartLabel` to replace it.
+
+## Examples
+
+### Warming up
+
+The sensor started at 7 am, so nothing shows before then.
+
+<ComponentPreview name="card-sensor-day-warming-up" />
+
+## Props
+
+The card also takes every `div` prop.
+
+### CardSensorDay
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `"full-day" or "warming-up"` | `full-day` | Which Figma state to show. Sets the default chip, sentence and data. |
+| `value` | `ReactNode` | `98` | The big number. |
+| `unit` | `ReactNode` | `mg/dL, average` | Next to the number. |
+| `date` | `ReactNode` | `Yesterday` | Right of the head. |
+| `chip` | `ReactNode` | per state | The chip under the head. |
+| `sentence` | `ReactNode` | per state | The plain sentence. |
+| `segments` | `{ minute, value }[][]` | example day | Runs of readings. `minute` is 0 to 1440. |
+| `gaps` | `[from, to][]` | per state | Minutes with no readings, drawn as open dots. |
+| `scale` | `[min, max]` | `[60, 180]` | Values at the bottom and top grid lines. |
+| `axis` | `[ReactNode, ReactNode, ReactNode]` | `12 am, Noon, 12 am` | Labels under the plot. |
+| `chartLabel` | `string` | — | Screen reader summary of the plot. |

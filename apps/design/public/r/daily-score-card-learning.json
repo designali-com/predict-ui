@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-score-card-learning",
+  "type": "registry:block",
+  "description": "Learning nights before a score",
+  "files": [
+    {
+      "path": "registry/predict/health/daily-score-card/daily-score-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { DailyScoreCard } from \"@workspace/ui/predict/health/daily-score-card\"\n\nexport function DailyScoreCardLearning() {\n  return <DailyScoreCard state=\"learning-no-score\" nightsSoFar={6} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

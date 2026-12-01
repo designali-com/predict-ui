@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-methods-apart-demo",
+  "type": "registry:block",
+  "description": "Methods apart with a glass Total and Parts switch",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-methods-apart/chart-methods-apart-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { GlassTabs } from \"@workspace/ui/components/liquid-glass/glass-tabs\"\nimport { ChartMethodsApart, type ChartMethodsApartForm } from \"@workspace/ui/predict/health/chart-methods-apart\"\n\nexport function ChartMethodsApartDemo() {\n  const [form, setForm] = React.useState<ChartMethodsApartForm>(\"total\")\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-6\">\n      <GlassTabs\n        aria-label=\"View\"\n        value={form}\n        onValueChange={setForm}\n        options={[\n          { value: \"total\", label: \"Total\" },\n          { value: \"parts\", label: \"Parts\" },\n        ]}\n      />\n      <ChartMethodsApart form={form} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

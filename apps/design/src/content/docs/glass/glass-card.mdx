@@ -11,7 +11,7 @@ Frosted glass over a gradient.
 
 ## Usage
 
-Use it for content that sits on an image or a coloured surface. On plain surfaces use a [Card](/docs/components/card).
+Use it for content that sits on an image or a coloured surface. On plain surfaces use a Card.
 
 Import it from `@workspace/ui/components/liquid-glass/glass-card`.
 
@@ -32,6 +32,8 @@ import { GlassCard } from "@workspace/ui/components/liquid-glass/glass-card"
 - Paragraphs inside take the muted text colour. Add `text-inherit` so they follow the glass.
 - Lowering `tint` or `blur` lowers contrast. Check the text against what is behind it.
 - `live` repaints every frame while on screen. Use it only when something moves behind the card.
+- Corners are `rounded-[28px]`. Any `rounded-*` class of your own replaces them.
+- The card stays still under the pointer. It holds content; it is not a button.
 
 ## Examples
 
@@ -65,4 +67,4 @@ These are the props you set most often. Unlisted props pass through to the under
 | `tint` | `number` | `0.7` | Clear glass: how much tint covers the backdrop, 0 to 1. |
 | `blur` | `number` | `5` | Clear glass: frost in px. `0` is sharp. |
 | `live` | `boolean` | `false` | Repaint the backdrop every frame. |
-| `optics` | `GlassOptics` | — | Fine-tuning. See [Glass Layer](/docs/components/glass-layer). |
+| `optics` | `GlassOptics` | — | Fine-tuning. See [Glass Layer](/docs/glass/glass-layer). |

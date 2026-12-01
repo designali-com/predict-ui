@@ -11,7 +11,7 @@ Choose a test panel.
 
 ## Usage
 
-Use it to pick one value from a short list. For actions, use a [Glass Dropdown Menu](/docs/components/glass-dropdown-menu). For groups, icons, or several values, use a [Select](/docs/components/select).
+Use it to pick one value from a short list. For actions, use a [Glass Dropdown Menu](/docs/glass/glass-dropdown-menu).
 
 Import it from `@workspace/ui/components/liquid-glass/glass-select`.
 
@@ -29,12 +29,14 @@ import { GlassSelect } from "@workspace/ui/components/liquid-glass/glass-select"
 
 ### Anatomy
 
-- **GlassSelect** — The label, the trigger, and the list.
+- **GlassSelect** — The label, the trigger, and the list. It is built on [Glass Popup](/docs/glass/glass-popup).
 
 ### Notes
 
 - The label is always visible and names the control.
-- Typing jumps to an option. Escape closes the list.
+- The list is as wide as the trigger. The trigger is 16rem wide by default. Change it with `className`.
+- Typing jumps to an option. Arrow keys move, Enter selects, and Escape closes the list.
+- Without WebGL2 the list is a plain frosted panel.
 
 ## Examples
 
@@ -52,8 +54,6 @@ One option, or the whole control.
 
 ## Props
 
-These are the props you set most often.
-
 ### GlassSelect
 
 | Prop | Type | Default | Description |
@@ -64,5 +64,6 @@ These are the props you set most often.
 | `defaultValue` | `string or null` | — | Initial value. |
 | `onValueChange` | `(value) => void` | — | Called when the value changes. |
 | `placeholder` | `string` | — | Shown while nothing is selected. |
-| `disabled` | `boolean` | `false` | Blocks input and dims the control. |
+| `disabled` | `boolean` | — | Blocks input and dims the trigger. |
 | `name` | `string` | — | Field name for form submission. |
+| `className` | `string` | — | Classes on the wrapper of the label and trigger. |

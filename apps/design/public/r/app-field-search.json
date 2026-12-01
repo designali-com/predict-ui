@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-field-search",
+  "type": "registry:block",
+  "description": "Search",
+  "files": [
+    {
+      "path": "registry/predict/app/app-field/app-field-search.tsx",
+      "content": "\"use client\"\n\nimport { AppSearchInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldSearch() {\n  return (\n    <div className=\"w-[370px] max-w-full font-app\">\n      <AppSearchInput placeholder=\"Search by name\" aria-label=\"Search by name\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

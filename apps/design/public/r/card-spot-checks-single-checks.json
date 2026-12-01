@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-spot-checks-single-checks",
+  "type": "registry:block",
+  "description": "Spot checks card with single checks",
+  "files": [
+    {
+      "path": "registry/predict/health/card-spot-checks/card-spot-checks-single-checks.tsx",
+      "content": "\"use client\"\n\nimport { CardSpotChecks } from \"@workspace/ui/predict/health/card-spot-checks\"\n\nexport function CardSpotChecksSingleChecks() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardSpotChecks state=\"single-checks\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

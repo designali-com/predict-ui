@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "twin-age-card-learning",
+  "type": "registry:block",
+  "description": "Biological age with some markers in",
+  "files": [
+    {
+      "path": "registry/predict/health/twin-age-card/twin-age-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { TwinAgeCard } from \"@workspace/ui/predict/health/twin-age-card\"\n\nexport function TwinAgeCardLearningDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <TwinAgeCard state=\"learning\" markersIn={12} markersTotal={24} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

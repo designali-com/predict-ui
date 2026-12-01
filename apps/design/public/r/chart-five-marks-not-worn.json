@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-five-marks-not-worn",
+  "type": "registry:block",
+  "description": "Five marks with a part not worn or not measured",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-five-marks/chart-five-marks-not-worn.tsx",
+      "content": "\"use client\"\n\nimport { ChartFiveMarks } from \"@workspace/ui/predict/health/chart-five-marks\"\n\nexport function ChartFiveMarksNotWorn() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartFiveMarks inUsual={2} fill=\"some-not-worn\" />\n      <ChartFiveMarks inUsual={4} fill=\"one-not-on-this-device\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

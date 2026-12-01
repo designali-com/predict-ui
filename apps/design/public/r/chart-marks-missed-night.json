@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-marks-missed-night",
+  "type": "registry:block",
+  "description": "Marks with a missed night",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-marks/chart-marks-missed-night.tsx",
+      "content": "\"use client\"\n\nimport { ChartMarks } from \"@workspace/ui/predict/health/chart-marks\"\n\nexport function ChartMarksMissedNight() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ChartMarks nightsSoFar={5} missedNight />\n      <ChartMarks nightsSoFar={13} missedNight />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

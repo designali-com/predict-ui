@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-stacked-card-demo",
+  "type": "registry:block",
+  "description": "Breathing rate stacked against a usual so far",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-stacked-card/nights-stacked-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { NightsStackedCard } from \"@workspace/ui/predict/health/nights-stacked-card\"\n\nexport function NightsStackedCardDemo() {\n  return <NightsStackedCard state=\"usual-so-far\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-glass-tabs",
+  "type": "registry:block",
+  "description": "Tabs with a travelling glass lens",
+  "files": [
+    {
+      "path": "registry/predict/app/app-glass/app-glass-tabs.tsx",
+      "content": "\"use client\"\n\nimport { TabsContent } from \"@workspace/ui/components/tabs\"\nimport { AppTabs, AppTabsList, AppTabsTrigger } from \"@workspace/ui/predict/app/app-glass\"\n\nexport function AppGlassTabs() {\n  return (\n    <div className=\"flex flex-col items-center gap-6 font-app\">\n      <AppTabs defaultValue=\"week\">\n        <AppTabsList>\n          <AppTabsTrigger value=\"day\">Day</AppTabsTrigger>\n          <AppTabsTrigger value=\"week\">Week</AppTabsTrigger>\n          <AppTabsTrigger value=\"month\">Month</AppTabsTrigger>\n        </AppTabsList>\n        <TabsContent value=\"day\" className=\"text-center text-sm\">Today so far.</TabsContent>\n        <TabsContent value=\"week\" className=\"text-center text-sm\">The last 7 days.</TabsContent>\n        <TabsContent value=\"month\" className=\"text-center text-sm\">The last 30 days.</TabsContent>\n      </AppTabs>\n      <AppTabs defaultValue=\"notes\">\n        <AppTabsList>\n          <AppTabsTrigger value=\"notes\" tone=\"secondary\">Notes</AppTabsTrigger>\n          <AppTabsTrigger value=\"labs\" tone=\"secondary\">Labs</AppTabsTrigger>\n        </AppTabsList>\n      </AppTabs>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

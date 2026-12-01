@@ -53,6 +53,12 @@ function AppScaledProvider({
   )
 }
 
+/** True inside a scaled-down preview, where backdrop-sampling glass falls back to CSS. */
+function useAppScaled() {
+  return React.useContext(AppScaledContext)
+}
+
+/** Selector for the screen element that clear glass samples as its backdrop. */
 const SCREEN = "[data-slot=app-screen],[data-slot=desktop-screen]"
 
 const filledVariants = new Set([
@@ -546,5 +552,9 @@ export {
   AppTabs,
   AppTabsList,
   AppTabsTrigger,
+  SCREEN as APP_SCREEN_SELECTOR,
+  surfaceOptics as appSurfaceOptics,
+  surfaceTint as appSurfaceTint,
+  useAppScaled,
   type AppMenuItem,
 }

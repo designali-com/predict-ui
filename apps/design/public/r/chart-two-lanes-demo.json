@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-two-lanes-demo",
+  "type": "registry:block",
+  "description": "Two devices in two lanes with a glass switch",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-two-lanes/chart-two-lanes-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { GlassTabs } from \"@workspace/ui/components/liquid-glass/glass-tabs\"\nimport { ChartTwoLanes, type ChartTwoLanesForm } from \"@workspace/ui/predict/health/chart-two-lanes\"\n\nexport function ChartTwoLanesDemo() {\n  const [form, setForm] = React.useState<ChartTwoLanesForm>(\"nights\")\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col gap-6\">\n      <GlassTabs\n        aria-label=\"Form\"\n        value={form}\n        onValueChange={setForm}\n        options={[\n          { value: \"nights\", label: \"Nights\" },\n          { value: \"sleep\", label: \"Sleep\" },\n          { value: \"spot\", label: \"Spot\" },\n        ]}\n      />\n      <ChartTwoLanes form={form} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

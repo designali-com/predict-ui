@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "surface-card-value",
+  "type": "registry:block",
+  "description": "Reading",
+  "files": [
+    {
+      "path": "registry/predict/app/surface-card/surface-card-value.tsx",
+      "content": "\"use client\"\n\nimport { AppChip } from \"@workspace/ui/predict/app/indicators\"\nimport {\n  SurfaceCard,\n  SurfaceCardDescription,\n  SurfaceCardEyebrow,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n  SurfaceCardValue,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nexport function SurfaceCardValueDemo() {\n  return (\n    <SurfaceCard tone=\"lavender\" className=\"w-[370px] max-w-full gap-4 font-app\">\n      <SurfaceCardHeader action={<AppChip tone=\"outline\">Example</AppChip>}>\n        <SurfaceCardEyebrow>Example, not your result</SurfaceCardEyebrow>\n        <SurfaceCardTitle size=\"lg\">Fasting glucose</SurfaceCardTitle>\n      </SurfaceCardHeader>\n      <SurfaceCardValue value=\"102\" unit=\"mg/dL\" />\n      <SurfaceCardDescription size=\"xs\">A little above your lab’s range of 70 to 99.</SurfaceCardDescription>\n    </SurfaceCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

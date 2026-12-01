@@ -1,0 +1,85 @@
+---
+title: Today Tile
+description: "One measure in the Today grid: the number, the date and a small chart, on glass."
+---
+
+## Demos
+
+Resting heart rate, with the nights drawn as a line.
+
+<ComponentPreview name="today-tile-demo" />
+
+## Usage
+
+Use it in the two-column grid on Today. Pick the `form` from how the measure is drawn and the `state` from whether its usual is ready.
+
+Import it from `@workspace/ui/predict/health/today-tile`.
+
+```tsx
+import { TodayTile } from "@workspace/ui/predict/health/today-tile"
+```
+
+```tsx
+<TodayTile form="nights" state="filled" value="58" unit="bpm" date="Sun 22 Nov" onOpen={openMetric} />
+```
+
+### Anatomy
+
+- **Glyph and title** — A 20px [glyph](#todayglyph) and the measure's name.
+- **Value** — The number, 28px, with its unit.
+- **Date** — When it was measured. Estimate adds "· Estimate" on the same line.
+- **Learning line** — "9 nights to your usual" or "Building your usual".
+- **Mini chart** — A 146 by 24 strip, 16px from the bottom, so charts line up across a row.
+
+### Notes
+
+- The tile is 180 by 176 on lavender G2 glass, drawn with [Glass Card](/docs/glass/glass-card).
+- Pass `onOpen` and the whole tile becomes one button. Its name reads "title, value unit, date. Opens title."
+- The chart takes seven readings, newest on the right. The newest dot has a ring; the newest bar is ink.
+- Spot and Estimate draw no chart. One reading is not a chart.
+- Learning keeps the date. Only night measures (`nights`, `sleep`) count nights, in a row of 14 slots.
+- Wrist temperature hides its number and chart while learning. Its baseline is not named yet.
+
+## Examples
+
+### Filled
+
+Every form with a usual ready.
+
+<ComponentPreview name="today-tile-filled" />
+
+### Learning
+
+Every form while the usual is being learned.
+
+<ComponentPreview name="today-tile-learning" />
+
+## Props
+
+Unlisted props pass through to the card.
+
+### TodayTile
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"nights" or "spot" or "sleep" or "totals" or "estimate" or "pair" or "trend" or "change"` | `nights` | How the measure is drawn. Sets the glyph and sample data. |
+| `state` | `"filled" or "learning"` | `filled` | Learning adds the line about the usual. |
+| `title` | `string` | by form | The measure's name. |
+| `value` | `ReactNode` | by form | The number. |
+| `unit` | `ReactNode` | by form | The unit after the number. |
+| `date` | `ReactNode` | `Sun 22 Nov` | When it was measured. |
+| `note` | `ReactNode` | by state | Replaces the learning line. |
+| `values` | `number[]` | sample | Seven readings, oldest first: bpm, hours, steps, kg or °C change. |
+| `pairs` | `[number, number][]` | sample | Seven systolic and diastolic readings, on `pair`. |
+| `nightsSoFar` | `number` | `5` | Nights recorded, on a learning night measure. |
+| `nightsNeeded` | `number` | `14` | Nights needed for the usual. |
+| `onOpen` | `() => void` | — | Opens the metric page. |
+
+### TodayGlyph
+
+The ink mark before the title, from `@workspace/ui/predict/health/today-glyph`. [Metric List Row](/docs/health/metric-list-row) uses it too.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `TodayGlyphForm` | `nights` | One of 12 forms: `nights`, `night-length`, `stacked`, `spot`, `change`, `stream`, `totals`, `estimate`, `pair`, `moments`, `trend`, `methods`. |
+| `size` | `number` | `24` | 20 on a tile, 24 on a row. |

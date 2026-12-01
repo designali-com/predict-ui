@@ -1,0 +1,130 @@
+import type { Registry } from "shadcn/schema"
+
+export const items: Registry["items"] = [
+  {
+    name: "next-step-card-demo",
+    description: "Next step with a retest date",
+    type: "registry:block",
+    files: [{ path: "health/next-step-card/next-step-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "next-step-card-mild",
+    description: "Next step with one habit to try",
+    type: "registry:block",
+    files: [{ path: "health/next-step-card/next-step-card-mild.tsx", type: "registry:block" }],
+  },
+  {
+    name: "next-step-card-moderate",
+    description: "Next step to talk it through, with a share link",
+    type: "registry:block",
+    files: [{ path: "health/next-step-card/next-step-card-moderate.tsx", type: "registry:block" }],
+  },
+  {
+    name: "next-step-card-severe",
+    description: "Next step to book a named doctor",
+    type: "registry:block",
+    files: [{ path: "health/next-step-card/next-step-card-severe.tsx", type: "registry:block" }],
+  },
+  {
+    name: "next-step-card-extreme",
+    description: "Next step with a slot kept today",
+    type: "registry:block",
+    files: [{ path: "health/next-step-card/next-step-card-extreme.tsx", type: "registry:block" }],
+  },
+  {
+    name: "report-card-demo",
+    description: "Blood report that is in",
+    type: "registry:block",
+    files: [{ path: "health/report-card/report-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "report-card-reviewed",
+    description: "Blood report reviewed by a named doctor",
+    type: "registry:block",
+    files: [{ path: "health/report-card/report-card-reviewed.tsx", type: "registry:block" }],
+  },
+  {
+    name: "report-card-at-the-lab",
+    description: "Blood report waiting at the lab",
+    type: "registry:block",
+    files: [{ path: "health/report-card/report-card-at-the-lab.tsx", type: "registry:block" }],
+  },
+  {
+    name: "report-card-reading",
+    description: "Blood report while its pages are read",
+    type: "registry:block",
+    files: [{ path: "health/report-card/report-card-reading.tsx", type: "registry:block" }],
+  },
+  {
+    name: "report-card-some-in",
+    description: "Blood report with some results in",
+    type: "registry:block",
+    files: [{ path: "health/report-card/report-card-some-in.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-bar-demo",
+    description: "Age bar with calendar and biological age",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-bar/twin-age-bar-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-bar-partial",
+    description: "Age bar from a partial panel",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-bar/twin-age-bar-partial.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-bar-learning",
+    description: "Age bar before a full panel",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-bar/twin-age-bar-learning.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-card-demo",
+    description: "Biological age with the age bar",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-card/twin-age-card-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-card-no-report",
+    description: "Biological age before the first report",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-card/twin-age-card-no-report.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-card-results-ready",
+    description: "Biological age being worked out",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-card/twin-age-card-results-ready.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-card-learning",
+    description: "Biological age with some markers in",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-card/twin-age-card-learning.tsx", type: "registry:block" }],
+  },
+  {
+    name: "twin-age-card-off-under-18",
+    description: "Biological age off under 18",
+    type: "registry:block",
+    files: [{ path: "health/twin-age-card/twin-age-card-off-under-18.tsx", type: "registry:block" }],
+  },
+  {
+    name: "system-row-demo",
+    description: "Body system rows in every state",
+    type: "registry:block",
+    files: [{ path: "health/system-row/system-row-demo.tsx", type: "registry:block" }],
+  },
+  {
+    name: "system-row-watch",
+    description: "Body system with markers to watch",
+    type: "registry:block",
+    files: [{ path: "health/system-row/system-row-watch.tsx", type: "registry:block" }],
+  },
+  {
+    name: "system-row-not-measured",
+    description: "Body system not measured yet",
+    type: "registry:block",
+    files: [{ path: "health/system-row/system-row-not-measured.tsx", type: "registry:block" }],
+  },
+]

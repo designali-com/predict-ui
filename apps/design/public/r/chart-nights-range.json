@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-nights-range",
+  "type": "registry:block",
+  "description": "Nights chart with the 7, 30 and 90 range control",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-nights/chart-nights-range.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ChartNights } from \"@workspace/ui/predict/health/chart-nights\"\nimport { RangeControl } from \"@workspace/ui/predict/health/range-control\"\n\nexport function ChartNightsRange() {\n  const [range, setRange] = React.useState<7 | 30 | 90>(7)\n  return (\n    <div className=\"flex w-[342px] flex-col gap-4\">\n      <RangeControl\n        selected={range}\n        onSelectedChange={(value) => value !== \"day\" && setRange(value)}\n        aria-label=\"Chart range\"\n      />\n      <ChartNights range={range} fill=\"solid-band\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

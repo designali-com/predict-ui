@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-month-stream-by-day",
+  "type": "registry:block",
+  "description": "Month card, stream by day",
+  "files": [
+    {
+      "path": "registry/predict/health/card-month/card-month-stream-by-day.tsx",
+      "content": "\"use client\"\n\nimport { CardMonth } from \"@workspace/ui/predict/health/card-month\"\n\nexport function CardMonthStreamByDay() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardMonth form=\"stream-by-day\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

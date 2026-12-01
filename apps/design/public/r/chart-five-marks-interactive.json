@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-five-marks-interactive",
+  "type": "registry:block",
+  "description": "Five marks with tappable parts",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-five-marks/chart-five-marks-interactive.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ChartFiveMarks } from \"@workspace/ui/predict/health/chart-five-marks\"\n\nexport function ChartFiveMarksInteractive() {\n  const [picked, setPicked] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <ChartFiveMarks inUsual={4} fill=\"all-worn\" onPartSelect={(part) => setPicked(part.label)} />\n      <p className=\"font-app text-[13px] text-subtle\" aria-live=\"polite\">\n        {picked ? `Opens ${picked}` : \"Tap a measure\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-card-demo",
+  "type": "registry:block",
+  "description": "Marker card in the normal range",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-card/marker-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { MarkerCard } from \"@workspace/ui/predict/health/marker-card\"\n\nexport function MarkerCardDemo() {\n  return <MarkerCard state=\"filled\" severity=\"normal\" value={3.4} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

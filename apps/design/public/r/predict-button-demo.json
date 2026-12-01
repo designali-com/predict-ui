@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "predict-button-demo",
+  "type": "registry:block",
+  "description": "Basic",
+  "files": [
+    {
+      "path": "registry/predict/app/predict-button/predict-button-demo.tsx",
+      "content": "\"use client\"\n\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function PredictButtonDemo() {\n  return <PredictButton>Send me a code</PredictButton>\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

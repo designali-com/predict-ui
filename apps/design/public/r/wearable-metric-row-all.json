@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-metric-row-all",
+  "type": "registry:block",
+  "description": "Every wearable metric glyph",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-metric-row/wearable-metric-row-all.tsx",
+      "content": "\"use client\"\n\nimport { WearableMetricRow, type WearableMetricGlyph } from \"@workspace/ui/predict/health/wearable-metric-row\"\n\nconst glyphs: WearableMetricGlyph[] = [\n  \"nights\",\n  \"nights-outside\",\n  \"night-length\",\n  \"stacked\",\n  \"change\",\n  \"stream\",\n  \"totals\",\n  \"estimate\",\n  \"pair\",\n  \"moments\",\n  \"trend\",\n  \"spot\",\n  \"methods\",\n]\n\nexport function WearableMetricRowAll() {\n  return (\n    <div className=\"flex w-full max-w-[366px] flex-col gap-px overflow-hidden rounded-[28px]\">\n      {glyphs.map((glyph) => (\n        <WearableMetricRow key={glyph} glyph={glyph} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

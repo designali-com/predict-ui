@@ -1,0 +1,65 @@
+---
+title: App Dock
+description: "The floating glass dock at the bottom of every main screen: the menu, the Today and Twin switch, and Ask PREDICT."
+---
+
+## Demos
+
+Today selected. Press Twin to switch.
+
+<ComponentPreview name="app-dock-demo" />
+
+## Usage
+
+Put it once at the bottom of a main phone screen. It is 311 × 60 and sits 20px above the bottom edge of its positioned parent.
+
+Import it from `@workspace/ui/predict/app/app-dock`.
+
+```tsx
+import { AppDock, type DockTab } from "@workspace/ui/predict/app/app-dock"
+```
+
+```tsx
+const [tab, setTab] = React.useState<DockTab>("today")
+
+<AppDock active={tab} onTabChange={setTab} onMenu={openMenu} onAsk={openChat} />
+```
+
+### Anatomy
+
+- **AppDock** — A `nav` with three parts.
+- **Everything** — A round glass button with the grid icon. Calls `onMenu`.
+- **Tabs** — A glass bar with Today and Twin. The selected tab is a violet pill of tinted glass with its label.
+- **Ask PREDICT** — A round glass button with the PREDICT mark. Calls `onAsk`.
+
+### Notes
+
+- The dock does not hold state. Pass `active` and update it in `onTabChange`.
+- The selected tab gets `aria-current="page"`.
+- The glass samples the closest `[data-slot=app-screen]`. Give the screen that slot so the glass bends what is behind it.
+- Inside a scaled preview, wrap it in `AppScaledProvider`. See [App Glass](/docs/app/app-glass).
+
+## Examples
+
+### Twin
+
+<ComponentPreview name="app-dock-twin" />
+
+### No tab
+
+`active={null}`, as on Care, Family and other pages.
+
+<ComponentPreview name="app-dock-no-tab" />
+
+## Props
+
+Unlisted props pass through to the `nav`.
+
+### AppDock
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `"today" or "twin" or null` | `null` | The selected tab, or none. |
+| `onTabChange` | `(tab: DockTab) => void` | — | Called when a tab is pressed. |
+| `onMenu` | `() => void` | — | Called when the Everything button is pressed. |
+| `onAsk` | `() => void` | — | Called when Ask PREDICT is pressed. |

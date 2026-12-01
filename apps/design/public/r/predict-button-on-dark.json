@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "predict-button-on-dark",
+  "type": "registry:block",
+  "description": "On a dark card",
+  "files": [
+    {
+      "path": "registry/predict/app/predict-button/predict-button-on-dark.tsx",
+      "content": "\"use client\"\n\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function PredictButtonOnDark() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 rounded-[40px] bg-[rgb(51_0_102)] p-6 font-app\">\n      <PredictButton variant=\"on-dark\" size=\"md\">Add an older report</PredictButton>\n      <PredictButton variant=\"accent\" size=\"md\">Tell me when it’s ready</PredictButton>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

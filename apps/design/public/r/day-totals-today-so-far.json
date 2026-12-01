@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-today-so-far",
+  "type": "registry:block",
+  "description": "Day totals with today so far",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals/day-totals-today-so-far.tsx",
+      "content": "\"use client\"\n\nimport { DayTotals } from \"@workspace/ui/predict/health/day-totals\"\n\nexport function DayTotalsTodaySoFar() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <DayTotals range={7} fill=\"today-so-far\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

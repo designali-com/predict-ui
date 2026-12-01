@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wearable-story-row-plans",
+  "type": "registry:block",
+  "description": "Plan and doctor rows",
+  "files": [
+    {
+      "path": "registry/predict/health/wearable-story-row/wearable-story-row-plans.tsx",
+      "content": "\"use client\"\n\nimport { WearableStoryRow } from \"@workspace/ui/predict/health/wearable-story-row\"\n\nexport function WearableStoryRowPlans() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-3\">\n      <WearableStoryRow kind=\"plan\" />\n      <WearableStoryRow kind=\"doctor\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

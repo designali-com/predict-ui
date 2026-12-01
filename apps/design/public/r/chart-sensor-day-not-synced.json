@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-sensor-day-not-synced",
+  "type": "registry:block",
+  "description": "Sensor line that has not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-sensor-day/chart-sensor-day-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { ChartSensorDay } from \"@workspace/ui/predict/health/chart-sensor-day\"\n\nexport function ChartSensorDayNotSynced() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSensorDay fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

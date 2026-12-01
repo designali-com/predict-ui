@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-number-line",
+  "type": "registry:block",
+  "description": "Report number line with two readings",
+  "files": [
+    {
+      "path": "registry/predict/app/report/report-number-line.tsx",
+      "content": "\"use client\"\n\nimport { NumberLine, ReportValue } from \"@workspace/ui/predict/app/report\"\n\nexport function ReportNumberLine() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-4 rounded-[32px] bg-lavender p-5 font-app text-foreground\">\n      <ReportValue value={31} unit=\"ng/mL\" size=\"lg\" />\n      <NumberLine\n        aria-label=\"Vitamin D was 18 in March and is 31 now. Lab range 30 to 100.\"\n        range={[30, 100]}\n        limits={[{ at: 30, label: \"30\" }]}\n        points={[\n          { at: 12, label: \"Mar, 18\", align: \"start\" },\n          { at: 36, label: \"Now, 31\", align: \"start\" },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

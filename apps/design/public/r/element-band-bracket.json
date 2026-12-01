@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "element-band-bracket",
+  "type": "registry:block",
+  "description": "Band as a bracket while the baseline is new",
+  "files": [
+    {
+      "path": "registry/predict/health/element-band/element-band-bracket.tsx",
+      "content": "\"use client\"\n\nimport { ElementBand } from \"@workspace/ui/predict/health/element-band\"\n\nexport function ElementBandBracket() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ElementBand maturity=\"bracket\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

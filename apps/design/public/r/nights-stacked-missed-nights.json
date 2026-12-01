@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-stacked-missed-nights",
+  "type": "registry:block",
+  "description": "Nights stacked with a missed night",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-stacked/nights-stacked-missed-nights.tsx",
+      "content": "\"use client\"\n\nimport { NightsStacked } from \"@workspace/ui/predict/health/nights-stacked\"\n\nexport function NightsStackedMissedNights() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <NightsStacked range={30} fill=\"missed-nights\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

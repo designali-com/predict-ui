@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-two-lanes-second-lane",
+  "type": "registry:block",
+  "description": "Two lanes with the second device in use",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-two-lanes/chart-two-lanes-second-lane.tsx",
+      "content": "\"use client\"\n\nimport { ChartTwoLanes } from \"@workspace/ui/predict/health/chart-two-lanes\"\n\nexport function ChartTwoLanesSecondLane() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartTwoLanes form=\"nights\" used=\"second\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

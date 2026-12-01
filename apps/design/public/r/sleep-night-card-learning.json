@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-card-learning",
+  "type": "registry:block",
+  "description": "Sleep while the usual is still forming",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night-card/sleep-night-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { SleepNightCard } from \"@workspace/ui/predict/health/sleep-night-card\"\n\nexport function SleepNightCardLearning() {\n  return <SleepNightCard state=\"still-learning\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

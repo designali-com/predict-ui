@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-list-row-demo",
+  "type": "registry:block",
+  "description": "Metric row for resting heart rate",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-list-row/metric-list-row-demo.tsx",
+      "content": "\"use client\"\n\nimport { MetricListRow } from \"@workspace/ui/predict/health/metric-list-row\"\n\nexport function MetricListRowDemo() {\n  return <MetricListRow glyph=\"nights\" state=\"filled\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

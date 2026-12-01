@@ -1,0 +1,72 @@
+---
+title: Day Stream
+description: "Heart rate through the day: one capsule per hour, low to high, or one per day over 7 and 30 days."
+---
+
+## Demos
+
+Today by the hour, with the High and Low named. Switch to 7 or 30 days with the glass control.
+
+<ComponentPreview name="day-stream-demo" />
+
+## Usage
+
+Use it for measures read all day, such as heart rate.
+
+Import it from `@workspace/ui/predict/health/day-stream`.
+
+```tsx
+import { DayStream } from "@workspace/ui/predict/health/day-stream"
+```
+
+```tsx
+<DayStream range="day" readings={hours} workout="07:10" />
+```
+
+### Anatomy
+
+- **Readout row** — A state line at the top, such as "No readings 10:00 to 13:00".
+- **Scale labels** — The top and bottom of the plot, such as 140 and 40 bpm.
+- **Capsules** — One per hour on `day`, one per day on 7 and 30.
+- **High and Low** — On `day`, labels by the highest and lowest capsules. A workout joins the High label.
+- **Halo** — A ring around the newest capsule.
+- **Gap line** — On `day` + `partial-day`, a dashed line on the floor under the missing hours.
+
+### Notes
+
+- After now stays empty. Only a gap before now gets the dashed line.
+- On `day` + `not-synced`, open rings sit under the plot for the hours not synced.
+- On 7 and 30, `partial-day` and `not-synced` keep the bars and say it in the readout row.
+
+## Examples
+
+### Partial day
+
+Three hours with no readings.
+
+<ComponentPreview name="day-stream-partial-day" />
+
+### Not synced
+
+The last hours have not synced.
+
+<ComponentPreview name="day-stream-not-synced" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### DayStream
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `"day" or 7 or 30` | `day` | Hours today, or days. |
+| `fill` | `"filled" or "partial-day" or "not-synced"` | `filled` | The state. |
+| `readings` | `({ low, high } or null)[]` | sample day | One entry per slot, oldest first. |
+| `domain` | `[number, number]` | `[40, 140]` | The values at the bottom and top of the plot. |
+| `unit` | `string` | `bpm` | The unit. |
+| `workout` | `string` | — | A workout time, added to the High label. |
+| `gapLabel` | `string` | `10:00 to 13:00` | The missing hours, on `partial-day`. |
+| `lastSynced` | `string` | `20:00` | The last sync, on `not-synced`. |
+| `startLabel`, `endLabel` | `string` | by range | The axis labels. |
+| `readout` | `ReactNode` | — | Replaces the readout row. |

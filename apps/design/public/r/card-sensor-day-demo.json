@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-sensor-day-demo",
+  "type": "registry:block",
+  "description": "Sensor day card, full day",
+  "files": [
+    {
+      "path": "registry/predict/health/card-sensor-day/card-sensor-day-demo.tsx",
+      "content": "\"use client\"\n\nimport { CardSensorDay } from \"@workspace/ui/predict/health/card-sensor-day\"\n\nexport function CardSensorDayDemo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardSensorDay />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-not-synced",
+  "type": "registry:block",
+  "description": "Sleep length not synced",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night/sleep-night-not-synced.tsx",
+      "content": "\"use client\"\n\nimport { SleepNight } from \"@workspace/ui/predict/health/sleep-night\"\n\nexport function SleepNightNotSynced() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepNight form=\"length\" fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

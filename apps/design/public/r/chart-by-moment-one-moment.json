@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-by-moment-one-moment",
+  "type": "registry:block",
+  "description": "Readings by moment with one moment only",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-by-moment/chart-by-moment-one-moment.tsx",
+      "content": "\"use client\"\n\nimport { ChartByMoment } from \"@workspace/ui/predict/health/chart-by-moment\"\n\nexport function ChartByMomentOneMoment() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartByMoment range={30} fill=\"one-moment\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-body-split-custom",
+  "type": "registry:block",
+  "description": "Body split card with other values",
+  "files": [
+    {
+      "path": "registry/predict/health/card-body-split/card-body-split-custom.tsx",
+      "content": "\"use client\"\n\nimport { CardBodySplit } from \"@workspace/ui/predict/health/card-body-split\"\n\nexport function CardBodySplitCustom() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <CardBodySplit fat={22.4} fatFree={61.8} date=\"2 Dec\" fatFreeDetail=\"of which muscle 35 kg, water 45 L\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

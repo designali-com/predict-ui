@@ -1,0 +1,89 @@
+---
+title: Day Totals
+description: "One bar per day, such as steps, with the newest day in a halo."
+---
+
+## Demos
+
+Steps. Pick the range with the glass control. Tap a day to open its hours.
+
+<ComponentPreview name="day-totals-demo" />
+
+## Usage
+
+Use it for totals that add up through the day, such as steps.
+
+Import it from `@workspace/ui/predict/health/day-totals`.
+
+```tsx
+import { DayTotals } from "@workspace/ui/predict/health/day-totals"
+```
+
+```tsx
+<DayTotals range={7} days={steps} onDaySelect={(index) => openDay(index)} />
+```
+
+### Anatomy
+
+- **Readout** — The daily average and how many days it covers. A state line can sit on the right.
+- **Scale labels** — The top and zero.
+- **Floor line** — A 1px line at zero.
+- **Bars** — One per day. At 90 days, one per week (13 weekly averages).
+- **Halo** — A ring around the newest bar.
+- **Missed ring** — An open ring under a day with no total.
+
+### Notes
+
+- Pass `onDaySelect` and each day becomes a real button.
+- On `today-so-far`, today's bar is an outline and the average leaves today out.
+- On `part-of-day-missing` the bar keeps its height. The state line names the day.
+- On `not-synced`, the days since the last sync stay empty. They never draw as zero.
+
+## Examples
+
+### Today so far
+
+Today is not over. Its bar is an outline.
+
+<ComponentPreview name="day-totals-today-so-far" />
+
+### Part of day missing
+
+Part of today has no data.
+
+<ComponentPreview name="day-totals-part-of-day-missing" />
+
+### Missed day
+
+One day has no total.
+
+<ComponentPreview name="day-totals-missed-day" />
+
+### Not synced
+
+Nothing since Friday. The last two slots stay empty.
+
+<ComponentPreview name="day-totals-not-synced" />
+
+## Props
+
+Unlisted props pass through to the root element.
+
+### DayTotals
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | How many days the chart covers. |
+| `fill` | `"filled" or "today-so-far" or "part-of-day-missing" or "missed-day" or "not-synced"` | `filled` | The state. |
+| `days` | `(number or null)[]` | sample steps | One total per slot, oldest first. |
+| `missed` | `number[]` | from `null` days | Slots that get a missed ring. |
+| `max` | `number` | `15000` | The value at the top of the plot. |
+| `unit` | `string` | `steps` | The unit in the readout. |
+| `dayCount` | `number` | days counted | The count in the readout. |
+| `syncedAt` | `string` | `14:20` | The sync time, on `today-so-far`. |
+| `today` | `string` | `Sun 22` | Named on `part-of-day-missing`. |
+| `lastSyncedDay` | `string` | `Fri 20 Nov` | Named on `not-synced`. |
+| `unsynced` | `number` | `2` | Days not synced, on `not-synced`. |
+| `startLabel`, `endLabel` | `string` | by range | The axis dates. |
+| `readout` | `ReactNode` | — | Replaces the readout line. |
+| `onDaySelect` | `(index) => void` | — | Makes each day a button. |

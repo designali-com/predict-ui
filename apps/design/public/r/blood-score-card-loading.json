@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blood-score-card-loading",
+  "type": "registry:block",
+  "description": "Blood score card loading",
+  "files": [
+    {
+      "path": "registry/predict/health/blood-score-card/blood-score-card-loading.tsx",
+      "content": "\"use client\"\n\nimport { BloodScoreCard } from \"@workspace/ui/predict/health/blood-score-card\"\n\nexport function BloodScoreCardLoading() {\n  return <BloodScoreCard state=\"loading\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

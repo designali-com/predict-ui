@@ -42,3 +42,14 @@
         @apply text-heading-14 text-muted-foreground;
     }
 }
+
+/* App screens set their own type: headings and paragraphs inherit there
+   instead of taking the site's sizes and muted colour. */
+@layer base {
+    :where([data-slot=app-screen]) :is(h1, h2, h3, h4, p, small) {
+        font-size: inherit;
+        line-height: inherit;
+        font-weight: inherit;
+        color: inherit;
+    }
+}

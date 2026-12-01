@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-nights-bracket",
+  "type": "registry:block",
+  "description": "Nights chart while the usual is new and settling",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-nights/chart-nights-bracket.tsx",
+      "content": "\"use client\"\n\nimport { ChartNights } from \"@workspace/ui/predict/health/chart-nights\"\n\nexport function ChartNightsBracket() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartNights range={7} fill=\"bracket\" />\n      <ChartNights range={30} fill=\"broken-band\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

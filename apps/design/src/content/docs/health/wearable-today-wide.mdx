@@ -1,0 +1,66 @@
+---
+title: Wearable Today Wide
+description: "A wide white Today card: last night's five measures, or sleep against your usual."
+---
+
+## Demos
+
+Last night's five measures, each against its usual so far.
+
+<ComponentPreview name="wearable-today-wide-demo" />
+
+## Usage
+
+Use it at the top of Today in the Wearable metrics flow.
+
+Import it from `@workspace/ui/predict/health/wearable-today-wide`.
+
+```tsx
+import { WearableTodayWide } from "@workspace/ui/predict/health/wearable-today-wide"
+```
+
+```tsx
+<WearableTodayWide card="sleep" asleep={7.67} usual={8.33} />
+```
+
+### Anatomy
+
+- **Title** — "Last night" or "Sleep".
+- **Columns** — On `five-measures`: a violet column for each usual, with the night's dot. Wrist sits on a zero line.
+- **Labels** — The measure and its value under each column.
+- **Bar** — On `sleep`: time asleep, with an ink tick at your usual.
+
+### Notes
+
+- The card is 362 by 214, white, with a lavender edge.
+- A dot outside its column was outside the usual. The summary says so in words too.
+- The measure the summary is about is drawn larger and solid. Set `current`.
+- The chart has one accessible name that reads every measure.
+
+## Examples
+
+### Sleep
+
+Time asleep against the usual.
+
+<ComponentPreview name="wearable-today-wide-sleep" />
+
+## Props
+
+Unlisted props pass through to the outer `div`.
+
+### WearableTodayWide
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `card` | `"five-measures" or "sleep"` | `five-measures` | What the card shows. |
+| `title` | `ReactNode` | by card | The title. |
+| `summary` | `ReactNode` | sample | The line under the title, on `five-measures`. |
+| `measures` | `WearableMeasure[]` | sample | Five measures: `label`, `value`, `at` (0 to 1 inside the usual), `baseline` and `current`. |
+| `value` | `ReactNode` | `7 h 40 m` | The reading, on `sleep`. |
+| `caption` | `ReactNode` | sample | The line under the reading. |
+| `asleep` | `number` | `7.67` | Hours asleep. |
+| `usual` | `number` | `8.33` | Usual hours, where the tick sits. |
+| `scale` | `number` | `9.5` | Hours the whole bar stands for. |
+| `window` | `ReactNode` | `11:10 pm to 7:10 am` | Left label under the bar. |
+| `usualLabel` | `ReactNode` | `8 h 20 m, usual` | Right label under the bar. |

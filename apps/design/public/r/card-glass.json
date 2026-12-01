@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-glass",
+  "type": "registry:block",
+  "description": "Glass card",
+  "files": [
+    {
+      "path": "registry/predict/components/card/card-glass.tsx",
+      "content": "\"use client\"\n\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n} from \"@workspace/ui/components/card\"\n\nexport function CardGlass() {\n  return (\n    <div className=\"flex w-full max-w-md items-center justify-center rounded-[32px] bg-linear-to-br from-violet-400 via-fuchsia-300 to-sky-300 p-8\">\n      <Card variant=\"glass\" className=\"w-full max-w-xs\">\n        <CardHeader>\n          <CardTitle>Biological age</CardTitle>\n          <CardDescription>Updated after your last panel.</CardDescription>\n        </CardHeader>\n        <CardContent>\n          <p className=\"text-2xl font-medium tabular-nums\">\n            34 <span className=\"text-sm text-muted-foreground\">years</span>\n          </p>\n        </CardContent>\n      </Card>\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

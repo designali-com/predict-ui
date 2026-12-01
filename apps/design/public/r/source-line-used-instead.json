@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-line-used-instead",
+  "type": "registry:block",
+  "description": "Source line with one device used over another",
+  "files": [
+    {
+      "path": "registry/predict/health/source-line/source-line-used-instead.tsx",
+      "content": "\"use client\"\n\nimport { SourceLine } from \"@workspace/ui/predict/health/source-line\"\n\nexport function SourceLineUsedInstead() {\n  return (\n    <SourceLine\n      kind=\"used-instead\"\n      device=\"Apple Watch\"\n      otherDevice=\"Garmin\"\n      reason=\"Worn through the night more reliably\"\n    />\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

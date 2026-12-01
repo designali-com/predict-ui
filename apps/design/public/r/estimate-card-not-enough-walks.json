@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "estimate-card-not-enough-walks",
+  "type": "registry:block",
+  "description": "No estimate yet, with related measures",
+  "files": [
+    {
+      "path": "registry/predict/health/estimate-card/estimate-card-not-enough-walks.tsx",
+      "content": "\"use client\"\n\nimport { EstimateCard } from \"@workspace/ui/predict/health/estimate-card\"\n\nexport function EstimateCardNotEnoughWalks() {\n  return <EstimateCard state=\"not-enough-walks\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

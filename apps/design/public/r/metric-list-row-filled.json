@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-list-row-filled",
+  "type": "registry:block",
+  "description": "Every metric row glyph, filled",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-list-row/metric-list-row-filled.tsx",
+      "content": "\"use client\"\n\nimport { MetricListRow, type MetricListRowGlyph } from \"@workspace/ui/predict/health/metric-list-row\"\n\nconst glyphs: MetricListRowGlyph[] = [\n  \"night-length\",\n  \"nights\",\n  \"stacked\",\n  \"spot\",\n  \"change\",\n  \"stream\",\n  \"totals\",\n  \"estimate\",\n  \"pair\",\n  \"moments\",\n  \"trend\",\n  \"methods\",\n]\n\nexport function MetricListRowFilled() {\n  return (\n    <div className=\"flex w-full max-w-[342px] flex-col\">\n      {glyphs.map((glyph, i) => (\n        <MetricListRow key={glyph} glyph={glyph} divider={i < glyphs.length - 1} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { AppScaledProvider } from "@workspace/ui/predict/app/app-glass"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { LazyMount } from "./lazy-mount"
 import { figmaNodeUrl, screenSizes, type ScreenEntry } from "./types"
 
 /** `system` follows the site theme; `light` / `dark` force the app theme. */
@@ -47,11 +48,11 @@ export function PhoneFrame({
         )}
         style={{ width: width * scale, height: height * scale }}
       >
-        <div style={{ zoom: scale }}>
+        <LazyMount style={{ zoom: scale }} className="font-app">
           <AppScaledProvider scaled={scale !== 1}>
             <Component />
           </AppScaledProvider>
-        </div>
+        </LazyMount>
       </div>
       <figcaption className="flex items-center justify-between gap-2 px-2 text-xs">
         <a href={viewHref} target="_blank" className="truncate text-foreground hover:underline">

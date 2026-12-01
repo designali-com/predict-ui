@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-dots-on-scale-gaps",
+  "type": "registry:block",
+  "description": "Dots on scale with missed and unsynced nights",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-dots-on-scale/chart-dots-on-scale-gaps.tsx",
+      "content": "\"use client\"\n\nimport { ChartDotsOnScale } from \"@workspace/ui/predict/health/chart-dots-on-scale\"\n\nexport function ChartDotsOnScaleGaps() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartDotsOnScale range={7} fill=\"missed-nights\" />\n      <ChartDotsOnScale range={30} fill=\"not-synced\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

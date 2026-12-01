@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-control-day",
+  "type": "registry:block",
+  "description": "Range control with a Day option",
+  "files": [
+    {
+      "path": "registry/predict/health/range-control/range-control-day.tsx",
+      "content": "\"use client\"\n\nimport { RangeControl } from \"@workspace/ui/predict/health/range-control\"\n\nexport function RangeControlDay() {\n  return <RangeControl day defaultSelected={7} aria-label=\"Heart rate range\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

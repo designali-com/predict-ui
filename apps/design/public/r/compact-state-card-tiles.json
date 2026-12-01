@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compact-state-card-tiles",
+  "type": "registry:block",
+  "description": "Every compact state as a tile",
+  "files": [
+    {
+      "path": "registry/predict/health/compact-state-card/compact-state-card-tiles.tsx",
+      "content": "\"use client\"\n\nimport { CompactStateCard, type CompactState } from \"@workspace/ui/predict/health/compact-state-card\"\n\nconst states: CompactState[] = [\"loading\", \"no-data\", \"stale\", \"disconnected\", \"error\", \"devices-disagree\", \"partial\"]\n\nexport function CompactStateCardTiles() {\n  return (\n    <div className=\"grid w-full max-w-[372px] grid-cols-2 gap-3\">\n      {states.map((state) => (\n        <CompactStateCard key={state} layout=\"tile\" state={state} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+---
+title: Compare Tests Card
+description: "Two results of one marker side by side, with a difference only when the lab and unit match."
+---
+
+## Demos
+
+Same lab and unit, so the difference is shown.
+
+<ComponentPreview name="compare-tests-card-demo" />
+
+## Usage
+
+Use it when someone compares two dates on a marker's page.
+
+Import it from `@workspace/ui/predict/health/compare-tests-card`.
+
+```tsx
+import { CompareTestsCard } from "@workspace/ui/predict/health/compare-tests-card"
+```
+
+```tsx
+<CompareTestsCard
+  match="lab-and-unit-match"
+  name="LDL cholesterol"
+  earlier={{ value: "3.80", unit: "mmol/L", date: "12 Mar", range: "Lab range 2.0 to 4.1", lab: "City Lab", severity: "normal" }}
+  latest={{ value: "3.40", unit: "mmol/L", date: "12 Nov", range: "Lab range 2.0 to 4.1", lab: "City Lab", severity: "normal" }}
+  summary="0.40 mmol/L lower than on 12 Mar, 8 months apart, same lab and unit."
+/>
+```
+
+### Anatomy
+
+- **Title** — The marker.
+- **Readings** — Earlier and Latest. Each shows its value, date, lab range, lab and severity word.
+- **Sentence** — The difference, or why there is none.
+
+### Notes
+
+- Show a difference only when the lab and unit match. Say how far apart the two tests were.
+- A refused comparison still shows each result with its own range and severity.
+- The card is flat lavender, not glass.
+
+## Examples
+
+### Different labs
+
+<ComponentPreview name="compare-tests-card-differs" />
+
+### Method unknown
+
+<ComponentPreview name="compare-tests-card-refused" />
+
+## Props
+
+Unlisted props pass through to the `section`.
+
+### CompareTestsCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `match` | `"lab-and-unit-match" or "differs-no-difference" or "method-unknown-refused"` | `lab-and-unit-match` | Figma: Match. |
+| `name` | `ReactNode` | `LDL cholesterol` | The marker. |
+| `earlier` | `CompareTestsReading` | example | `{ value, unit, date, range, lab, severity }`. |
+| `latest` | `CompareTestsReading` | example | Same shape as `earlier`. |
+| `summary` | `ReactNode` | per match | The sentence under the pair. |

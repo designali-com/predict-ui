@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blood-score-card-missing",
+  "type": "registry:block",
+  "description": "Blood score with parts missing",
+  "files": [
+    {
+      "path": "registry/predict/health/blood-score-card/blood-score-card-missing.tsx",
+      "content": "\"use client\"\n\nimport { BloodScoreCard } from \"@workspace/ui/predict/health/blood-score-card\"\n\nexport function BloodScoreCardMissing() {\n  return <BloodScoreCard state=\"some-parts-missing\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

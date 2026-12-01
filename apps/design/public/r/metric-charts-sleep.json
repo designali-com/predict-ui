@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-charts-sleep",
+  "type": "registry:block",
+  "description": "Sleep stages chart",
+  "files": [
+    {
+      "path": "registry/predict/app/metric-charts/metric-charts-sleep.tsx",
+      "content": "\"use client\"\n\nimport { MetricHeadline, SleepStages } from \"@workspace/ui/predict/app/metric-charts\"\n\nexport function MetricChartsSleep() {\n  return (\n    <div className=\"flex w-[372px] max-w-full flex-col gap-4 rounded-[32px] bg-background p-4 font-app text-foreground ring-1 ring-foreground/10\">\n      <MetricHeadline size=\"md\" value=\"7 h 40 m\" when=\"Last night\" />\n      <SleepStages\n        asleepMinutes={460}\n        usualMinutes={430}\n        usualLabel=\"Usual 7 h 10 m\"\n        start=\"11:20 pm\"\n        end=\"7:15 am\"\n        segments={[\n          { stage: \"awake\", minutes: 10 },\n          { stage: \"light\", minutes: 50 },\n          { stage: \"deep\", minutes: 60 },\n          { stage: \"light\", minutes: 70 },\n          { stage: \"rem\", minutes: 40 },\n          { stage: \"awake\", minutes: 5 },\n          { stage: \"light\", minutes: 80 },\n          { stage: \"deep\", minutes: 30 },\n          { stage: \"rem\", minutes: 60 },\n          { stage: \"light\", minutes: 50 },\n          { stage: \"awake\", minutes: 10 },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

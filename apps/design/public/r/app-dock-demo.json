@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-dock-demo",
+  "type": "registry:block",
+  "description": "App dock with Today selected",
+  "files": [
+    {
+      "path": "registry/predict/app/app-dock/app-dock-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AppDock, type DockTab } from \"@workspace/ui/predict/app/app-dock\"\n\nexport function AppDockDemo() {\n  const [tab, setTab] = React.useState<DockTab>(\"today\")\n  return (\n    <div\n      data-slot=\"app-screen\"\n      className=\"relative h-[180px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] font-app text-foreground ring-1 ring-foreground/10\"\n    >\n      <p className=\"p-6 text-sm text-subtle\">Selected: {tab}</p>\n      <AppDock active={tab} onTabChange={setTab} />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

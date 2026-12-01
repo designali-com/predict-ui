@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-range-chart-demo",
+  "type": "registry:block",
+  "description": "Marker against the lab range",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-range-chart/marker-range-chart-demo.tsx",
+      "content": "\"use client\"\n\nimport { MarkerRangeChart } from \"@workspace/ui/predict/health/marker-range-chart\"\n\nexport function MarkerRangeChartDemo() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <MarkerRangeChart severity=\"normal\" value={3.4} low={2.0} high={4.1} lab=\"City Lab\" date=\"12 Nov\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+---
+title: Notice Card
+description: "One fact about the whole page, with the one action that fixes it."
+---
+
+## Demos
+
+Today did not load.
+
+<ComponentPreview name="notice-card-demo" />
+
+## Usage
+
+Put it at the top of a page when something affects everything below it. Show one notice at a time.
+
+Import it from `@workspace/ui/predict/health/notice-card`.
+
+```tsx
+import { NoticeCard } from "@workspace/ui/predict/health/notice-card"
+```
+
+```tsx
+<NoticeCard kind="not-synced" device="Apple Watch" since="Wed 4 Nov" onAction={syncNow} />
+```
+
+### Anatomy
+
+- **Glyph** — A 20px line icon on the first line. The text carries the meaning.
+- **Body** — One sentence. It never repeats the button.
+- **Action** — A full-width [Health Button](/docs/health/health-button).
+
+### Notes
+
+- Offline and Syncing have no button. They are announced as a status.
+- While a sync runs, show `kind="syncing"`. Go back to `sync-failed` if it fails.
+- Use `actionVariant="glass"` when the view already has another violet action.
+- `actionLabel={null}` hides the button.
+- The card is glass on the lavender surface, with 20px corners.
+
+## Examples
+
+### Offline and syncing
+
+Notices with no action.
+
+<ComponentPreview name="notice-card-status" />
+
+### With an action
+
+Not synced, access off, sync failed, no device and guardian needed.
+
+<ComponentPreview name="notice-card-kinds" />
+
+### Glass action
+
+For a view that already has a violet button.
+
+<ComponentPreview name="notice-card-glass" />
+
+## Props
+
+Unlisted props pass through to the card's `div`.
+
+### NoticeCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"offline" or "server-error" or "not-synced" or "access-off" or "sync-failed" or "no-device" or "guardian-needed" or "syncing"` | `server-error` | What the notice says. |
+| `children` | `ReactNode` | per kind | Replaces the body. |
+| `device` | `string` | `Apple Watch` | The device, on `not-synced` and `syncing`. |
+| `since` | `string` | `Wed 4 Nov` | Last sync, on `not-synced`. |
+| `savedAt` | `string` | `08:14` | Time of the saved copy, on `offline`. |
+| `app` | `string` | `Apple Health` | The app, on `access-off`. |
+| `actionLabel` | `ReactNode or null` | per kind | The button label. `null` hides it. |
+| `actionVariant` | `"primary" or "glass" or "ghost"` | `primary` | The button style. |
+| `onAction` | `() => void` | — | Called when the button is pressed. |

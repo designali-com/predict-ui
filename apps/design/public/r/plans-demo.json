@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plans-demo",
+  "type": "registry:block",
+  "description": "Plan card with week and meals",
+  "files": [
+    {
+      "path": "registry/predict/app/plans/plans-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  MealCard,\n  PlanHeader,\n  PlanHeaderAction,\n  PlanTile,\n  PlanTileEyebrow,\n  PlanTileText,\n  PlanTileTitle,\n  PlanWeekStrip,\n} from \"@workspace/ui/predict/app/plans\"\n\nconst dayNames = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n\nexport function PlansDemo() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-3 rounded-[40px] bg-background p-5 font-app text-foreground ring-1 ring-foreground/10\">\n      <PlanHeader\n        title=\"Protein plan\"\n        description=\"110 g a day, week 2\"\n        action={<PlanHeaderAction>Edit</PlanHeaderAction>}\n      />\n      <PlanWeekStrip days={[true, true, true, false, false, false, false]} labels={dayNames} />\n      <PlanTile padding=\"lg\">\n        <PlanTileEyebrow>Due now</PlanTileEyebrow>\n        <PlanTileTitle>Log lunch</PlanTileTitle>\n        <PlanTileText>28 of 110 g so far today</PlanTileText>\n      </PlanTile>\n      <MealCard meal=\"Breakfast\" detail=\"Paneer bhurji, about 28 g protein\" />\n      <MealCard meal=\"Lunch\" detail=\"Dal, rice and curd, about 24 g\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

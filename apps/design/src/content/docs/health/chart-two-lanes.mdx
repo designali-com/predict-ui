@@ -1,0 +1,82 @@
+---
+title: Chart Two Lanes
+description: "Two devices report the same measure by the same method. Each gets a lane, and one is in your numbers."
+---
+
+## Demos
+
+Nights, sleep and spot readings from a ring and a watch. The glass tabs switch the form.
+
+<ComponentPreview name="chart-two-lanes-demo" />
+
+## Usage
+
+Use it only when both devices report the same method. Otherwise draw one lane and let the source line say why.
+
+Import it from `@workspace/ui/predict/health/chart-two-lanes`.
+
+```tsx
+import { ChartTwoLanes } from "@workspace/ui/predict/health/chart-two-lanes"
+```
+
+```tsx
+<ChartTwoLanes
+  form="sleep"
+  used="first"
+  lanes={[
+    { device: "Oura Ring", values: [6.2, 7.3, 6.8, 6, 7.4, 7.1, 6.6] },
+    { device: "Apple Watch", values: [6.9, 7.5, 6.4, 6.6, 7.8, 6.5, 5.9] },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Lane label** — Device · method · "in your numbers" or "not in your numbers".
+- **Used lane** — Ink: 8px dots or 12px capsules, label in the primary text colour.
+- **Other lane** — Secondary colour: 6px dots or 6px capsules. Its data exists, so no open rings.
+- **Axis** — The dates under lane 2. On `sleep`, "Length = time asleep" between them.
+
+### Notes
+
+- Seven slots, Monday to Sunday. Pass `null` for a day with no reading.
+- On `sleep`, a capsule is 3.8px per hour, up to 38px for 10 hours.
+- There is no y scale. Values live in the readout and in the accessible name.
+- The spot form's measure name is not final. Set `method` when it is.
+
+## Examples
+
+### Second lane in use
+
+The watch is in your numbers, so its lane is in ink.
+
+<ComponentPreview name="chart-two-lanes-second-lane" />
+
+### Sleep
+
+Time asleep as capsules. Length is time asleep.
+
+<ComponentPreview name="chart-two-lanes-sleep" />
+
+### Spot
+
+Three spot readings a week from each device.
+
+<ComponentPreview name="chart-two-lanes-spot" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartTwoLanes
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"nights" or "sleep" or "spot"` | `nights` | What each mark stands for. |
+| `used` | `"first" or "second"` | `first` | Which lane is in your numbers. |
+| `lanes` | `[{ device, values }, { device, values }]` | example data | Two lanes of seven slots. Hours on `sleep`. |
+| `method` | `string` | by form | The method in each lane label. |
+| `startLabel` | `ReactNode` | `Mon 16` | First date. |
+| `endLabel` | `ReactNode` | `Sun 22 Nov` | Last date. |
+| `sleepNote` | `ReactNode` | `Length = time asleep` | The note on `sleep`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

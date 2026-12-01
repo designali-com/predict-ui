@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-pairs-named-limit",
+  "type": "registry:block",
+  "description": "Paired readings with a named limit row",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-pairs/chart-pairs-named-limit.tsx",
+      "content": "\"use client\"\n\nimport { ChartPairs } from \"@workspace/ui/predict/health/chart-pairs\"\n\nexport function ChartPairsNamedLimit() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartPairs range={30} fill=\"named-limit\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

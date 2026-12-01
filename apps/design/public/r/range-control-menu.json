@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-control-menu",
+  "type": "registry:block",
+  "description": "Range control as a glass menu",
+  "files": [
+    {
+      "path": "registry/predict/health/range-control/range-control-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { RangeControl, type RangeValue } from \"@workspace/ui/predict/health/range-control\"\n\nexport function RangeControlMenu() {\n  const [range, setRange] = React.useState<RangeValue>(30)\n  return <RangeControl fit=\"menu\" selected={range} onSelectedChange={setRange} aria-label=\"Chart range\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-dots-on-scale-off-scale",
+  "type": "registry:block",
+  "description": "Dots on scale with a night below the scale",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-dots-on-scale/chart-dots-on-scale-off-scale.tsx",
+      "content": "\"use client\"\n\nimport { ChartDotsOnScale } from \"@workspace/ui/predict/health/chart-dots-on-scale\"\n\nexport function ChartDotsOnScaleOffScale() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <ChartDotsOnScale range={7} fill=\"off-scale\" />\n      <ChartDotsOnScale range={90} fill=\"off-scale\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

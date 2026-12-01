@@ -1,0 +1,101 @@
+---
+title: Chart Nights
+description: "One dot per night against the band of your usual, over 7, 30 or 90 nights."
+---
+
+## Demos
+
+Resting heart rate over 30 nights, once the usual holds.
+
+<ComponentPreview name="chart-nights-demo" />
+
+## Usage
+
+Use it on a measure's page for overnight values like resting heart rate or HRV. Never mix two measures on one chart.
+
+Import it from `@workspace/ui/predict/health/chart-nights`.
+
+```tsx
+import { ChartNights } from "@workspace/ui/predict/health/chart-nights"
+```
+
+```tsx
+<ChartNights
+  range={30}
+  fill="solid-band"
+  values={nights}
+  usual={[54, 61]}
+  scale={[50, 66]}
+  metric="Resting heart rate"
+  unit="bpm"
+/>
+```
+
+### Anatomy
+
+- **Band** — The usual range. A bracket while it is new, broken edges while it settles, solid edges once it holds.
+- **Marks** — One dot per night. 8, 6 or 3px at 7, 30 or 90 nights.
+- **Last reading** — The newest dot, inside a 1.5px ring.
+- **Rings** — Open rings under the plot for missed nights. Hidden at 90 nights.
+- **Annotations** — "Your usual", "New watch", "Above your usual" and gap counts.
+- **Axis** — The first and last night, with a note in the middle when nights are missing.
+
+### Notes
+
+- The chart is 342 x 160. Nights are spaced evenly from x 12 to x 330.
+- Pass one value per night. A number is a reading, `null` is a missed night, `undefined` draws nothing.
+- Missed and unsynced nights are always said in words. A ring only ever means "no reading".
+- Colour stays neutral. Wearable readings carry no severity.
+- The default `aria-label` names the measure, the latest value and where it sits against the usual.
+
+## Examples
+
+### Range
+
+Pair it with the range control.
+
+<ComponentPreview name="chart-nights-range" />
+
+### Learning the usual
+
+A bracket at 7 nights, then broken edges.
+
+<ComponentPreview name="chart-nights-bracket" />
+
+### Device changed
+
+Nights on the old watch are muted. The usual restarts as a bracket.
+
+<ComponentPreview name="chart-nights-device-changed" />
+
+### Missed and not synced
+
+Missed nights get rings and a count. Unsynced nights are one line of text.
+
+<ComponentPreview name="chart-nights-gaps" />
+
+### Outside usual
+
+The newest night, or a run of nights, above the band.
+
+<ComponentPreview name="chart-nights-outside-usual" />
+
+## Props
+
+### ChartNights
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | `7 or 30 or 90` | `7` | Nights the chart spans. Sets mark sizes and sample data. |
+| `fill` | `"bracket" or "broken-band" or "solid-band" or "device-changed" or "missed-nights" or "not-synced" or "outside-usual" or "outside-usual-three-nights"` | `solid-band` | The state to draw. |
+| `values` | `(number or null or undefined)[]` | sample | One value per night, oldest first. |
+| `usual` | `[number, number]` | `[54, 61]` | The usual range, low to high. |
+| `scale` | `[number, number]` | `[50, 66]` | The plot's bounds. Values beyond it get a chevron. |
+| `band` | `"bracket" or "broken" or "solid" or "none"` | from `fill` | How the band is drawn. |
+| `deviceChangeAt` | `number` | 6 nights from the end | First night on the new device. |
+| `notSynced` | `number` | `4` on `not-synced` | Trailing nights not synced. |
+| `startLabel` / `endLabel` | `ReactNode` | by range | Axis labels. |
+| `usualLabel` | `ReactNode` | `"Your usual"` | The band's label. |
+| `deviceLabel` | `ReactNode` | `"New watch"` | The post's label. |
+| `metric` / `unit` | `string` | `"Resting heart rate"` / `"bpm"` | Used in the accessible name. |
+| `latestDate` | `string` | — | Date of the newest reading, for the accessible name. |

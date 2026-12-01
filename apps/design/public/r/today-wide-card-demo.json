@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-wide-card-demo",
+  "type": "registry:block",
+  "description": "Last night card with five marks",
+  "files": [
+    {
+      "path": "registry/predict/health/today-wide-card/today-wide-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { TodayWideCard } from \"@workspace/ui/predict/health/today-wide-card\"\n\nexport function TodayWideCardDemo() {\n  return <TodayWideCard content=\"five-marks\" onAction={() => {}} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-card-older",
+  "type": "registry:block",
+  "description": "Marker card with an older result",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-card/marker-card-older.tsx",
+      "content": "\"use client\"\n\nimport { MarkerCard } from \"@workspace/ui/predict/health/marker-card\"\n\nexport function MarkerCardOlder() {\n  return <MarkerCard state=\"older-result\" severity=\"moderate\" date=\"12 Mar 2026\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

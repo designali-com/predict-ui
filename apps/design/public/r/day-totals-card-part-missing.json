@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-card-part-missing",
+  "type": "registry:block",
+  "description": "A day with hours missing",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals-card/day-totals-card-part-missing.tsx",
+      "content": "\"use client\"\n\nimport { DayTotalsCard } from \"@workspace/ui/predict/health/day-totals-card\"\n\nexport function DayTotalsCardPartMissing() {\n  return <DayTotalsCard state=\"part-of-a-day-missing\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

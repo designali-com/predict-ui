@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker-card-severities",
+  "type": "registry:block",
+  "description": "Marker cards mild and extreme",
+  "files": [
+    {
+      "path": "registry/predict/health/marker-card/marker-card-severities.tsx",
+      "content": "\"use client\"\n\nimport { MarkerCard } from \"@workspace/ui/predict/health/marker-card\"\n\nexport function MarkerCardSeverities() {\n  return (\n    <div className=\"flex flex-wrap items-start justify-center gap-6\">\n      <MarkerCard state=\"filled\" severity=\"mild\" />\n      <MarkerCard state=\"filled\" severity=\"extreme\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

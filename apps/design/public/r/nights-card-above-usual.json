@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nights-card-above-usual",
+  "type": "registry:block",
+  "description": "One night, then three nights, above the usual",
+  "files": [
+    {
+      "path": "registry/predict/health/nights-card/nights-card-above-usual.tsx",
+      "content": "\"use client\"\n\nimport { NightsCard } from \"@workspace/ui/predict/health/nights-card\"\n\nexport function NightsCardAboveUsual() {\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4\">\n      <NightsCard state=\"above-usual\" />\n      <NightsCard state=\"above-three-nights\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

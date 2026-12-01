@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "twin-age-card-off-under-18",
+  "type": "registry:block",
+  "description": "Biological age off under 18",
+  "files": [
+    {
+      "path": "registry/predict/health/twin-age-card/twin-age-card-off-under-18.tsx",
+      "content": "\"use client\"\n\nimport { TwinAgeCard } from \"@workspace/ui/predict/health/twin-age-card\"\n\nexport function TwinAgeCardOffUnder18Demo() {\n  return (\n    <div className=\"w-full max-w-[382px]\">\n      <TwinAgeCard state=\"off-under-18\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

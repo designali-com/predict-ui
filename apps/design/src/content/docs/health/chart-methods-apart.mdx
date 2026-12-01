@@ -1,0 +1,85 @@
+---
+title: Chart Methods Apart
+description: "One measure taken by different methods, such as body fat by scale, clinic and DXA. The methods are never mixed."
+---
+
+## Demos
+
+Body fat by method. The glass tabs switch between the total and the parts.
+
+<ComponentPreview name="chart-methods-apart-demo" />
+
+## Usage
+
+Use `total` to give each method its own lane. Use `parts` to show one method's own parts, with scale water as a bar of its own.
+
+Import it from `@workspace/ui/predict/health/chart-methods-apart`.
+
+```tsx
+import { ChartMethodsApart } from "@workspace/ui/predict/health/chart-methods-apart"
+```
+
+```tsx
+<ChartMethodsApart
+  form="total"
+  lanes={[
+    { method: "Scale", detail: "9 weigh-ins", readings: [{ day: 4, value: 27.6 }, { day: 89, value: 26.9 }] },
+    { method: "DXA", detail: "1 scan, 14 Oct", readings: [{ day: 47, value: 24.1 }] },
+  ]}
+/>
+```
+
+### Anatomy
+
+- **Lane label** — The method name from the server, then its count and date.
+- **Lane** — A hairline with one 8px dot per reading. The newest value is written above its dot.
+- **Stack** — On `parts`: fat hatched, lean in ink, bone in the secondary colour, each labelled.
+- **Water bar** — On `parts`: its own bar, never a slice of 100. Its value names the weigh-in it shows.
+
+### Notes
+
+- Lanes have no y scale. The value is written above the newest dot.
+- Counts are never summed across lanes. Dot counts match the label counts.
+- A scan has no trend, so the note on `parts` and `learning` is about the scale.
+- Water shows the newest weigh-in, never an average.
+
+## Examples
+
+### One method
+
+Only the scale. The plot fits to 80px.
+
+<ComponentPreview name="chart-methods-apart-one-method" />
+
+### Learning
+
+Two weigh-ins so far. A note says more show how it moves.
+
+<ComponentPreview name="chart-methods-apart-learning" />
+
+### Parts
+
+One DXA scan in parts, and scale water on its own bar.
+
+<ComponentPreview name="chart-methods-apart-parts" />
+
+## Props
+
+Unlisted props pass through to the root `div`. The chart is an `svg` with `role="img"`; its `aria-label` is built from the data unless you set one.
+
+### ChartMethodsApart
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` | `"total" or "parts"` | `total` | Lanes by method, or one method in parts. |
+| `fill` | `"two-or-more" or "one-method" or "learning"` | `two-or-more` | Which state to draw. |
+| `lanes` | `{ method, detail, readings }[]` | example data | On `total`: one lane per method. |
+| `days` | `number` | `90` | Days the lanes cover. |
+| `stackLabel` | `string` | `DXA, 1 scan, 14 Oct` | On `parts`: the stack label. |
+| `parts` | `{ name, percent, look? }[]` | fat, lean, bone | On `parts`: the parts, left to right. |
+| `water` | `{ label, percent, date }` | example, none on `one-method` | On `parts`: scale water. |
+| `unit` | `string` | `%` | Unit after each value. |
+| `startLabel` | `ReactNode` | `28 Aug` | First date under the lanes. |
+| `endLabel` | `ReactNode` | `25 Nov` | Last date under the lanes. |
+| `note` | `ReactNode` | by form | The note on `learning`. |
+| `aria-label` | `string` | from the data | What a screen reader says. |

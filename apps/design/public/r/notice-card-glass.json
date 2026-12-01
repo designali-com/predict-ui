@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-card-glass",
+  "type": "registry:block",
+  "description": "Notice with a glass action",
+  "files": [
+    {
+      "path": "registry/predict/health/notice-card/notice-card-glass.tsx",
+      "content": "\"use client\"\n\nimport { NoticeCard } from \"@workspace/ui/predict/health/notice-card\"\n\nexport function NoticeCardGlass() {\n  return <NoticeCard kind=\"not-synced\" actionVariant=\"glass\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

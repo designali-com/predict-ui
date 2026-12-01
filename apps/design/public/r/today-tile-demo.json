@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-tile-demo",
+  "type": "registry:block",
+  "description": "Today tile for resting heart rate",
+  "files": [
+    {
+      "path": "registry/predict/health/today-tile/today-tile-demo.tsx",
+      "content": "\"use client\"\n\nimport { TodayTile } from \"@workspace/ui/predict/health/today-tile\"\n\nexport function TodayTileDemo() {\n  return <TodayTile form=\"nights\" state=\"filled\" onOpen={() => {}} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

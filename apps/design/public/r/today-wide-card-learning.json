@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-wide-card-learning",
+  "type": "registry:block",
+  "description": "Last night card while the usual is learned",
+  "files": [
+    {
+      "path": "registry/predict/health/today-wide-card/today-wide-card-learning.tsx",
+      "content": "\"use client\"\n\nimport { TodayWideCard } from \"@workspace/ui/predict/health/today-wide-card\"\n\nexport function TodayWideCardLearning() {\n  return <TodayWideCard content=\"learning\" nightsSoFar={5} />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

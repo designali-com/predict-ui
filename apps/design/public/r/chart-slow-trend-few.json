@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-slow-trend-few",
+  "type": "registry:block",
+  "description": "Slow trend with only a few weigh-ins",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-slow-trend/chart-slow-trend-few.tsx",
+      "content": "\"use client\"\n\nimport { ChartSlowTrend } from \"@workspace/ui/predict/health/chart-slow-trend\"\n\nexport function ChartSlowTrendFew() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartSlowTrend range={90} fill=\"few-weigh-ins\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

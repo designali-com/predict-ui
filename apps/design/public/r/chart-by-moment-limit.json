@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-by-moment-limit",
+  "type": "registry:block",
+  "description": "Readings by moment with a limit row and no number",
+  "files": [
+    {
+      "path": "registry/predict/health/chart-by-moment/chart-by-moment-limit.tsx",
+      "content": "\"use client\"\n\nimport { ChartByMoment } from \"@workspace/ui/predict/health/chart-by-moment\"\n\nexport function ChartByMomentLimit() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <ChartByMoment range={90} fill=\"limit-no-number\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

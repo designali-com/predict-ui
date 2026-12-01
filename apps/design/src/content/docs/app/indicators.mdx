@@ -1,0 +1,105 @@
+---
+title: Indicators
+description: "Small read-outs of the PREDICT app: where a test is, where a value sits in its range, goal progress and chips."
+---
+
+## Demos
+
+Where a test is, on the dark card over the body.
+
+<ComponentPreview name="indicators-demo" />
+
+## Usage
+
+Use these to show status at a glance on PREDICT app screens.
+
+Import them from `@workspace/ui/predict/app/indicators`, or from `@workspace/ui/predict/app`.
+
+```tsx
+import { AppChip, AppProgress, RangeBar, StageTrack } from "@workspace/ui/predict/app/indicators"
+```
+
+```tsx
+<StageTrack stages={["Collected", "At the lab", "Report"]} current={1} />
+```
+
+### Anatomy
+
+- **StageTrack** — Dots on a line, with a label under each step.
+- **RangeBar** — A value against its reference range.
+- **AppProgress** — A thin goal bar, on ui-sdk's Progress.
+- **AppChip** — A short label.
+
+### Notes
+
+- In `StageTrack`, steps before `current` are filled and steps after it are faded. The current step has a larger dot and `aria-current="step"`.
+- Stage names are used as keys, so keep them unique.
+- `StageTrack` is white by default. Use `tone="default"` on light surfaces.
+- `RangeBar` clamps the value to `min` and `max`. Leave out `low` or `high` for a one-sided limit.
+- The limit tick is drawn at `high`, or at `low` when there is no `high`.
+- `RangeBar` has a pale track. Put it on a coloured surface such as lavender.
+- `AppProgress` with `value={null}` is indeterminate and fills 40%.
+
+## Examples
+
+### Stage track
+
+The light tone at three points of a four-step sequence.
+
+<ComponentPreview name="indicators-stage-track" />
+
+### Range bar
+
+A two-sided range with labels, and a one-sided limit.
+
+<ComponentPreview name="indicators-range-bar" />
+
+### Progress
+
+A goal bar.
+
+<ComponentPreview name="indicators-progress" />
+
+### Chips
+
+The four tones, and the small size.
+
+<ComponentPreview name="indicators-chip" />
+
+## Props
+
+Unlisted props pass through to the underlying element.
+
+### StageTrack
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stages` | `string[]` | — | The step names. Required. |
+| `current` | `number` | — | Index of the step in progress. Required. |
+| `tone` | `"on-dark" or "default"` | `on-dark` | White for dark cards, violet for light surfaces. |
+
+### RangeBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min` | `number` | — | Start of the drawn scale. Required. |
+| `max` | `number` | — | End of the drawn scale. Required. |
+| `low` | `number` | — | Bottom of the range. |
+| `high` | `number` | — | Top of the range. |
+| `value` | `number` | — | The value. Required. |
+| `valueLabel` | `ReactNode` | `value` | Shown over the dot. |
+| `limitLabel` | `ReactNode` | — | Shown under the limit tick. |
+
+### AppProgress
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number or null` | — | Progress so far. `null` is indeterminate. Required. |
+| `max` | `number` | `100` | The value when complete. |
+
+### AppChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"lavender" or "outline" or "brand" or "warning"` | `lavender` | The colour. |
+| `size` | `"sm" or "md"` | `md` | 28px with 12px text, or 32px with 13px text. |

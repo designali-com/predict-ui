@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-demo",
+  "type": "registry:block",
+  "description": "Metric page card with a full month of nights",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardDemo() {\n  return <MetricPageCard state=\"filled\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

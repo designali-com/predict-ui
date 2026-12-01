@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notice-card-kinds",
+  "type": "registry:block",
+  "description": "Notices with an action",
+  "files": [
+    {
+      "path": "registry/predict/health/notice-card/notice-card-kinds.tsx",
+      "content": "\"use client\"\n\nimport { NoticeCard, type NoticeKind } from \"@workspace/ui/predict/health/notice-card\"\n\nconst kinds: NoticeKind[] = [\"not-synced\", \"access-off\", \"sync-failed\", \"no-device\", \"guardian-needed\"]\n\nexport function NoticeCardKinds() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-4\">\n      {kinds.map((kind) => (\n        <NoticeCard key={kind} kind={kind} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

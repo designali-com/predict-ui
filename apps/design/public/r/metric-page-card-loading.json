@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-page-card-loading",
+  "type": "registry:block",
+  "description": "Metric page card while it loads",
+  "files": [
+    {
+      "path": "registry/predict/health/metric-page-card/metric-page-card-loading.tsx",
+      "content": "\"use client\"\n\nimport { MetricPageCard } from \"@workspace/ui/predict/health/metric-page-card\"\n\nexport function MetricPageCardLoading() {\n  return <MetricPageCard state=\"loading\" />\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

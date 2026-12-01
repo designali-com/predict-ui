@@ -11,7 +11,7 @@ Glass on a link.
 
 ## Usage
 
-Use it to build something the other glass components do not cover. For a button, a card, or a link, start with [Glass Button](/docs/components/glass-button) or [Glass Card](/docs/components/glass-card).
+Use it to build something the other glass components do not cover. For a button, a card, or a link, start with [Glass Button](/docs/glass/glass-button) or [Glass Card](/docs/glass/glass-card).
 
 Import it from `@workspace/ui/components/liquid-glass/glass-layer`.
 
@@ -20,8 +20,8 @@ import { GlassLayer } from "@workspace/ui/components/liquid-glass/glass-layer"
 ```
 
 ```tsx
-<a data-glass-host="" href="/start" className="rounded-full px-6">
-  <GlassLayer tint={0.15} />
+<a data-glass-host="" href="/start" className="rounded-full bg-background/40 px-6">
+  <GlassLayer tint={0.35} />
   Get started
 </a>
 ```
@@ -29,14 +29,25 @@ import { GlassLayer } from "@workspace/ui/components/liquid-glass/glass-layer"
 ### Anatomy
 
 - **GlassLayer** — The canvas. It must be the first child of an element marked `data-glass-host`.
+- **Host** — Your element. The glass takes its size and its corner radius. A radius of half the height or more makes a pill.
 
 ### Notes
 
-- The host keeps its CSS look until the glass draws, and for good without WebGL2. Give it a background that keeps its text readable.
-- Clear glass sets `data-glass-tone` to `light` or `dark` on the host. Use it to pick the text colour.
-- It bends colours, gradients, images, text, and icons. It does not draw shadows, masks, or conic gradients behind it.
+- The host keeps its CSS look until the first frame is drawn. Then it gets `data-glass-ready` and drops its background, border, and shadow.
+- Without WebGL2 the host keeps its CSS look. Give it a background that keeps its text readable.
+- Clear glass sets `data-glass-tone` to `light` or `dark` on the host. Use `data-[glass-tone=dark]:text-white` to pick the text colour.
+- Clear glass is white on a light page and black on a dark one. Set `optics.tintColor`, or the `--glass-tint` CSS variable on the host, to change it.
+- Tinted glass takes the host's own background colour, so hover and selected colours still work.
+- Mark an element with `data-glass-skip` to keep it out of what the glass bends.
+- `tint`, `blur`, and `optics` redraw without rebuilding the glass, so they can follow a slider. Keep `optics` stable with `useMemo`.
 
 ## Examples
+
+### Tinted
+
+Glass in the host's colour. The second button has `swell={false}` and stays still.
+
+<ComponentPreview name="glass-layer-tinted" />
 
 ### Optics
 
@@ -52,12 +63,30 @@ These are the props you set most often.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `material` | `"clear" or "tinted"` | `clear` | Clear glass, or the colour of the host. |
+| `material` | `"clear" or "tinted"` | `clear` | Clear glass that bends the page, or glass in the host's background colour. |
 | `tint` | `number` | `1` | Clear glass: how much tint covers the backdrop, 0 to 1. |
-| `blur` | `number` | `1` | Clear glass: frost in px. |
-| `live` | `boolean` | `false` | Repaint the backdrop every frame. |
-| `swell` | `boolean` | `true` | React to hover and press. |
-| `backdrop` | `string` | the page | Selector of the ancestor whose content is bent. |
-| `trigger` | `string` | the host | Selector of the ancestor that reacts to the pointer. |
+| `blur` | `number` | `1` | Clear glass: frost in px. `0` is sharp. |
+| `live` | `boolean` | `false` | Repaint the backdrop every frame, for content that moves. |
+| `swell` | `boolean` | `true` | Swell on hover and grow when pressed. |
+| `backdrop` | `string` | the page | Clear glass: selector of the ancestor whose content is bent. |
+| `trigger` | `string` | the host | Selector of the ancestor that reacts to hover and press. |
 | `disabled` | `boolean` | `false` | Turn the glass off and keep the CSS look. |
-| `optics` | `GlassOptics` | — | Tint colour, rim, bend, light, and shadow. |
+| `optics` | `GlassOptics` | — | Fine-tuning. See below. |
+
+### GlassOptics
+
+All fields are optional. Colours and frost apply to clear glass.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tintColor` | `string` | white or black | Tint colour, any CSS colour. |
+| `borderColor`, `borderAlpha`, `borderWidth` | `string`, `number`, `number` | —, `0`, `1` | A line just inside the rim. |
+| `saturation` | `number` | `1` | Saturation of what shows through. `0` is grey. |
+| `refraction` | `number` | `1` | Strength of the bend at the rim. |
+| `bendMode` | `"edge" or "radial"` | `edge` | Bend along the rim, or towards the centre. |
+| `dispersion` | `number` | `0.12` | Colour split at the rim. |
+| `magnify` | `number` | `0` | Magnification of the middle. |
+| `light` | `number` | `1` | All light on the glass. |
+| `cursorLight` | `boolean` | `true` | The rim light leans towards the cursor. |
+| `shadow` | `number` | `1` | Strength of the drop shadow. |
+| `dark` | `object` | — | `tint`, `borderColor`, and `borderAlpha` for dark glass. |

@@ -42,7 +42,9 @@ import {
 
 - Give every group an `aria-label`.
 - Items are plain buttons. Do not put a Glass Button inside.
-- The glass is tinted white until you add a `bg-*` class.
+- The glass is tinted white until you add a `bg-*` class. `material="clear"` bends the page behind it instead.
+- Any `rounded-*` class of your own replaces the group's corners.
+- Inside a Glass Dropdown Menu the whole group is the menu's anchor.
 
 ## Examples
 
@@ -54,7 +56,7 @@ The outer group only adds space between the inner ones.
 
 ### Vertical
 
-`orientation="vertical"`.
+`orientation="vertical"`, at size `lg`.
 
 <ComponentPreview name="glass-button-group-vertical" />
 
@@ -83,3 +85,9 @@ These are the props you set most often. Unlisted props pass through to the under
 | --- | --- | --- | --- |
 | `asChild` | `boolean` | `false` | Render the item on the single child element. |
 | `disabled` | `boolean` | `false` | Blocks input and dims the item. |
+
+### GlassButtonGroupText
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | The text. It follows the group's size. |

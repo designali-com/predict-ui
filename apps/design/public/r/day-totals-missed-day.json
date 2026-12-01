@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-totals-missed-day",
+  "type": "registry:block",
+  "description": "Day totals with a missed day",
+  "files": [
+    {
+      "path": "registry/predict/health/day-totals/day-totals-missed-day.tsx",
+      "content": "\"use client\"\n\nimport { DayTotals } from \"@workspace/ui/predict/health/day-totals\"\n\nexport function DayTotalsMissedDay() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <DayTotals range={7} fill=\"missed-day\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

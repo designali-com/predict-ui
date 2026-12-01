@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sleep-night-part-missing",
+  "type": "registry:block",
+  "description": "Sleep stages with part of the night missing",
+  "files": [
+    {
+      "path": "registry/predict/health/sleep-night/sleep-night-part-missing.tsx",
+      "content": "\"use client\"\n\nimport { SleepNight } from \"@workspace/ui/predict/health/sleep-night\"\n\nexport function SleepNightPartMissing() {\n  return (\n    <div className=\"w-full max-w-[342px]\">\n      <SleepNight form=\"stages\" fill=\"part-missing\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}

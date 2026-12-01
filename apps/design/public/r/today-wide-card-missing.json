@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "today-wide-card-missing",
+  "type": "registry:block",
+  "description": "Last night partial, not synced and not worn",
+  "files": [
+    {
+      "path": "registry/predict/health/today-wide-card/today-wide-card-missing.tsx",
+      "content": "\"use client\"\n\nimport { TodayWideCard } from \"@workspace/ui/predict/health/today-wide-card\"\n\nexport function TodayWideCardMissing() {\n  return (\n    <div className=\"flex w-full max-w-[382px] flex-col gap-4\">\n      <TodayWideCard content=\"partial\" />\n      <TodayWideCard content=\"not-synced\" />\n      <TodayWideCard content=\"not-worn\" />\n    </div>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ]
+}
