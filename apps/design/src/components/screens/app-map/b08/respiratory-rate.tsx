@@ -1,0 +1,20 @@
+import { ReadingPage } from "./parts"
+
+export const title = "Respiratory rate"
+
+// Figma 915:2934: Respiratory rate from the wearable, 14 /min, in your usual
+// range. The 14-day line over the usual band, then Low 12, Average 14, High 16.
+
+export default function RespiratoryRate() {
+  return (
+    <ReadingPage
+      title="Respiratory rate"
+      value="14"
+      unit="/min"
+      ys={[66.2, 112, 37.6, 37.6, 38.5, 8, 55.7, 49, 58.6, 92.9, 112, 24.2, 81.5, 68.1]}
+      low="12"
+      average="14"
+      high="16"
+    />
+  )
+}

@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch"
 import { ActivityIcon, HeartIcon, PlusIcon, SparkleIcon, UserIcon } from "lucide-react"
 
@@ -78,8 +77,9 @@ export function WhiteDock() {
         {DOCK_TABS.map(({ value, label, Icon }) => {
           const selected = active === value
           return (
-            <ButtonPrimitive
+            <button
               key={value}
+              type="button"
               aria-label={label}
               aria-current={selected ? "page" : undefined}
               onClick={() => setActive(value)}
@@ -91,7 +91,7 @@ export function WhiteDock() {
               )}
             >
               <Icon className="size-[22px]" strokeWidth={2} />
-            </ButtonPrimitive>
+            </button>
           )
         })}
       </AppGlassBar>
