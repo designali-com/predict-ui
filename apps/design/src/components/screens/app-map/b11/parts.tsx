@@ -3,10 +3,11 @@
 import * as React from "react"
 import { ActivityIcon, HeartIcon, PlusIcon, SparkleIcon, UserIcon } from "lucide-react"
 
-import { PredictButton } from "@workspace/ui/predict/app"
+import { BackButton, PredictButton, StatusBar, VioletBackdrop } from "@workspace/ui/predict/app"
 import { AppGlassBar } from "@workspace/ui/predict/app/app-glass"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { Screen } from "../../screen"
 import { LavenderCard } from "../b01/parts"
 import { StatTiles, StatusChip, TrendLine } from "../b05/parts"
 
@@ -16,7 +17,43 @@ import { StatTiles, StatusChip, TrendLine } from "../b05/parts"
 // empty Low / Average / High), and the lavender chat bubble.
 
 export { GoodToKnow, LavenderCard, MeasureList } from "../b01/parts"
-export { StatusChip, WhitePage, WhiteField } from "../b05/parts"
+export { StatusChip, WhiteField } from "../b05/parts"
+
+/* ----------------------------------------------------------------- page --- */
+
+/**
+ * A white page: status bar, the back button when `back`, a 30px title and its
+ * lead, then the content 16px apart. `dock` adds the dock with that tab selected.
+ */
+export function WhitePage({
+  title,
+  lead,
+  back = true,
+  dock,
+  children,
+}: {
+  title?: React.ReactNode
+  lead?: React.ReactNode
+  back?: boolean
+  dock?: DockTab
+  children: React.ReactNode
+}) {
+  return (
+    <Screen>
+      <VioletBackdrop variant="fade" fadeHeight={114} />
+      <StatusBar />
+      <div className="absolute inset-0 overflow-y-auto [scrollbar-width:none]">
+        <div className={cn("flex flex-col items-start gap-4 px-2.5 pt-12", dock ? "pb-[110px]" : "pb-[130px]")}>
+          {back ? <BackButton /> : null}
+          {title ? <h1 className="w-full text-[30px] leading-9 font-medium text-foreground">{title}</h1> : null}
+          {lead ? <p className="w-full text-[15px] leading-[21px] text-subtle">{lead}</p> : null}
+          {children}
+        </div>
+      </div>
+      {dock ? <MapDock active={dock} /> : null}
+    </Screen>
+  )
+}
 
 /* ----------------------------------------------------------------- dock --- */
 

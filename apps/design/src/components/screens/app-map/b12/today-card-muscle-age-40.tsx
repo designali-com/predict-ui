@@ -36,7 +36,8 @@ function MuscleScale() {
 
 export default function TodayCardMuscleAge40() {
   return (
-    <TodayCard top={290} className="h-[473px]">
+    <TodayPage>
+      <TodayCard top={289} className="h-[473px]">
       <CardHead title="Muscle age" detail="Calculated from 7 of 7 body systems." open="Open muscle age" />
       <div className="flex w-full flex-col gap-6">
         <BigReading value="40" note="9 years older" />
@@ -45,6 +46,7 @@ export default function TodayCardMuscleAge40() {
       <ReadingRow name="RFF" detail="Renal Filtration Factor" reading={<b>2.96</b>} />
       <ReadingRow name="CF" detail="Cardiometabolic Function" reading={<b>2.72</b>} />
       <ReadingRow name="MHF" detail="Musculoskeletal Health Factotor" reading={<b>5.78</b>} />
-    </TodayCard>
+      </TodayCard>
+    </TodayPage>
   )
 }

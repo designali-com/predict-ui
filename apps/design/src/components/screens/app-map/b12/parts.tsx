@@ -189,7 +189,7 @@ export function GaugeCard({
   tag: string
 }) {
   return (
-    <TodayCard top={207} className="h-[461px] items-center justify-between">
+    <TodayCard top={258} className="h-[461px] items-center justify-between">
       <div className="flex flex-col items-center gap-2.5 text-center whitespace-nowrap">
         <h2 className="text-[30px] leading-9 font-medium text-foreground">{title}</h2>
         <p className="text-base leading-5 text-foreground">{lead}</p>
