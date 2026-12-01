@@ -2,17 +2,11 @@ import Link from "next/link"
 
 import { Button } from "@workspace/ui/components/button"
 
+import { Showcase } from "@/src/components/home/showcase"
+import { screenGroups } from "@/src/components/screens/registry"
+import { source } from "@/src/lib/source"
+
 const sections = [
-  {
-    title: "Screens",
-    description: "The PREDICT app flows from Figma, built with the app kit.",
-    href: "/screens",
-  },
-  {
-    title: "Glass",
-    description: "Liquid glass buttons, cards, tabs and menus.",
-    href: "/docs/glass/glass-button",
-  },
   {
     title: "Brand",
     description: "Logo, colours and type.",
@@ -25,6 +19,16 @@ const sections = [
   },
 ]
 
+/** Docs pages per top-level section folder, e.g. { health: 63, glass: 12 }. */
+function docsCounts() {
+  const counts: Record<string, number> = {}
+  for (const page of source.getPages()) {
+    const section = page.slugs[0]
+    if (page.slugs.length > 1 && section) counts[section] = (counts[section] ?? 0) + 1
+  }
+  return counts
+}
+
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-7xl border-x">
@@ -33,14 +37,27 @@ export default function Page() {
           The PREDICT design system
         </h1>
         <p className="max-w-xl text-base text-muted-foreground">
-          The app kit, liquid glass and brand behind PREDICT, and every screen of the app built
-          with them.
+          Liquid glass, health components and the app kit behind PREDICT, and every screen of the
+          app built with them.
         </p>
         <div className="flex gap-2 pt-2">
           <Button nativeButton={false} render={<Link href="/screens">See the screens</Link>} />
           <Button variant="outline" nativeButton={false} render={<Link href="/docs">Read the docs</Link>} />
         </div>
       </section>
+
+      <Showcase
+        stats={{
+          docs: docsCounts(),
+          flows: screenGroups.map((group) => ({
+            slug: group.slug,
+            title: group.title,
+            description: group.description,
+            count: group.screens.length,
+          })),
+        }}
+      />
+
       <section className="grid md:grid-cols-2">
         {sections.map((section) => (
           <Link
