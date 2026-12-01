@@ -8,7 +8,7 @@ import { source } from "@/src/lib/source"
 
 const sections = [
   {
-    title: "Brand",
+    title: "Brand ",
     description: "Logo, colours and type.",
     href: "/docs/design/logos",
   },
@@ -34,7 +34,7 @@ export default function Page() {
     <div className="mx-auto w-full max-w-7xl border-x">
       <section className="flex flex-col gap-4 border-b px-4 py-16 md:px-8 md:py-24">
         <h1 className="max-w-2xl font-display text-heading-40 md:text-heading-56">
-          The PREDICT design system
+          The PREDICT design system.
         </h1>
         <p className="max-w-xl text-base text-muted-foreground">
           Liquid glass, health components and the app kit behind PREDICT, and every screen of the
