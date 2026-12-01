@@ -1,0 +1,264 @@
+"use client"
+
+import * as React from "react"
+import {
+  ActivityIcon,
+  CalendarIcon,
+  FileTextIcon,
+  HeartIcon,
+  ShieldIcon,
+  UserIcon,
+  UsersIcon,
+  type LucideIcon,
+} from "lucide-react"
+import { cn } from "@workspace/ui/lib/utils"
+
+import { GlassLayer } from "@workspace/ui/components/liquid-glass/glass-layer"
+import { AppField, AppFieldLabel, AppInput } from "@workspace/ui/predict/app/app-field"
+import { VioletBackdrop } from "@workspace/ui/predict/app/app-page"
+import { ListGroup, ListRow } from "@workspace/ui/predict/app/list-row"
+import { IconTile } from "@workspace/ui/predict/app/person-avatar"
+import { PredictButton } from "@workspace/ui/predict/app/predict-button"
+import {
+  SurfaceCard,
+  SurfaceCardDescription,
+  SurfaceCardEyebrow,
+  SurfaceCardTitle,
+} from "@workspace/ui/predict/app/surface-card"
+
+import { DesktopScreen } from "../../desktop-screen"
+
+// Shared parts of the "Reference layouts > Desktop views" frames in this batch:
+// the violet top navigation, the bottom violet fade, the page title block and
+// the lavender cards every screen is built from.
+
+/* ------------------------------------------------------------------------ */
+/* Page chrome                                                              */
+/* ------------------------------------------------------------------------ */
+
+type NavTab = "today" | "body" | "reports" | "plans" | "family" | "care" | "you"
+
+const NAV_TABS: { value: NavTab; label: string; Icon: LucideIcon }[] = [
+  { value: "today", label: "Today", Icon: ActivityIcon },
+  { value: "body", label: "Body", Icon: HeartIcon },
+  { value: "reports", label: "Reports", Icon: FileTextIcon },
+  { value: "plans", label: "Plans", Icon: CalendarIcon },
+  { value: "family", label: "Family", Icon: UsersIcon },
+  { value: "care", label: "Care", Icon: ShieldIcon },
+  { value: "you", label: "You", Icon: UserIcon },
+]
+
+/** The 64px violet glass bar across the top: the Predict wordmark and seven sections. */
+export function DesktopTopNav({ active = "today" }: { active?: NavTab }) {
+  const [current, setCurrent] = React.useState<NavTab>(active)
+  return (
+    <nav
+      aria-label="Main"
+      data-glass-host=""
+      className="absolute top-[43px] left-[47px] z-20 flex h-16 w-[1826px] items-center justify-between gap-6 rounded-full bg-brand px-6 py-2 text-white"
+    >
+      <GlassLayer material="tinted" />
+      <span className="relative text-2xl leading-none font-medium">Predict</span>
+      <span aria-hidden className="w-2.5" />
+      {NAV_TABS.map(({ value, label, Icon }) => {
+        const selected = value === current
+        return (
+          <PredictButton
+            key={value}
+            variant={selected ? "accent" : "ghost"}
+            size="md"
+            aria-current={selected ? "page" : undefined}
+            onClick={() => setCurrent(value)}
+            className={cn(
+              "w-[140px] gap-3 text-base",
+              selected ? "font-medium text-brand" : "text-white hover:bg-white/10"
+            )}
+          >
+            <Icon className="size-5" />
+            {label}
+          </PredictButton>
+        )
+      })}
+    </nav>
+  )
+}
+
+/** A desktop page: the white canvas, the 289px violet fade at the bottom and the top navigation. */
+export function DesktopPage({
+  nav = true,
+  className,
+  children,
+}: {
+  nav?: boolean
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <DesktopScreen className={className}>
+      <VioletBackdrop variant="fade" fadeHeight={289} className="mix-blend-multiply dark:mix-blend-normal" />
+      {nav ? <DesktopTopNav /> : null}
+      {children}
+    </DesktopScreen>
+  )
+}
+
+/** 40px page title. */
+export function DesktopTitle({ className, ...props }: React.ComponentProps<"h1">) {
+  return (
+    <h1
+      className={cn("w-full text-center text-[40px] leading-[46px] font-medium text-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+/** 17px grey line under the title. */
+export function DesktopLead({ className, ...props }: React.ComponentProps<"p">) {
+  return <p className={cn("w-full text-center text-[17px] leading-none text-subtle", className)} {...props} />
+}
+
+/**
+ * The two-column layout: title and lead across the full width, then a 1006px
+ * main column and a 514px side column, 28px apart.
+ */
+export function SplitLayout({
+  title,
+  lead,
+  side,
+  children,
+}: {
+  title: React.ReactNode
+  lead?: React.ReactNode
+  side?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <main className="absolute top-[179px] left-[47px] flex w-[1826px] flex-col items-start gap-6 pb-6">
+      <DesktopTitle>{title}</DesktopTitle>
+      {lead ? <DesktopLead>{lead}</DesktopLead> : null}
+      <div className="flex w-full items-start gap-7">
+        <div className="flex w-[1006px] shrink-0 flex-col items-start gap-5">{children}</div>
+        {side ? <aside className="flex w-[514px] shrink-0 flex-col items-start gap-4">{side}</aside> : null}
+      </div>
+    </main>
+  )
+}
+
+/** The narrow centred layout (600px) of the Start screens. `top` is where it starts. */
+export function CenterLayout({
+  top,
+  title,
+  lead,
+  note,
+  children,
+}: {
+  top: number
+  title?: React.ReactNode
+  lead?: React.ReactNode
+  note?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <main
+      className="absolute left-[660px] flex w-[600px] flex-col items-center gap-6 pb-6"
+      style={{ top }}
+    >
+      {title ? <DesktopTitle>{title}</DesktopTitle> : null}
+      {lead ? <DesktopLead>{lead}</DesktopLead> : null}
+      <div className="flex w-full flex-col items-center gap-7">
+        <div className="flex w-full flex-col items-center gap-5">{children}</div>
+        {note}
+      </div>
+    </main>
+  )
+}
+
+/* ------------------------------------------------------------------------ */
+/* Cards                                                                    */
+/* ------------------------------------------------------------------------ */
+
+/** "Good to know": a lavender card with a violet heading and one line. */
+export function GoodToKnow({
+  children,
+  center = false,
+}: {
+  children: React.ReactNode
+  center?: boolean
+}) {
+  return (
+    <SurfaceCard tone="lavender" className={cn("w-full gap-1.5", center && "items-center")}>
+      <SurfaceCardEyebrow className="text-[15px] leading-none">Good to know</SurfaceCardEyebrow>
+      <SurfaceCardDescription className="w-full">{children}</SurfaceCardDescription>
+    </SurfaceCard>
+  )
+}
+
+/** A lavender card with a 17px title and a grey line ("Breakfast", "Paneer bhurji, 28 g protein"). */
+export function TextCard({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <SurfaceCard tone="lavender" padding="none" className="w-full gap-1 p-[18px]">
+      <SurfaceCardTitle size="sm" className="text-[17px] leading-none">
+        {title}
+      </SurfaceCardTitle>
+      <SurfaceCardDescription className="text-subtle">{children}</SurfaceCardDescription>
+    </SurfaceCard>
+  )
+}
+
+export type RowItem = {
+  icon: React.ReactNode
+  title: React.ReactNode
+  meta: React.ReactNode
+}
+
+/** A lavender card of rows: icon tile, title, grey meta and a chevron, hairlines between. */
+export function RowsCard({ rows, label }: { rows: RowItem[]; label: string }) {
+  return (
+    <SurfaceCard tone="lavender" padding="none" className="w-full p-2">
+      <ListGroup divided aria-label={label}>
+        {rows.map((row, index) => (
+          <ListRow
+            key={index}
+            leading={<IconTile>{row.icon}</IconTile>}
+            title={row.title}
+            meta={row.meta}
+          />
+        ))}
+      </ListGroup>
+    </SurfaceCard>
+  )
+}
+
+/** A labelled field: 13px label over a tinted 16px-radius box. */
+export function DesktopField({
+  label,
+  placeholder,
+  center = false,
+  inputMode,
+}: {
+  label: string
+  placeholder: string
+  center?: boolean
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]
+}) {
+  return (
+    <AppField className={cn("gap-1.5", center && "items-center")}>
+      <AppFieldLabel className="ps-0">{label}</AppFieldLabel>
+      <AppInput
+        placeholder={placeholder}
+        inputMode={inputMode}
+        className="h-[52px] rounded-2xl border-border bg-tint px-4 text-base"
+      />
+    </AppField>
+  )
+}
+
+/** The violet main action, sized to its label. */
+export function PrimaryAction(props: React.ComponentProps<typeof PredictButton>) {
+  return <PredictButton variant="primary" size="lg" className="px-6" {...props} />
+}
+
+/** The lavender second action ("Not now"). */
+export function SecondaryAction({ className, ...props }: React.ComponentProps<typeof PredictButton>) {
+  return <PredictButton variant="accent" size="lg" className={cn("px-6 text-sm", className)} {...props} />
+}
