@@ -96,7 +96,7 @@ function MetricListRow({
       data-glyph={glyph}
       data-state={state}
       className={cn(
-        "relative flex h-16 w-full max-w-[342px] cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left font-app text-foreground outline-none transition-colors duration-140 ease-out focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset active:bg-foreground/8 motion-reduce:transition-none dark:active:bg-white/10",
+        "relative flex h-16 w-full max-w-[342px] cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-foreground outline-none transition-colors duration-140 ease-out focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset active:bg-foreground/8 motion-reduce:transition-none dark:active:bg-white/10",
         state === "pressed" && "bg-foreground/8 dark:bg-white/10",
         className
       )}

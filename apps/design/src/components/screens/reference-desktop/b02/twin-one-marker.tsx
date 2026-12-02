@@ -35,7 +35,7 @@ export default function TwinOneMarker() {
             <span className="text-[72px] leading-none font-medium tabular-nums">31</span>
             <span className="text-lg text-subtle">ng/mL</span>
           </p>
-          <StatusChip className="text-[#268c59] dark:text-emerald-400">Within range</StatusChip>
+          <StatusChip className="text-success">Within range</StatusChip>
           <svg
             role="img"
             aria-label="Vitamin D over the last 14 days, inside the usual range"

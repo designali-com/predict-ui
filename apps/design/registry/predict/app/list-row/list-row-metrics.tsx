@@ -5,7 +5,7 @@ import { SurfaceCard } from "@workspace/ui/predict/app/surface-card"
 
 export function ListRowMetrics() {
   return (
-    <SurfaceCard className="w-[370px] max-w-full font-app" padding="sm">
+    <SurfaceCard className="w-[370px] max-w-full" padding="sm">
       <ListGroup divided>
         <ListRow title="Resting heart rate" value="58" unit="bpm" />
         <ListRow title="Heart rate variability" value="46" unit="ms" />

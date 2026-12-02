@@ -20,7 +20,7 @@ PREDICT uses a small set of colour tokens. Components never use raw colours; the
 
 ## Brand palette
 
-Mostly black and white, with **Predict Purple** (`oklch(0.3247 0.1762 297.04)`, `#420080`) as the one brand colour and lavender (`#EBE6FE`) as its soft partner. In dark mode the two swap roles: `primary` becomes lavender, with Predict Purple text on it. Use purple for the main action and brand moments, not large areas. See [Brand Guidelines](/docs/design/logos) for proportions and logo colours.
+Mostly black and white, with **Predict Purple** (`oklch(0.3247 0.1762 297.04)`, `#420080`) as the one brand colour and lavender (`#EBE6FE`) as its soft partner. In dark mode `primary` lightens to `#8D5AD7` so it reads on black, still with white text on it. The app's Figma names are the same tokens: `brand` is `primary`, `lavender` is `secondary`, `subtle` is `muted-foreground`. Every brand hex is defined once, in the palette block at the top of `globals.css`. Use purple for the main action and brand moments, not large areas. See [Brand Guidelines](/docs/design/logos) for proportions and logo colours.
 
 ## Tokens
 
@@ -76,7 +76,7 @@ What this means in practice:
 
 - `foreground`, `muted-foreground`, `secondary-foreground`, and `accent-foreground` pass for any text size, in both modes.
 - Light mode: white on `primary` (`#420080`) passes easily (13.6:1), and so does `primary` as text on white.
-- Dark mode: `primary` is lavender (`#EBE6FE`). It passes as text on black (17.3:1), and `primary-foreground` (`#420080`) on it passes too (11.2:1). Always pair `bg-primary` with `text-primary-foreground`, never `text-white`.
+- Dark mode: `primary` is `#8D5AD7`. It passes as text on black (4.6:1), and white on it passes too (4.6:1). Pair `bg-primary` with `text-primary-foreground`.
 - `destructive` as text passes on white (4.8:1) but only for large text on black (4.4:1). In dark mode, pair it with an icon or use it as a fill.
 - On white, **no status colour passes for body text**, and `normal`, `mild`, and `severe` are below 3:1 even for icons. Use them as fills and tints with a label, as above. On black, all five pass.
 
@@ -111,7 +111,7 @@ Use token classes in components. Don't hard-code hex values or Tailwind palette 
 
 ### Adding a token
 
-1. Add the variable to `:root` and `.dark` in `globals.css`, in OKLCH.
+1. Add the variable to `:root` and `.dark` in `globals.css`. If it is a new brand colour, add it to the palette block first and point the themes at it.
 2. Map it in `@theme inline`, such as `--color-warning: var(--warning);`.
 3. Use it as `bg-warning`, `text-warning`, and so on.
 4. Check its contrast against the surfaces it will sit on, in both modes.

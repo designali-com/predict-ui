@@ -26,7 +26,7 @@ const icons = [
 
 export function IconsDemo() {
   return (
-    <div className="grid w-full max-w-xl grid-cols-2 gap-3 font-app sm:grid-cols-3">
+    <div className="grid w-full max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
       {icons.map(({ name, icon }) => (
         <div
           key={name}

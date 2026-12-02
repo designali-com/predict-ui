@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/family/family-changes.tsx",
-      "content": "\"use client\"\n\nimport { ChangeCard } from \"@workspace/ui/predict/app/family\"\n\nexport function FamilyChanges() {\n  return (\n    <div role=\"list\" className=\"flex w-[370px] max-w-full flex-col gap-2 font-app\">\n      <ChangeCard title=\"Steps up\">5,500 a day. Walks resumed.</ChangeCard>\n      <ChangeCard title=\"Slept longer\">7 h 40 m last night, 30 minutes more than usual.</ChangeCard>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { ChangeCard } from \"@workspace/ui/predict/app/family\"\n\nexport function FamilyChanges() {\n  return (\n    <div role=\"list\" className=\"flex w-[370px] max-w-full flex-col gap-2\">\n      <ChangeCard title=\"Steps up\">5,500 a day. Walks resumed.</ChangeCard>\n      <ChangeCard title=\"Slept longer\">7 h 40 m last night, 30 minutes more than usual.</ChangeCard>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

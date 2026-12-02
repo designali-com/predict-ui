@@ -117,7 +117,7 @@ export function StatusLabel({ children, className }: { children: React.ReactNode
     <AppChip
       size="sm"
       className={cn(
-        "justify-center px-3 font-normal text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400",
+        "justify-center px-3 font-normal text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400",
         className
       )}
     >
@@ -185,7 +185,7 @@ export function MetricDetail({
         {tiles.map((tile) => (
           <div
             key={tile.label}
-            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-[#dadada] bg-tint p-3.5 dark:border-white/15"
+            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-border bg-tint p-3.5 dark:border-white/15"
           >
             <span className="text-xs text-subtle">{tile.label}</span>
             <span className="text-base font-medium text-foreground tabular-nums">{tile.value}</span>
@@ -211,7 +211,7 @@ const WHITE_TABS = [
 export function WhiteDock() {
   return (
     <nav aria-label="Main" className="absolute top-[800px] left-2.5 z-40">
-      <AppGlassBar className="flex h-[60px] w-[382px] items-center justify-center gap-1.5 rounded-[40px] border border-[#dadada] bg-white/90 px-2 dark:border-white/15 dark:bg-white/10">
+      <AppGlassBar className="flex h-[60px] w-[382px] items-center justify-center gap-1.5 rounded-[40px] border border-border bg-white/90 px-2 dark:border-white/15 dark:bg-white/10">
         {WHITE_TABS.map(({ label, Icon }, index) => {
           const selected = index === 0
           return (

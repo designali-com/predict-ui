@@ -9,7 +9,7 @@ import {
 
 export function AppFieldDemo() {
   return (
-    <AppField className="w-[290px] max-w-full font-app">
+    <AppField className="w-[290px] max-w-full">
       <AppFieldLabel>Full name</AppFieldLabel>
       <AppInput placeholder="As on your ID" />
       <AppFieldDescription>We use it on your reports.</AppFieldDescription>

@@ -59,7 +59,7 @@ export function TintField({
       <AppFieldLabel className="ps-0 text-[13px] text-subtle">{label}</AppFieldLabel>
       <AppInput
         className={cn(
-          "h-[52px] rounded-[16px] border-[#dadada] bg-tint px-4 text-base text-subtle dark:border-white/15 dark:bg-white/8",
+          "h-[52px] rounded-[16px] border-border bg-tint px-4 text-base text-subtle dark:border-white/15 dark:bg-white/8",
           className
         )}
         {...props}
@@ -75,7 +75,7 @@ export function RowSwitch({ label, defaultChecked }: { label: string; defaultChe
       <span className="flex-1 text-base leading-[1.25] text-foreground">{label}</span>
       <Switch
         defaultChecked={defaultChecked}
-        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full bg-[#dedede] p-0.5 shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
+        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full bg-border p-0.5 shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
       >
         <SwitchThumb className="block size-6 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[translate] duration-200 data-checked:translate-x-[18px] rtl:data-checked:-translate-x-[18px]" />
       </Switch>
@@ -89,7 +89,7 @@ export function SwitchList({ rows }: { rows: { label: string; on?: boolean }[] }
     <SurfaceCard tone="lavender" padding="none" className="w-full p-2">
       {rows.map((row, index) => (
         <React.Fragment key={row.label}>
-          {index > 0 ? <span aria-hidden className="h-px w-full bg-[#dadada] dark:bg-white/10" /> : null}
+          {index > 0 ? <span aria-hidden className="h-px w-full bg-border dark:bg-white/10" /> : null}
           <RowSwitch label={row.label} defaultChecked={row.on} />
         </React.Fragment>
       ))}
@@ -102,7 +102,7 @@ export function StatusChip({ className, ...props }: React.ComponentProps<"span">
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400",
+        "inline-flex h-7 items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400",
         className
       )}
       {...props}

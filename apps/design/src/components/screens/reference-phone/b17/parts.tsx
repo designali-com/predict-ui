@@ -84,7 +84,7 @@ export function TableCard({
       <table className="w-full table-fixed border-collapse text-start">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-[#dadada] dark:border-white/10">
+          <tr className="border-b border-border">
             {columns.map((column) => (
               <th
                 key={column}
@@ -98,7 +98,7 @@ export function TableCard({
         </thead>
         <tbody>
           {rows.map(([first, second, third], index) => (
-            <tr key={first} className={index > 0 ? "border-t border-[#dadada] dark:border-white/10" : undefined}>
+            <tr key={first} className={index > 0 ? "border-t border-border" : undefined}>
               <th
                 scope="row"
                 className="px-1.5 py-3.5 ps-3 text-start align-middle text-[15px] leading-[1.25] font-medium text-foreground"
@@ -131,13 +131,13 @@ export function DimSheetPage({
     <Screen className="bg-tint">
       <div aria-hidden="true" className="flex flex-col gap-3 px-6 py-[90px]">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="h-[90px] w-full rounded-[20px] bg-[#dadada] dark:bg-white/10" />
+          <div key={index} className="h-[90px] w-full rounded-[20px] bg-border dark:bg-white/10" />
         ))}
       </div>
       <StatusBar className="z-50 text-white [&>span]:text-white" />
       <AppSheet
         scrimClassName="bg-black/85"
-        handleClassName="h-[5px] w-11 rounded-[3px] bg-[#dadada] dark:bg-white/25"
+        handleClassName="h-[5px] w-11 rounded-[3px] bg-border dark:bg-white/25"
         className="inset-x-0 bottom-0 gap-3.5 rounded-t-[28px] rounded-b-none px-6 py-5 shadow-none"
         style={{ top }}
       >

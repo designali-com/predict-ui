@@ -6,7 +6,7 @@ import { SurfaceCard } from "@workspace/ui/predict/app/surface-card"
 
 export function ListRowStatic() {
   return (
-    <SurfaceCard tone="white" className="w-[370px] max-w-full font-app" padding="sm">
+    <SurfaceCard tone="white" className="w-[370px] max-w-full" padding="sm">
       <ListGroup divided>
         <ListRow static dense title="Haemoglobin" value="14.2" unit="g/dL" />
         <ListRow static dense title="Vitamin D" value="18" unit="ng/mL" trailing={<AppChip size="sm" tone="warning">Low</AppChip>} />

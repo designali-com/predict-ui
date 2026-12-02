@@ -93,7 +93,7 @@ function TwinAgeCard({
       data-slot="twin-age-card"
       data-state={state}
       className={cn(
-        "relative flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] p-5 font-app text-foreground",
+        "relative flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] p-5 text-foreground",
         className
       )}
       {...props}

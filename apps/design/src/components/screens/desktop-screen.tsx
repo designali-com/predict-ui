@@ -10,7 +10,7 @@ export function DesktopScreen({ className, ...props }: React.ComponentProps<"div
     <div
       data-slot="desktop-screen"
       className={cn(
-        "relative isolate flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-background font-app text-foreground",
+        "relative isolate flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-background text-foreground",
         className
       )}
       {...props}

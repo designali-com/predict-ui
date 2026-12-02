@@ -12,7 +12,7 @@ import { PredictButton } from "@workspace/ui/predict/app/predict-button"
 
 export function AppPageDemo() {
   return (
-    <div className="relative isolate h-[520px] w-[402px] max-w-full overflow-hidden rounded-[40px] bg-background font-app">
+    <div className="relative isolate h-[520px] w-[402px] max-w-full overflow-hidden rounded-[40px] bg-background">
       <VioletBackdrop variant="fade" />
       <StatusBar />
       <TopBar start={<BackButton />} end={<PredictButton size="sm">Ask AI</PredictButton>} />

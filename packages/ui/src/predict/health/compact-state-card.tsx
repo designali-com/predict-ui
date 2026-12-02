@@ -76,7 +76,7 @@ function RowChevron({ className }: { className?: string }) {
 }
 
 const surface =
-  "relative border border-white/90 bg-lavender font-app text-foreground rounded-[20px] dark:border-white/10 transition-[transform,background-color] duration-140 ease-out motion-reduce:transition-none"
+  "relative border border-white/90 bg-lavender text-foreground rounded-[20px] dark:border-white/10 transition-[transform,background-color] duration-140 ease-out motion-reduce:transition-none"
 const pressedFill = "bg-[color-mix(in_oklch,var(--lavender),var(--foreground)_8%)] dark:bg-white/14"
 
 function CompactStateCard({

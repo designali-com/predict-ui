@@ -1,15 +1,11 @@
-import { Inter } from "next/font/google"
 import type { Metadata } from "next"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/src/components/theme-provider"
+import { fontSans } from "@/src/lib/fonts"
 import { cn } from "@workspace/ui/lib/utils";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
+import { SiteFooter } from "@/src/components/landing/site-footer"
+import { SiteHeader } from "@/src/components/landing/site-header"
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://predict.fit"
 
@@ -50,10 +46,14 @@ export default function RootLayout({
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className={cn("antialiased font-sans", inter.variable)}
+      className={cn("antialiased font-sans", fontSans.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -73,7 +73,7 @@ export function WhiteDock() {
   const [active, setActive] = React.useState<string>("home")
   return (
     <nav aria-label="Main" className="absolute top-[800px] left-2.5 z-40 w-[382px]">
-      <AppGlassBar className="flex h-[60px] w-full items-center justify-center gap-1.5 rounded-[40px] border border-[#dadada] bg-white/90 px-2 py-1.5 dark:border-white/15 dark:bg-white/10">
+      <AppGlassBar className="flex h-[60px] w-full items-center justify-center gap-1.5 rounded-[40px] border border-border bg-white/90 px-2 py-1.5 dark:border-white/15 dark:bg-white/10">
         {DOCK_TABS.map(({ value, label, Icon }) => {
           const selected = active === value
           return (
@@ -115,7 +115,7 @@ export function StatusChip({
     <span
       className={cn(
         "inline-flex h-7 shrink-0 items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 whitespace-nowrap shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)]",
-        tone === "success" ? "text-[#268c59] dark:text-emerald-400" : "text-warning",
+        tone === "success" ? "text-success" : "text-warning",
         className
       )}
     >
@@ -216,7 +216,7 @@ export function StatTiles({ stats }: { stats: { label: string; value: string }[]
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-[#dadada] bg-tint p-3.5 dark:border-white/10"
+          className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-border bg-tint p-3.5 dark:border-white/10"
         >
           <dt className="text-xs leading-none text-subtle">{stat.label}</dt>
           <dd className="text-base leading-none font-medium text-foreground tabular-nums">{stat.value}</dd>
@@ -251,7 +251,7 @@ export function WhiteField({
       <AppFieldLabel className="ps-0 text-[13px] leading-none">{label}</AppFieldLabel>
       <AppInput
         className={cn(
-          "h-auto rounded-[16px] border-[#dadada] bg-tint p-4 text-base leading-none text-subtle dark:border-white/10",
+          "h-auto rounded-[16px] border-border bg-tint p-4 text-base leading-none text-subtle dark:border-white/10",
           className
         )}
         {...props}
@@ -267,7 +267,7 @@ export function SwitchRow({ label, defaultChecked }: { label: string; defaultChe
       <span className="flex-1 text-base leading-none text-foreground">{label}</span>
       <Switch
         defaultChecked={defaultChecked}
-        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full bg-[#dedede] p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
+        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full bg-border p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
       >
         <SwitchThumb className="block size-6 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[translate] duration-200 data-checked:translate-x-[18px] rtl:data-checked:-translate-x-[18px]" />
       </Switch>
@@ -277,5 +277,5 @@ export function SwitchRow({ label, defaultChecked }: { label: string; defaultChe
 
 /** Hairline between rows in a lavender card. */
 export function Hairline() {
-  return <span aria-hidden className="h-px w-full shrink-0 bg-[#dadada] dark:bg-white/10" />
+  return <span aria-hidden className="h-px w-full shrink-0 bg-border dark:bg-white/10" />
 }

@@ -72,7 +72,7 @@ export function MapDock({ active }: { active: DockTab }) {
   const [current, setCurrent] = React.useState<DockTab>(active)
   return (
     <nav aria-label="Main" className="absolute top-[800px] left-2.5 z-40 w-[382px]">
-      <AppGlassBar className="flex h-[60px] w-full items-center justify-center gap-1.5 rounded-[40px] border border-[#dadada] bg-white/90 px-2 py-1.5 dark:border-white/15 dark:bg-white/10">
+      <AppGlassBar className="flex h-[60px] w-full items-center justify-center gap-1.5 rounded-[40px] border border-border bg-white/90 px-2 py-1.5 dark:border-white/15 dark:bg-white/10">
         {DOCK_TABS.map(({ value, label, Icon }) => {
           const selected = current === value
           return (

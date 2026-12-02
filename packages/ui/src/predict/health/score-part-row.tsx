@@ -84,7 +84,7 @@ function ScorePartRow({
       data-slot="score-part-row"
       data-direction={direction}
       className={cn(
-        "flex min-h-14 w-full items-center gap-3.5 border-b border-foreground/8 p-3 text-left font-app outline-none transition-colors active:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset dark:border-white/10",
+        "flex min-h-14 w-full items-center gap-3.5 border-b border-foreground/8 p-3 text-left outline-none transition-colors active:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset dark:border-white/10",
         className
       )}
       {...props}

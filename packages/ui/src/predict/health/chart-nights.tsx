@@ -437,7 +437,7 @@ function ChartNights({
       data-slot="chart-nights"
       data-range={range}
       data-fill={fill}
-      className={cn("relative h-40 w-[342px] shrink-0 font-app text-[13px] leading-[1.3]", className)}
+      className={cn("relative h-40 w-[342px] shrink-0 text-[13px] leading-[1.3]", className)}
       {...props}
     >
       <svg aria-hidden width={PLOT_WIDTH} height={PLOT_HEIGHT} viewBox={`0 0 ${PLOT_WIDTH} ${PLOT_HEIGHT}`} className="absolute inset-0 overflow-visible">

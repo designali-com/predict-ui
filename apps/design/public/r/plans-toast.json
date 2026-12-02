@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/plans/plans-toast.tsx",
-      "content": "\"use client\"\n\nimport { PlanToast } from \"@workspace/ui/predict/app/plans\"\n\nexport function PlansToast() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col items-center gap-3 rounded-[35px] bg-[linear-gradient(160deg,#ebe6fe,#c9b6f2)] p-6 font-app\">\n      <PlanToast\n        className=\"w-[354px]\"\n        title=\"Lunch saved\"\n        description=\"About 24 g, 52 of 110 g today\"\n        actions={[{ label: \"Undo\" }, { label: \"Edit\" }]}\n      />\n      <PlanToast className=\"w-[354px]\" title=\"Plan paused\" description=\"It starts again on Monday\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { PlanToast } from \"@workspace/ui/predict/app/plans\"\n\nexport function PlansToast() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col items-center gap-3 rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),#c9b6f2)] p-6\">\n      <PlanToast\n        className=\"w-[354px]\"\n        title=\"Lunch saved\"\n        description=\"About 24 g, 52 of 110 g today\"\n        actions={[{ label: \"Undo\" }, { label: \"Edit\" }]}\n      />\n      <PlanToast className=\"w-[354px]\" title=\"Plan paused\" description=\"It starts again on Monday\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

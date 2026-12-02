@@ -5,7 +5,7 @@ import { IconTile } from "@workspace/ui/predict/app/person-avatar"
 
 export function PersonAvatarIconTile() {
   return (
-    <div className="flex items-center gap-4 rounded-[24px] bg-lavender/30 p-6 font-app">
+    <div className="flex items-center gap-4 rounded-[24px] bg-lavender/30 p-6">
       <IconTile>M</IconTile>
       <IconTile>
         <BloodTestIcon />

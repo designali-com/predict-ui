@@ -114,7 +114,7 @@ function DialDay({
         "absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
         selected
           ? "size-[46px] bg-brand text-[17px] text-white"
-          : "size-10 border border-[#e2e2e2] bg-background text-sm text-foreground opacity-35",
+          : "size-10 border border-border bg-background text-sm text-foreground opacity-35",
         className
       )}
       style={{ left: x, top: y, rotate: `${step * STEP}deg` }}

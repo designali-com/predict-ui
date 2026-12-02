@@ -15,7 +15,7 @@ export default function FindAMedicine() {
       </Panel>
       <Panel className="gap-1">
         <RowGroupLabel className="text-sm">Quick</RowGroupLabel>
-        <RowList label="Quick" divided className="border-t border-[#dadada] pt-1 dark:border-white/15">
+        <RowList label="Quick" divided className="border-t border-border pt-1 dark:border-white/15">
           <Row icon={<Pill aria-hidden="true" />} title="Repeat last for Rohan" description="Vitamin D, 60,000 IU weekly" />
           <Row icon={<Pill aria-hidden="true" />} title="Clinic sets" description="Saved by Mehta Health" />
         </RowList>

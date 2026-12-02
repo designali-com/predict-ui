@@ -11,7 +11,7 @@ const people = [
 
 export function BodyHeroPeople() {
   return (
-    <div className="relative h-[420px] w-[402px] overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10">
+    <div className="relative h-[420px] w-[402px] overflow-hidden rounded-[35px] bg-background text-foreground ring-1 ring-foreground/10">
       <BodyHero
         notch={false}
         dial={people.map((person) => (

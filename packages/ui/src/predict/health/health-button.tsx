@@ -40,7 +40,7 @@ function MarkSpinner() {
 }
 
 const base =
-  "relative inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-[22px] py-3.5 font-app text-[17px] leading-[1.25] font-medium tracking-[-0.005em] whitespace-nowrap outline-none select-none transition-[background-color,transform,opacity] duration-140 ease-out focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+  "relative inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-[22px] py-3.5 text-[17px] leading-[1.25] font-medium tracking-[-0.005em] whitespace-nowrap outline-none select-none transition-[background-color,transform,opacity] duration-140 ease-out focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 
 const looks: Record<HealthButtonStyle, { idle: string; pressed: string; disabled: string }> = {
   primary: {

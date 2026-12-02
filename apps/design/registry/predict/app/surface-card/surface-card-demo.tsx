@@ -11,7 +11,7 @@ import {
 
 export function SurfaceCardDemo() {
   return (
-    <SurfaceCard className="w-[370px] max-w-full gap-4 font-app">
+    <SurfaceCard className="w-[370px] max-w-full gap-4">
       <SurfaceCardHeader>
         <SurfaceCardEyebrow>Your next step</SurfaceCardEyebrow>
         <SurfaceCardTitle>Book your blood test</SurfaceCardTitle>

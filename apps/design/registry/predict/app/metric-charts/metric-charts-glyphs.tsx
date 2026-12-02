@@ -22,7 +22,7 @@ const glyphs = [
 
 export function MetricChartsGlyphs() {
   return (
-    <ul className="grid w-[380px] max-w-full grid-cols-2 gap-2 font-app">
+    <ul className="grid w-[380px] max-w-full grid-cols-2 gap-2">
       {glyphs.map((item) => (
         <li key={item.label} className="flex items-center gap-3 rounded-[24px] bg-lavender px-3 py-3">
           {item.glyph}

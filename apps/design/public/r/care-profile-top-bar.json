@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/care/care-profile-top-bar.tsx",
-      "content": "\"use client\"\n\nimport { ProfileTopBar } from \"@workspace/ui/predict/app/care\"\n\nexport function CareProfileTopBar() {\n  return (\n    <div className=\"relative h-[140px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10\">\n      <ProfileTopBar name=\"Rohan\" avatarSrc=\"/app/avatar-rohan.png\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { ProfileTopBar } from \"@workspace/ui/predict/app/care\"\n\nexport function CareProfileTopBar() {\n  return (\n    <div className=\"relative h-[140px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background text-foreground ring-1 ring-foreground/10\">\n      <ProfileTopBar name=\"Rohan\" avatarSrc=\"/app/avatar-rohan.png\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

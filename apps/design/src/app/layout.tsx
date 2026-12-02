@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/src/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils";
-import { fontApp, fontSans } from "@/src/lib/fonts"
+import { fontSans } from "@/src/lib/fonts"
 
 export const metadata: Metadata = {
   title: {
@@ -88,7 +88,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased font-sans", fontSans.variable, fontApp.variable)}
+      className={cn("antialiased font-sans", fontSans.variable)}
     >
       <body>
         <ThemeProvider>

@@ -31,7 +31,7 @@ export default function FallbackSuggestions() {
         <h1 className="text-[30px] leading-9 font-medium text-foreground">Other ways to measure</h1>
         <p className="text-[15px] leading-[21px] text-subtle">When data is missing</p>
         <SurfaceCard tone="lavender" padding="none" className="w-full p-2">
-          <ListGroup divided className="divide-[#dadada] dark:divide-white/10">
+          <ListGroup divided className="divide-border">
             {ways.map(({ title, meta, Icon }) => (
               <ListRow
                 key={title}

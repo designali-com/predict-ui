@@ -41,7 +41,7 @@ function QualityChip({ kind = "no_source", className, children, ...props }: Qual
       data-slot="quality-chip"
       data-kind={kind}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-foreground/8 px-3 py-1.5 font-app text-[13px] leading-[1.3] font-medium whitespace-nowrap text-foreground dark:border-white/10 dark:bg-white/10",
+        "inline-flex items-center gap-1.5 rounded-full border border-white/90 bg-foreground/8 px-3 py-1.5 text-[13px] leading-[1.3] font-medium whitespace-nowrap text-foreground dark:border-white/10 dark:bg-white/10",
         className
       )}
       {...props}

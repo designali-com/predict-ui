@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-field/app-field-code-invalid.tsx",
-      "content": "\"use client\"\n\nimport { CodeInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldCodeInvalid() {\n  return (\n    <div className=\"flex flex-col items-center gap-6 font-app\">\n      <CodeInput aria-label=\"Wrong code\" defaultValue=\"482913\" invalid />\n      <CodeInput aria-label=\"Expired code\" defaultValue=\"482913\" invalid invalidTone=\"warning\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { CodeInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldCodeInvalid() {\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <CodeInput aria-label=\"Wrong code\" defaultValue=\"482913\" invalid />\n      <CodeInput aria-label=\"Expired code\" defaultValue=\"482913\" invalid invalidTone=\"warning\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

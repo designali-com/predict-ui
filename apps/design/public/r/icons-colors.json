@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/icons/icons-colors.tsx",
-      "content": "\"use client\"\n\nimport { BloodTestIcon, ClockIcon, PredictMark } from \"@workspace/ui/predict/app/icons\"\n\nexport function IconsColors() {\n  return (\n    <div className=\"flex items-center gap-6 font-app\">\n      <PredictMark className=\"h-10 w-auto text-brand dark:text-primary\" />\n      <BloodTestIcon className=\"size-8 text-danger\" />\n      <ClockIcon className=\"size-8 text-subtle\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { BloodTestIcon, ClockIcon, PredictMark } from \"@workspace/ui/predict/app/icons\"\n\nexport function IconsColors() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      <PredictMark className=\"h-10 w-auto text-brand dark:text-primary\" />\n      <BloodTestIcon className=\"size-8 text-danger\" />\n      <ClockIcon className=\"size-8 text-subtle\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

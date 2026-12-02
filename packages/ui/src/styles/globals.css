@@ -19,11 +19,10 @@
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Neue Montreal, the typeface of the PREDICT app screens. */
-  --font-app: var(--font-neue), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* PREDICT app (Figma "Proposed" flows): `bg-brand`, `bg-lavender`, `bg-tint`,
-     `text-subtle`, `shadow-surface`, `shadow-surface-raised`. */
+  /* One colour system for the site, the docs and the app screens. `brand`,
+     `lavender` and `subtle` are the Figma names for `primary`, `secondary`
+     and `muted-foreground`: same colour, either class works. */
   --color-brand: var(--brand);
   --color-lavender: var(--lavender);
   --color-tint: var(--tint);
@@ -32,6 +31,7 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning: var(--warning);
+  --color-success: var(--success);
   --shadow-surface: var(--surface-shadow);
   --shadow-surface-raised: var(--surface-raised-shadow);
  
@@ -101,6 +101,22 @@
   --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);
 }
 
+/* ---------------------------------------------------------------------------
+   PREDICT palette. Every brand hex lives here and only here; the light and
+   dark themes below pick from it. Don't write these hexes in components:
+   use the semantic tokens (`bg-primary` / `bg-brand`, `bg-secondary` /
+   `bg-lavender`, `text-muted-foreground` / `text-subtle`, ...).
+   --------------------------------------------------------------------------- */
+:root {
+  --purple-50: #f7f3fa; /* surface/tint */
+  --purple-100: #ebe6fe; /* surface/lavender */
+  --purple-400: #8d5ad7; /* brand on dark: 4.6:1 on black, and white on it */
+  --purple-900: #420080; /* surface/brand, action/primary */
+  --purple-dark-100: oklch(25.3% 0.1037 297.04); /* lavender on dark */
+  --purple-dark-50: oklch(20% 0.06 297.04); /* tint on dark */
+  --purple-black: oklch(0.13 0.02 297.04); /* canvas on dark */
+}
+
 :root,
 .app-light {
   --background: oklch(1 0 0);
@@ -109,23 +125,23 @@
   --card-foreground: oklch(0 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0.3247 0.1762 297.04); /* #420080 */
+  --primary: var(--purple-900);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.936 0.0326 295.31); /* #EBE6FE lavender */
+  --secondary: var(--purple-100);
   --secondary-foreground: oklch(0.2002 0 0); /* #161616 */
   --muted: oklch(0.8 0 0);
-  --muted-foreground: oklch(0.2 0 0);
+  --muted-foreground: #525252; /* text/secondary */
   --accent: oklch(0.7 0 0);
   --accent-foreground: oklch(0.3 0 0);
   --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.3247 0.1762 297.04);
+  --border: #dadada; /* Figma border/divider */
+  --input: #dadada;
+  --ring: var(--purple-900);
   --chart-1: oklch(99.2% 0.0052 297.04);
-  --chart-2: oklch(0.936 0.0326 295.31);
+  --chart-2: var(--purple-100);
   --chart-3: oklch(90.2% 0.0897 297.04);
   --chart-4: oklch(80.5% 0.1475 297.04);
-  --chart-5: oklch(0.3247 0.1762 297.04); /* primary */
+  --chart-5: var(--purple-900);
   --radius: 1rem;
   --sidebar: oklch(0.9 0 0);
   --sidebar-foreground: oklch(0.1 0 0);
@@ -143,26 +159,23 @@
   --status-severe: oklch(70.5% 0.213 47.604); /* #FF6900 */
   --status-extreme: oklch(63.7% 0.237 25.331); /* #FB2C36 */
 
-  /* Figma surfaces */
+  /* Surfaces */
   --canvas: oklch(0.9521 0 0); /* #EFEFEF screen background */
-  --glow: oklch(0.3247 0.1762 297.04); /* violet glow, #420080 in both modes */
+  --tint: var(--purple-50);
   --card-shadow: inset 0 -1px 8px rgb(0 0 0 / 0.1);
   --glass: rgb(255 255 255 / 0.6);
   --glass-shadow: 0 4px 8px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(255 255 255);
   --button-shadow: inset 0 4px 6px rgb(255 255 255 / 0.4), inset 0 -1px 8px rgb(255 255 255 / 0.2);
   --button-soft-shadow: inset 0 -1px 8px rgb(0 0 0 / 0.1);
+  --surface-shadow: inset 0 0 30px rgb(66 0 128 / 0.2);
+  --surface-raised-shadow: 0 8px 24px rgb(66 0 128 / 0.08), inset 0 0 30px rgb(66 0 128 / 0.12);
 
-  /* PREDICT app */
-  --brand: #420080; /* surface/brand, action/primary */
-  --lavender: #ebe6fe; /* surface/lavender */
-  --tint: #f7f3fa; /* surface/tint, purple/50 */
-  --subtle: #525252; /* text/secondary */
+  /* Text and status */
   --faint: #9a95a5; /* chevrons, disabled text */
   --danger: #83000b; /* red text: delete, stop */
   --danger-soft: #fbe9ea; /* pale red fill */
   --warning: #8a5200; /* text/status-warning */
-  --surface-shadow: inset 0 0 30px rgb(66 0 128 / 0.2);
-  --surface-raised-shadow: 0 8px 24px rgb(66 0 128 / 0.08), inset 0 0 30px rgb(66 0 128 / 0.12);
+  --success: #268c59; /* text/status-good: in range, improved */
 }
 
 .dark,
@@ -173,23 +186,23 @@
   --card-foreground: oklch(1 0 0);
   --popover: oklch(0 0 0);
   --popover-foreground: oklch(1 0 0);
-  --primary: oklch(0.936 0.0326 295.31); /* #EBE6FE */
-  --primary-foreground: oklch(0.3247 0.1762 297.04); /* #420080 */
-  --secondary: oklch(25.3% 0.1037 297.04);
+  --primary: var(--purple-900);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--purple-dark-100);
   --secondary-foreground: oklch(0.9 0 0);
   --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.8 0 0);
+  --muted-foreground: #b3adbf;
   --accent: oklch(0.3 0 0);
   --accent-foreground: oklch(0.7 0 0);
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.3 0 0);
   --input: oklch(0.3 0 0);
-  --ring: oklch(0.936 0.0326 295.31);
+  --ring: var(--purple-100);
   --chart-1: oklch(0% 0.0389 297.04);
-  --chart-2: oklch(25.3% 0.1037 297.04);
+  --chart-2: var(--purple-dark-100);
   --chart-3: oklch(44.6% 0.1771 297.04);
   --chart-4: oklch(70% 0.11 297.04);
-  --chart-5: oklch(0.936 0.0326 295.31); /* dark primary */
+  --chart-5: var(--purple-100);
   --sidebar: oklch(0.1 0 0);
   --sidebar-foreground: oklch(0.9 0 0);
   --sidebar-primary: oklch(0.9 0 0);
@@ -206,26 +219,35 @@
   --status-severe: oklch(70.5% 0.213 47.604);
   --status-extreme: oklch(63.7% 0.237 25.331);
 
-  /* Figma surfaces, dark */
-  --canvas: oklch(0.13 0.02 297.04); /* violet-black screen background */
-  --glow: oklch(0.3247 0.1762 297.04);
+  /* Surfaces */
+  --canvas: var(--purple-black);
+  --tint: var(--purple-dark-50);
   --card-shadow: inset 0 -1px 8px rgb(255 255 255 / 0.1);
   --glass: rgb(255 255 255 / 0.08);
   --glass-shadow: 0 4px 12px rgb(0 0 0 / 0.4), inset 0 1px 1px rgb(255 255 255 / 0.15);
   --button-shadow: inset 0 4px 6px rgb(255 255 255 / 0.6), inset 0 -1px 8px rgb(66 0 128 / 0.15);
   --button-soft-shadow: inset 0 -1px 8px rgb(255 255 255 / 0.1);
+  --surface-shadow: inset 0 0 30px rgb(170 120 255 / 0.18);
+  --surface-raised-shadow: 0 8px 24px rgb(0 0 0 / 0.4), inset 0 0 30px rgb(170 120 255 / 0.14);
 
-  /* PREDICT app, dark */
-  --brand: #7a3fd1;
-  --lavender: oklch(25.3% 0.1037 297.04);
-  --tint: oklch(20% 0.06 297.04);
-  --subtle: #b3adbf;
+  /* Text and status */
   --faint: #7d778a;
   --danger: #ff8a93;
   --danger-soft: oklch(25% 0.08 25);
   --warning: #f0b464;
-  --surface-shadow: inset 0 0 30px rgb(170 120 255 / 0.18);
-  --surface-raised-shadow: 0 8px 24px rgb(0 0 0 / 0.4), inset 0 0 30px rgb(170 120 255 / 0.14);
+  --success: #5fd39a;
+}
+
+/* Figma names for the semantic tokens. Declared on every theme root so a
+   forced `.app-light` / `.app-dark` subtree resolves them to its own theme. */
+:root,
+.app-light,
+.dark,
+.app-dark {
+  --brand: var(--primary);
+  --lavender: var(--secondary);
+  --subtle: var(--muted-foreground);
+  --glow: var(--purple-900); /* violet glow, the same in both modes */
 }
   
 @layer base {

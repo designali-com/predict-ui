@@ -4,7 +4,7 @@ import { NumberLine, ReportValue } from "@workspace/ui/predict/app/report"
 
 export function ReportNumberLine() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-4 rounded-[32px] bg-lavender p-5 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col gap-4 rounded-[32px] bg-lavender p-5 text-foreground">
       <ReportValue value={31} unit="ng/mL" size="lg" />
       <NumberLine
         aria-label="Vitamin D was 18 in March and is 31 now. Lab range 30 to 100."

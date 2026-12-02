@@ -7,7 +7,7 @@ import { SurfaceCard, SurfaceCardTitle } from "@workspace/ui/predict/app/surface
 
 export function ListRowDemo() {
   return (
-    <SurfaceCard className="w-[370px] max-w-full gap-2 font-app">
+    <SurfaceCard className="w-[370px] max-w-full gap-2">
       <SurfaceCardTitle className="px-2">Care team</SurfaceCardTitle>
       <ListGroup>
         <ListRow leading={<IconTile>M</IconTile>} title="Dr. Mehta" description="Your doctor" meta="Book" />

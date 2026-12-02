@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/list-row/list-row-metrics.tsx",
-      "content": "\"use client\"\n\nimport { ListGroup, ListRow } from \"@workspace/ui/predict/app/list-row\"\nimport { SurfaceCard } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function ListRowMetrics() {\n  return (\n    <SurfaceCard className=\"w-[370px] max-w-full font-app\" padding=\"sm\">\n      <ListGroup divided>\n        <ListRow title=\"Resting heart rate\" value=\"58\" unit=\"bpm\" />\n        <ListRow title=\"Heart rate variability\" value=\"46\" unit=\"ms\" />\n        <ListRow\n          title=\"Blood pressure\"\n          description=\"Last week\"\n          value=\"118/76\"\n          unit=\"mmHg\"\n          valueClassName=\"text-lg\"\n          unitClassName=\"text-[13px]\"\n        />\n      </ListGroup>\n    </SurfaceCard>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { ListGroup, ListRow } from \"@workspace/ui/predict/app/list-row\"\nimport { SurfaceCard } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function ListRowMetrics() {\n  return (\n    <SurfaceCard className=\"w-[370px] max-w-full\" padding=\"sm\">\n      <ListGroup divided>\n        <ListRow title=\"Resting heart rate\" value=\"58\" unit=\"bpm\" />\n        <ListRow title=\"Heart rate variability\" value=\"46\" unit=\"ms\" />\n        <ListRow\n          title=\"Blood pressure\"\n          description=\"Last week\"\n          value=\"118/76\"\n          unit=\"mmHg\"\n          valueClassName=\"text-lg\"\n          unitClassName=\"text-[13px]\"\n        />\n      </ListGroup>\n    </SurfaceCard>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

@@ -27,7 +27,7 @@ export default function QuickLogChat() {
         <AppInput
           aria-label="Log anything"
           placeholder="Log anything"
-          className="h-[50px] border-[#dadada] bg-tint ps-4 pe-12 text-[15px] placeholder:text-subtle"
+          className="h-[50px] border-border bg-tint ps-4 pe-12 text-[15px] placeholder:text-subtle"
         />
         <button
           type="button"

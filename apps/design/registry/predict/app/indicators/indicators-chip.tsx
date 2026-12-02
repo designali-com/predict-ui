@@ -4,7 +4,7 @@ import { AppChip } from "@workspace/ui/predict/app/indicators"
 
 export function IndicatorsChip() {
   return (
-    <div className="flex flex-col items-center gap-4 font-app">
+    <div className="flex flex-col items-center gap-4">
       <div className="flex flex-wrap items-center justify-center gap-2">
         <AppChip>From Today: daily brief</AppChip>
         <AppChip tone="outline">Example</AppChip>

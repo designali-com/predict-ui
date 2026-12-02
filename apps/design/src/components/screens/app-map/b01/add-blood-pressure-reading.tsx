@@ -22,7 +22,7 @@ export default function AddBloodPressureReading() {
           <AppInput
             defaultValue={field.value}
             inputMode={field.inputMode}
-            className="h-[52px] rounded-[16px] border-[#dadada] bg-tint px-4 text-base text-subtle dark:border-white/15 dark:bg-white/8"
+            className="h-[52px] rounded-[16px] border-border bg-tint px-4 text-base text-subtle dark:border-white/15 dark:bg-white/8"
           />
         </AppField>
       ))}

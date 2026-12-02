@@ -106,7 +106,7 @@ function WearableTodayWide({
       data-slot="wearable-today-wide"
       data-card={card}
       className={cn(
-        "flex min-h-[214px] w-full max-w-[362px] flex-col rounded-[36px] border border-lavender bg-background px-[21px] pt-[19px] pb-4 font-app text-foreground dark:border-white/10",
+        "flex min-h-[214px] w-full max-w-[362px] flex-col rounded-[36px] border border-lavender bg-background px-[21px] pt-[19px] pb-4 text-foreground dark:border-white/10",
         className
       )}
       {...props}

@@ -88,7 +88,7 @@ function NextStepCard({
       data-slot="next-step-card"
       data-route={route}
       className={cn(
-        "relative flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 font-app text-foreground dark:border-white/12",
+        "relative flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 text-foreground dark:border-white/12",
         className
       )}
       {...props}

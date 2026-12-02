@@ -14,7 +14,7 @@ export function AppGlassPopover() {
   return (
     <div
       data-slot="app-screen"
-      className="relative flex h-[360px] w-[402px] max-w-full items-end justify-center overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-8 font-app text-foreground ring-1 ring-foreground/10"
+      className="relative flex h-[360px] w-[402px] max-w-full items-end justify-center overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-8 text-foreground ring-1 ring-foreground/10"
     >
       <AppPopover>
         <AppPopoverTrigger size="lg" className="w-full">

@@ -4,7 +4,7 @@ import { DetailCard, DetailCardAction, DetailCardText } from "@workspace/ui/pred
 
 export function CareDetailCard() {
   return (
-    <div className="flex w-[358px] max-w-full flex-col gap-3 font-app">
+    <div className="flex w-[358px] max-w-full flex-col gap-3">
       <DetailCard title="Thu, 3 Dec" action={<DetailCardAction>Change</DetailCardAction>}>
         <DetailCardText>10:30 with Dr. Mehta</DetailCardText>
         <DetailCardText>Clinic on MG Road</DetailCardText>

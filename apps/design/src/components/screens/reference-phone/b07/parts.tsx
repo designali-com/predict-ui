@@ -102,7 +102,7 @@ export function SwitchesCard({
 }) {
   return (
     <FamilyCard title={title} detail={detail} className="h-[335px] justify-between">
-      <span aria-hidden className="h-px w-full shrink-0 bg-[#dadada] dark:bg-white/10" />
+      <span aria-hidden className="h-px w-full shrink-0 bg-border dark:bg-white/10" />
       <div className="flex w-full flex-col gap-1.5">
         {rows.map((row) => (
           <RowSwitch key={row.label} label={row.label} defaultChecked={row.on} />

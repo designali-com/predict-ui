@@ -4,7 +4,7 @@ import { MetricHeadline, SleepStages } from "@workspace/ui/predict/app/metric-ch
 
 export function MetricChartsSleep() {
   return (
-    <div className="flex w-[372px] max-w-full flex-col gap-4 rounded-[32px] bg-background p-4 font-app text-foreground ring-1 ring-foreground/10">
+    <div className="flex w-[372px] max-w-full flex-col gap-4 rounded-[32px] bg-background p-4 text-foreground ring-1 ring-foreground/10">
       <MetricHeadline size="md" value="7 h 40 m" when="Last night" />
       <SleepStages
         asleepMinutes={460}

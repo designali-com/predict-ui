@@ -143,7 +143,7 @@ function SourceSheet({
       data-slot="source-sheet"
       data-kind={kind}
       className={cn(
-        "relative isolate w-full max-w-[402px] rounded-t-[34px] rounded-b-none border border-white/90 bg-background font-app text-foreground shadow-[0_20px_56px_-12px_rgb(11_6_17/0.24),inset_0_1.5px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10 dark:bg-[color-mix(in_oklch,var(--background),white_8%)]",
+        "relative isolate w-full max-w-[402px] rounded-t-[34px] rounded-b-none border border-white/90 bg-background text-foreground shadow-[0_20px_56px_-12px_rgb(11_6_17/0.24),inset_0_1.5px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10 dark:bg-[color-mix(in_oklch,var(--background),white_8%)]",
         className
       )}
     >

@@ -327,7 +327,7 @@ function FirstDayWeek() {
               aria-current={step === 0 ? "date" : undefined}
               className={cn(
                 "flex size-8 items-center justify-center rounded-full text-[10.5px] leading-none text-foreground",
-                step === 0 ? "bg-lavender" : "border border-[#e2e2e2] bg-background dark:border-white/15"
+                step === 0 ? "bg-lavender" : "border border-border bg-background dark:border-white/15"
               )}
             >
               {label}

@@ -6,7 +6,7 @@ import { ChatIconButton, ChatModeSwitch, ChatTopBar } from "@workspace/ui/predic
 
 export function ChatTopBarDemo() {
   return (
-    <div className="w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background pb-6 font-app text-foreground ring-1 ring-foreground/10">
+    <div className="w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background pb-6 text-foreground ring-1 ring-foreground/10">
       <ChatTopBar
         center={<ChatModeSwitch />}
         end={

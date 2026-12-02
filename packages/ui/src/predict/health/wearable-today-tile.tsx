@@ -193,7 +193,7 @@ function WearableTodayTile({
       data-slot="wearable-today-tile"
       data-tile={tile}
       className={cn(
-        "relative flex size-44 shrink-0 flex-col rounded-[32px] border border-lavender bg-background px-[17px] pt-[15px] pb-3 font-app text-foreground dark:border-white/10",
+        "relative flex size-44 shrink-0 flex-col rounded-[32px] border border-lavender bg-background px-[17px] pt-[15px] pb-3 text-foreground dark:border-white/10",
         onOpen && "transition-transform duration-140 ease-out has-[button:active]:scale-[0.97] motion-reduce:transition-none",
         className
       )}

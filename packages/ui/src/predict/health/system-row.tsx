@@ -67,7 +67,7 @@ function SystemRow({
       data-slot="system-row"
       data-state={state}
       className={cn(
-        "flex min-h-[60px] w-full max-w-[342px] items-center gap-2 border-b border-foreground/8 px-3 py-2 text-left font-app outline-none transition-colors duration-140 hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-foreground active:bg-foreground/8 motion-reduce:transition-none dark:border-white/10",
+        "flex min-h-[60px] w-full max-w-[342px] items-center gap-2 border-b border-foreground/8 px-3 py-2 text-left outline-none transition-colors duration-140 hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-foreground active:bg-foreground/8 motion-reduce:transition-none dark:border-white/10",
         className
       )}
       {...props}

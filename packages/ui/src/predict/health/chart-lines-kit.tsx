@@ -56,7 +56,7 @@ function ChartText({ top, tone = "subtle", strong = false, className, ...props }
   return (
     <text
       y={top + CAPTION_BASELINE}
-      className={cn("font-app text-[13px]", strong ? "font-medium" : "font-normal", toneClass[tone], className)}
+      className={cn("text-[13px]", strong ? "font-medium" : "font-normal", toneClass[tone], className)}
       {...props}
     />
   )
@@ -159,7 +159,7 @@ function ChartFrame({
   const gap = (noteTop ?? height + 13) - height
   return (
     <div
-      className={cn("relative flex w-[342px] max-w-full shrink-0 flex-col font-app text-[13px] leading-[1.3]", className)}
+      className={cn("relative flex w-[342px] max-w-full shrink-0 flex-col text-[13px] leading-[1.3]", className)}
       style={{ minHeight: reserve, ...style }}
       {...props}
     >

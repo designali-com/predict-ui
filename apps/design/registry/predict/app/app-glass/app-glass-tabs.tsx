@@ -5,7 +5,7 @@ import { AppTabs, AppTabsList, AppTabsTrigger } from "@workspace/ui/predict/app/
 
 export function AppGlassTabs() {
   return (
-    <div className="flex flex-col items-center gap-6 font-app">
+    <div className="flex flex-col items-center gap-6">
       <AppTabs defaultValue="week">
         <AppTabsList>
           <AppTabsTrigger value="day">Day</AppTabsTrigger>

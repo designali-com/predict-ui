@@ -7,7 +7,7 @@ import { SurfaceCard } from "@workspace/ui/predict/app/surface-card"
 
 export function CareDemo() {
   return (
-    <SurfaceCard className="w-[380px] max-w-full gap-2 font-app">
+    <SurfaceCard className="w-[380px] max-w-full gap-2">
       <CardHeading title="Care team" description="Your doctors and who can see your record." />
       <CardGroupLabel>Your doctors</CardGroupLabel>
       <ListGroup>

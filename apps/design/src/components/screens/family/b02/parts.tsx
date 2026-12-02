@@ -60,7 +60,7 @@ export function RingFace({
       tilt={false}
       className={cn(
         "flex items-center justify-center rounded-full",
-        variant === "center" ? "bg-lavender" : "border border-[#e2e2e2] bg-background dark:border-white/15"
+        variant === "center" ? "bg-lavender" : "border border-border bg-background dark:border-white/15"
       )}
       style={{ width: size, height: size }}
     >

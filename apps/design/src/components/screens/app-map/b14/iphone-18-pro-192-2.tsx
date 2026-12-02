@@ -22,7 +22,7 @@ function DotGrid() {
             key={index}
             className={cn(
               "size-[14.886px] rounded-full",
-              on === "1" ? "bg-brand dark:bg-primary" : "bg-[#dadada] dark:bg-white/15"
+              on === "1" ? "bg-brand dark:bg-primary" : "bg-border dark:bg-white/15"
             )}
           />
         ))}
@@ -89,7 +89,7 @@ export default function IPhone18Pro192() {
           aria-valuenow={10}
           aria-valuemin={0}
           aria-valuemax={24}
-          className="mt-[19px] h-2 w-full overflow-hidden rounded-full bg-[#dedede] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/15"
+          className="mt-[19px] h-2 w-full overflow-hidden rounded-full bg-border shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/15"
         >
           <span className="block h-full w-[41.5%] bg-brand dark:bg-primary" />
         </div>

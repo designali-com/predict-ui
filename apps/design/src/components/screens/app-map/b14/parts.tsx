@@ -283,7 +283,7 @@ export function TableCard({
     <SurfaceCard tone="lavender" radius="lg" padding="none" className="w-full p-2">
       <table aria-label={label} className="w-full table-fixed border-collapse text-start">
         <thead>
-          <tr className="border-b border-[#dadada] dark:border-white/10">
+          <tr className="border-b border-border">
             {columns.map((column) => (
               <th key={column} scope="col" className="px-3 py-2.5 text-start text-xs leading-none font-normal text-subtle first:ps-3">
                 {column}
@@ -293,7 +293,7 @@ export function TableCard({
         </thead>
         <tbody>
           {rows.map(([first, second, third], index) => (
-            <tr key={index} className={cn(index > 0 && "border-t border-[#dadada] dark:border-white/10")}>
+            <tr key={index} className={cn(index > 0 && "border-t border-border")}>
               <th scope="row" className="px-3 py-3.5 text-start text-[15px] leading-none font-medium text-foreground">
                 {first}
               </th>

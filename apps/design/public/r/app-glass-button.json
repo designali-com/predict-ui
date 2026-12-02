@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-glass/app-glass-button.tsx",
-      "content": "\"use client\"\n\nimport { AppButton } from \"@workspace/ui/predict/app/app-glass\"\n\nexport function AppGlassButton() {\n  return (\n    <div\n      data-slot=\"app-screen\"\n      className=\"flex flex-wrap items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--background))] p-8 font-app\"\n    >\n      <AppButton size=\"lg\">Book a visit</AppButton>\n      <AppButton variant=\"secondary\" size=\"lg\">\n        Not now\n      </AppButton>\n      <AppButton variant=\"destructive\" size=\"lg\">\n        Delete\n      </AppButton>\n      <AppButton variant=\"outlineglass\" size=\"lg\">\n        Clear glass\n      </AppButton>\n      <AppButton variant=\"ghost\" size=\"lg\">\n        Plain\n      </AppButton>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { AppButton } from \"@workspace/ui/predict/app/app-glass\"\n\nexport function AppGlassButton() {\n  return (\n    <div\n      data-slot=\"app-screen\"\n      className=\"flex flex-wrap items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--background))] p-8\"\n    >\n      <AppButton size=\"lg\">Book a visit</AppButton>\n      <AppButton variant=\"secondary\" size=\"lg\">\n        Not now\n      </AppButton>\n      <AppButton variant=\"destructive\" size=\"lg\">\n        Delete\n      </AppButton>\n      <AppButton variant=\"outlineglass\" size=\"lg\">\n        Clear glass\n      </AppButton>\n      <AppButton variant=\"ghost\" size=\"lg\">\n        Plain\n      </AppButton>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

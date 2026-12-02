@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-field/app-field-code.tsx",
-      "content": "\"use client\"\n\nimport { CodeInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldCode() {\n  return (\n    <div className=\"flex flex-col items-center gap-6 font-app\">\n      <CodeInput aria-label=\"Verification code\" />\n      <CodeInput aria-label=\"Code in progress\" defaultValue=\"482\" highlight={3} />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { CodeInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldCode() {\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <CodeInput aria-label=\"Verification code\" />\n      <CodeInput aria-label=\"Code in progress\" defaultValue=\"482\" highlight={3} />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

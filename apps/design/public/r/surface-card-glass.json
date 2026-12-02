@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/surface-card/surface-card-glass.tsx",
-      "content": "\"use client\"\n\nimport {\n  GlassSurfaceCard,\n  SurfaceCardDescription,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nexport function SurfaceCardGlass() {\n  return (\n    <div className=\"relative isolate flex w-full max-w-md items-center justify-center overflow-hidden rounded-[40px] bg-linear-to-br from-brand via-[#8f5bd8] to-lavender p-10 font-app\">\n      <GlassSurfaceCard className=\"w-full\">\n        <SurfaceCardHeader>\n          <SurfaceCardTitle>Your sample is at the lab</SurfaceCardTitle>\n          <SurfaceCardDescription>We will tell you when the report is ready.</SurfaceCardDescription>\n        </SurfaceCardHeader>\n      </GlassSurfaceCard>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport {\n  GlassSurfaceCard,\n  SurfaceCardDescription,\n  SurfaceCardHeader,\n  SurfaceCardTitle,\n} from \"@workspace/ui/predict/app/surface-card\"\n\nexport function SurfaceCardGlass() {\n  return (\n    <div className=\"relative isolate flex w-full max-w-md items-center justify-center overflow-hidden rounded-[40px] bg-linear-to-br from-brand via-[#8f5bd8] to-lavender p-10\">\n      <GlassSurfaceCard className=\"w-full\">\n        <SurfaceCardHeader>\n          <SurfaceCardTitle>Your sample is at the lab</SurfaceCardTitle>\n          <SurfaceCardDescription>We will tell you when the report is ready.</SurfaceCardDescription>\n        </SurfaceCardHeader>\n      </GlassSurfaceCard>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

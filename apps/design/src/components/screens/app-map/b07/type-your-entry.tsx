@@ -15,7 +15,7 @@ export default function TypeYourEntry() {
         <AppFieldLabel className="text-[13px] leading-none font-medium text-subtle">Entry</AppFieldLabel>
         <AppInput
           placeholder="Two eggs and toast"
-          className="h-auto rounded-[16px] border-[#dadada] bg-tint p-4 text-base placeholder:text-subtle"
+          className="h-auto rounded-[16px] border-border bg-tint p-4 text-base placeholder:text-subtle"
         />
       </AppField>
       <GoodToKnow>Placeholder content for design review. Values are examples.</GoodToKnow>

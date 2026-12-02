@@ -14,13 +14,13 @@ export default function RemovePatient() {
     <Screen className="bg-tint">
       <div aria-hidden="true" className="flex flex-col gap-3 px-6 py-[90px]">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="h-[90px] w-full rounded-[20px] bg-[#dadada] dark:bg-white/10" />
+          <div key={index} className="h-[90px] w-full rounded-[20px] bg-border dark:bg-white/10" />
         ))}
       </div>
       <StatusBar className="z-50 text-white [&>span]:text-white" />
       <AppSheet
         scrimClassName="bg-black/85"
-        handleClassName="h-[5px] w-11 rounded-[3px] bg-[#dadada] dark:bg-white/25"
+        handleClassName="h-[5px] w-11 rounded-[3px] bg-border dark:bg-white/25"
         className="inset-x-0 top-[529px] bottom-0 gap-3.5 rounded-t-[28px] rounded-b-none px-6 py-5 shadow-none"
       >
         <AppSheetTitle className="text-2xl leading-none font-medium">Remove this patient?</AppSheetTitle>

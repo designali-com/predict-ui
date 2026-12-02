@@ -10,7 +10,7 @@ export function AppGlassMenuDemo() {
   return (
     <div
       data-slot="app-screen"
-      className="relative flex h-[340px] w-[402px] max-w-full items-end overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-6 font-app text-foreground ring-1 ring-foreground/10"
+      className="relative flex h-[340px] w-[402px] max-w-full items-end overflow-hidden rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),var(--background)_70%)] p-6 text-foreground ring-1 ring-foreground/10"
     >
       <AppGlassMenu
         label="Everything"

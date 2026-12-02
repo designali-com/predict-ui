@@ -146,7 +146,7 @@ function ChartDotsOnScale({
       data-slot="chart-dots-on-scale"
       data-range={range}
       data-fill={fill}
-      className={cn("relative h-40 w-[342px] shrink-0 font-app text-[13px] leading-[1.3]", className)}
+      className={cn("relative h-40 w-[342px] shrink-0 text-[13px] leading-[1.3]", className)}
       {...props}
     >
       <svg

@@ -12,7 +12,7 @@ import { ListGroup, ListRow } from "@workspace/ui/predict/app/list-row"
 
 export function ConfirmationDanger() {
   return (
-    <div className="flex w-[402px] max-w-full flex-col items-center gap-6 py-6 font-app">
+    <div className="flex w-[402px] max-w-full flex-col items-center gap-6 py-6">
       <ConfirmationHero icon={<TrashIcon />} title="Delete your account?">
         <ConfirmationText>We keep it for 30 days. Sign in again to keep it.</ConfirmationText>
       </ConfirmationHero>

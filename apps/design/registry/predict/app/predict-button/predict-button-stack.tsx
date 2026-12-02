@@ -5,7 +5,7 @@ import { ButtonStack, PredictButton } from "@workspace/ui/predict/app/predict-bu
 
 export function PredictButtonStack() {
   return (
-    <ButtonStack className="font-app">
+    <ButtonStack>
       <PredictButton block>Send me a code</PredictButton>
       <PredictButton block variant="soft">
         <AppleIcon />

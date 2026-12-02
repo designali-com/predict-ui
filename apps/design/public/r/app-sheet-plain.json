@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-sheet/app-sheet-plain.tsx",
-      "content": "\"use client\"\n\nimport { AppSheet, AppSheetDescription, AppSheetTitle } from \"@workspace/ui/predict/app/app-sheet\"\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppSheetPlain() {\n  return (\n    <div className=\"relative h-[320px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-lavender/40 font-app text-foreground ring-1 ring-foreground/10\">\n      <AppSheet scrim={false} handle={false} aria-label=\"Mark as reviewed\">\n        <AppSheetTitle>Mark as reviewed</AppSheetTitle>\n        <AppSheetDescription>Rohan will see that you read his report.</AppSheetDescription>\n        <PredictButton block>Mark as reviewed</PredictButton>\n      </AppSheet>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { AppSheet, AppSheetDescription, AppSheetTitle } from \"@workspace/ui/predict/app/app-sheet\"\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppSheetPlain() {\n  return (\n    <div className=\"relative h-[320px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-lavender/40 text-foreground ring-1 ring-foreground/10\">\n      <AppSheet scrim={false} handle={false} aria-label=\"Mark as reviewed\">\n        <AppSheetTitle>Mark as reviewed</AppSheetTitle>\n        <AppSheetDescription>Rohan will see that you read his report.</AppSheetDescription>\n        <PredictButton block>Mark as reviewed</PredictButton>\n      </AppSheet>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

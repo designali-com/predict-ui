@@ -278,7 +278,7 @@ export function GlucoseReadingCard({
         <span className="text-[56px] font-medium text-foreground tabular-nums">{value}</span>
         <span className="pb-1.5 text-lg text-subtle">mg/dL</span>
       </p>
-      <span className="inline-flex h-7 w-[130px] items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400">
+      <span className="inline-flex h-7 w-[130px] items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400">
         In your usual range
       </span>
       <GlucoseChart path={path} last={last} />
@@ -362,7 +362,7 @@ export function FactSheet({
       <AppSheet
         aria-label={title}
         scrimClassName="bg-black"
-        handleClassName="h-[5px] w-11 rounded-[3px] bg-[#dadada] dark:bg-white/25"
+        handleClassName="h-[5px] w-11 rounded-[3px] bg-border dark:bg-white/25"
         className="inset-x-0 bottom-0 gap-3.5 rounded-t-[28px] rounded-b-none px-6 pt-5 pb-5 shadow-none"
       >
         <AppSheetTitle className="text-2xl leading-none font-medium">{title}</AppSheetTitle>

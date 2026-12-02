@@ -46,7 +46,7 @@ export default function SystolicAndDiastolic() {
           <span className="text-[56px] leading-none font-medium text-foreground tabular-nums">120/80</span>
           <span className="text-lg leading-none text-subtle">mmHg</span>
         </p>
-        <span className="inline-flex h-7 w-[130px] items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400">
+        <span className="inline-flex h-7 w-[130px] items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:bg-white/10 dark:text-emerald-400">
           In your usual range
         </span>
         <FourteenDays />
@@ -59,7 +59,7 @@ export default function SystolicAndDiastolic() {
         {TILES.map((tile) => (
           <div
             key={tile.label}
-            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-[#dadada] bg-tint p-3.5 dark:border-white/15"
+            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-border bg-tint p-3.5 dark:border-white/15"
           >
             <span className="text-xs text-subtle">{tile.label}</span>
             <span className="text-base font-medium text-foreground tabular-nums">{tile.value}</span>

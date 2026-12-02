@@ -118,7 +118,7 @@ export function PastChatRow({ title, time }: { title: string; time: string }) {
         "flex h-[65px] w-[345px] items-center gap-[11px] ps-3.5 pe-[18px] text-start outline-none transition-colors hover:bg-tint focus-visible:ring-2 focus-visible:ring-brand/40"
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#efefef] text-foreground dark:bg-white/10">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas text-foreground dark:bg-white/10">
         <MessageCircleMoreIcon size={20} strokeWidth={1} absoluteStrokeWidth />
       </span>
       <span className="min-w-0 flex-1 truncate text-base leading-5 text-foreground">{title}</span>
@@ -200,7 +200,7 @@ export function SentBubble({ children }: { children: React.ReactNode }) {
 /** The tinted pill to type into, with the violet microphone at the end. */
 export function LogField({ placeholder }: { placeholder: string }) {
   return (
-    <div className="flex w-full items-center gap-2.5 rounded-full border border-[#dadada] bg-tint px-4 py-3.5 focus-within:ring-2 focus-within:ring-brand/30 dark:border-white/10">
+    <div className="flex w-full items-center gap-2.5 rounded-full border border-border bg-tint px-4 py-3.5 focus-within:ring-2 focus-within:ring-brand/30 dark:border-white/10">
       <input
         aria-label={placeholder}
         placeholder={placeholder}

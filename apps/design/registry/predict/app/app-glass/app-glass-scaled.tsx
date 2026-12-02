@@ -9,7 +9,7 @@ export function AppGlassScaled() {
       <div
         data-slot="app-screen"
         style={{ zoom: 0.6 }}
-        className="flex h-[160px] w-[402px] items-center justify-center gap-3 bg-[linear-gradient(135deg,var(--lavender),var(--brand))] font-app text-foreground"
+        className="flex h-[160px] w-[402px] items-center justify-center gap-3 bg-[linear-gradient(135deg,var(--lavender),var(--brand))] text-foreground"
       >
         <AppScaledProvider scaled>
           <AppGlassCircle aria-label="Everything">

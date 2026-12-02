@@ -16,7 +16,7 @@ import {
 
 export function ChatDemo() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-5 rounded-[32px] bg-tint p-3 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col gap-5 rounded-[32px] bg-tint p-3 text-foreground">
       <ChatThreadHeader title="Sleep last night" />
       <ChatUserMessage time="7:42 am">Why did I sleep so badly?</ChatUserMessage>
       <ChatAiMessage>

@@ -5,7 +5,7 @@ import { PredictButton } from "@workspace/ui/predict/app/predict-button"
 
 export function ChatCardDemo() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col rounded-[32px] bg-tint p-3 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col rounded-[32px] bg-tint p-3 text-foreground">
       <ChatAiMessage>
         <ChatText>A walk after dinner helps your sugar settle before bed.</ChatText>
         <ChatCard>

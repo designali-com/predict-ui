@@ -73,7 +73,7 @@ function TwinAgeBar({
       aria-label={label}
       data-slot="twin-age-bar"
       data-fill={fill}
-      className={cn("flex w-full max-w-[342px] flex-col gap-2 font-app text-[13px] leading-[1.3]", className)}
+      className={cn("flex w-full max-w-[342px] flex-col gap-2 text-[13px] leading-[1.3]", className)}
       {...props}
     >
       <div aria-hidden className="relative h-[54px] w-full">

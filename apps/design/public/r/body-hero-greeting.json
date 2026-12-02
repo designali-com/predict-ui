@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/body-hero/body-hero-greeting.tsx",
-      "content": "\"use client\"\n\nimport { Greeting } from \"@workspace/ui/predict/app/body-hero\"\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function BodyHeroGreeting() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col gap-2 font-app\">\n      <Greeting name=\"Rohan\" avatarSrc=\"/app/avatar-rohan.png\" className=\"pt-6\" />\n      <Greeting\n        greeting=\"Good Evening,\"\n        name=\"Meera\"\n        avatar={<PersonAvatar name=\"Meera\" size=\"lg\" />}\n        className=\"pt-6\"\n      />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { Greeting } from \"@workspace/ui/predict/app/body-hero\"\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function BodyHeroGreeting() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col gap-2\">\n      <Greeting name=\"Rohan\" avatarSrc=\"/app/avatar-rohan.png\" className=\"pt-6\" />\n      <Greeting\n        greeting=\"Good Evening,\"\n        name=\"Meera\"\n        avatar={<PersonAvatar name=\"Meera\" size=\"lg\" />}\n        className=\"pt-6\"\n      />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

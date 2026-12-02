@@ -74,7 +74,7 @@ export default function PodOverAWhitePage() {
       <div
         role="tablist"
         aria-label="Body systems"
-        className="absolute top-[591px] left-[46px] flex h-10 w-[311px] items-center gap-1 overflow-hidden rounded-full border border-[#dedede] bg-background px-[3px] dark:border-white/15"
+        className="absolute top-[591px] left-[46px] flex h-10 w-[311px] items-center gap-1 overflow-hidden rounded-full border border-border bg-background px-[3px] dark:border-white/15"
       >
         {systems.map((system, index) => (
           <button

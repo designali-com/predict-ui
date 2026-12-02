@@ -11,7 +11,7 @@ import { IconTile } from "@workspace/ui/predict/app/person-avatar"
 
 export function ClinicianRows() {
   return (
-    <ClinicianCard className="w-[382px] max-w-full font-app">
+    <ClinicianCard className="w-[382px] max-w-full">
       <ClinicianSection>Today</ClinicianSection>
       <ClinicianRow
         leading={

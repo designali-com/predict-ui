@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-page/app-page-demo.tsx",
-      "content": "\"use client\"\n\nimport {\n  BackButton,\n  PageLead,\n  PageTitle,\n  StatusBar,\n  TopBar,\n  VioletBackdrop,\n} from \"@workspace/ui/predict/app/app-page\"\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppPageDemo() {\n  return (\n    <div className=\"relative isolate h-[520px] w-[402px] max-w-full overflow-hidden rounded-[40px] bg-background font-app\">\n      <VioletBackdrop variant=\"fade\" />\n      <StatusBar />\n      <TopBar start={<BackButton />} end={<PredictButton size=\"sm\">Ask AI</PredictButton>} />\n      <div className=\"flex flex-col gap-3 px-6 pt-8\">\n        <PageTitle>Your blood test</PageTitle>\n        <PageLead tone=\"subtle\">Results usually arrive in two to three days.</PageLead>\n      </div>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport {\n  BackButton,\n  PageLead,\n  PageTitle,\n  StatusBar,\n  TopBar,\n  VioletBackdrop,\n} from \"@workspace/ui/predict/app/app-page\"\nimport { PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function AppPageDemo() {\n  return (\n    <div className=\"relative isolate h-[520px] w-[402px] max-w-full overflow-hidden rounded-[40px] bg-background\">\n      <VioletBackdrop variant=\"fade\" />\n      <StatusBar />\n      <TopBar start={<BackButton />} end={<PredictButton size=\"sm\">Ask AI</PredictButton>} />\n      <div className=\"flex flex-col gap-3 px-6 pt-8\">\n        <PageTitle>Your blood test</PageTitle>\n        <PageLead tone=\"subtle\">Results usually arrive in two to three days.</PageLead>\n      </div>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

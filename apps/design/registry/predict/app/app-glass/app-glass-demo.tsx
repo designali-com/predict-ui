@@ -7,7 +7,7 @@ export function AppGlassDemo() {
   return (
     <div
       data-slot="app-screen"
-      className="relative flex h-[160px] w-[402px] max-w-full items-center justify-center gap-3 overflow-hidden rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--brand))] font-app text-foreground ring-1 ring-foreground/10"
+      className="relative flex h-[160px] w-[402px] max-w-full items-center justify-center gap-3 overflow-hidden rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--brand))] text-foreground ring-1 ring-foreground/10"
     >
       <AppGlassCircle aria-label="Everything">
         <GridIcon />

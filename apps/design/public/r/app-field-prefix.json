@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/app-field/app-field-prefix.tsx",
-      "content": "\"use client\"\n\nimport { AppField, AppFieldLabel, AppPrefixInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldPrefix() {\n  return (\n    <AppField className=\"w-[290px] max-w-full font-app\">\n      <AppFieldLabel>Phone number</AppFieldLabel>\n      <AppPrefixInput prefix=\"+91\" type=\"tel\" inputMode=\"tel\" placeholder=\"98765 43210\" />\n    </AppField>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { AppField, AppFieldLabel, AppPrefixInput } from \"@workspace/ui/predict/app/app-field\"\n\nexport function AppFieldPrefix() {\n  return (\n    <AppField className=\"w-[290px] max-w-full\">\n      <AppFieldLabel>Phone number</AppFieldLabel>\n      <AppPrefixInput prefix=\"+91\" type=\"tel\" inputMode=\"tel\" placeholder=\"98765 43210\" />\n    </AppField>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

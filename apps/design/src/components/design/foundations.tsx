@@ -80,7 +80,7 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
     title: "Text",
     tokens: [
       { name: "foreground", light: [0, 0, 0], dark: [1, 0, 0], usage: "Headings and main text." },
-      { name: "muted-foreground", light: [0.2, 0, 0], dark: [0.8, 0, 0], usage: "Descriptions, captions, and hints." },
+      { name: "muted-foreground", light: [0.4386, 0, 0], dark: [0.7582, 0.0262, 300.94], usage: "Descriptions, captions, and hints (#525252). Also `text-subtle`." },
       { name: "card-foreground", light: [0, 0, 0], dark: [1, 0, 0], usage: "Text on cards." },
       { name: "popover-foreground", light: [0, 0, 0], dark: [1, 0, 0], usage: "Text in popovers." },
     ],
@@ -88,9 +88,9 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
   {
     title: "Brand",
     tokens: [
-      { name: "primary", light: [0.3247, 0.1762, 297.04], dark: [0.936, 0.0326, 295.31], usage: "Predict Purple (#420080); lavender (#EBE6FE) in dark mode. The main action and brand moments." },
-      { name: "primary-foreground", light: [1, 0, 0], dark: [0.3247, 0.1762, 297.04], usage: "Text and icons on primary: white, or Predict Purple on dark-mode lavender." },
-      { name: "secondary", light: [0.936, 0.0326, 295.31], dark: [0.253, 0.1037, 297.04], usage: "Lavender (#EBE6FE). Secondary buttons, chips, and soft highlights." },
+      { name: "primary", light: [0.3247, 0.1762, 297.04], dark: [0.5832, 0.1851, 299.43], usage: "Predict Purple (#420080); #8D5AD7 in dark mode. The main action and brand moments. Also `bg-brand`." },
+      { name: "primary-foreground", light: [1, 0, 0], dark: [1, 0, 0], usage: "Text and icons on primary: white in both modes." },
+      { name: "secondary", light: [0.936, 0.0326, 295.31], dark: [0.253, 0.1037, 297.04], usage: "Lavender (#EBE6FE). Secondary buttons, chips, and soft highlights. Also `bg-lavender`." },
       { name: "secondary-foreground", light: [0.2002, 0, 0], dark: [0.9, 0, 0], usage: "Text on secondary." },
     ],
   },
@@ -105,8 +105,8 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
   {
     title: "Lines and focus",
     tokens: [
-      { name: "border", light: [0.9, 0, 0], dark: [0.3, 0, 0], usage: "Dividers and card edges. The default border colour." },
-      { name: "input", light: [0.9, 0, 0], dark: [0.3, 0, 0], usage: "Input borders and fills." },
+      { name: "border", light: [0.8884, 0, 0], dark: [0.3, 0, 0], usage: "Dividers, card edges and tracks (#DADADA). The default border colour." },
+      { name: "input", light: [0.8884, 0, 0], dark: [0.3, 0, 0], usage: "Input borders and fills." },
       { name: "ring", light: [0.3247, 0.1762, 297.04], dark: [0.936, 0.0326, 295.31], usage: "Focus rings, in the primary." },
     ],
   },
@@ -114,6 +114,7 @@ const tokenGroups: { title: string; tokens: Token[] }[] = [
     title: "Feedback",
     tokens: [
       { name: "destructive", light: [0.58, 0.22, 27], dark: [0.58, 0.22, 27], usage: "Delete actions and errors." },
+      { name: "success", light: [0.5696, 0.1214, 156.66], dark: [0.7846, 0.1347, 159.52], usage: "Good news as text: in range, improved (#268C59)." },
     ],
   },
   {
@@ -341,9 +342,9 @@ type Pair = { label: string; fg: [Oklch, Oklch]; bg: [Oklch, Oklch]; large?: boo
 
 const pairs: Pair[] = [
   { label: "foreground on background", fg: [[0, 0, 0], [1, 0, 0]], bg: [[1, 0, 0], [0, 0, 0]] },
-  { label: "muted-foreground on background", fg: [[0.2, 0, 0], [0.8, 0, 0]], bg: [[1, 0, 0], [0, 0, 0]] },
-  { label: "primary-foreground on primary", fg: [[1, 0, 0], [0.3247, 0.1762, 297.04]], bg: [[0.3247, 0.1762, 297.04], [0.936, 0.0326, 295.31]] },
-  { label: "primary on background", fg: [[0.3247, 0.1762, 297.04], [0.936, 0.0326, 295.31]], bg: [[1, 0, 0], [0, 0, 0]] },
+  { label: "muted-foreground on background", fg: [[0.4386, 0, 0], [0.7582, 0.0262, 300.94]], bg: [[1, 0, 0], [0, 0, 0]] },
+  { label: "primary-foreground on primary", fg: [[1, 0, 0], [1, 0, 0]], bg: [[0.3247, 0.1762, 297.04], [0.5832, 0.1851, 299.43]] },
+  { label: "primary on background", fg: [[0.3247, 0.1762, 297.04], [0.5832, 0.1851, 299.43]], bg: [[1, 0, 0], [0, 0, 0]] },
   { label: "secondary-foreground on secondary", fg: [[0.2002, 0, 0], [0.9, 0, 0]], bg: [[0.936, 0.0326, 295.31], [0.253, 0.1037, 297.04]] },
   { label: "foreground on muted", fg: [[0, 0, 0], [1, 0, 0]], bg: [[0.8, 0, 0], [0.2, 0, 0]] },
   { label: "accent-foreground on accent", fg: [[0.3, 0, 0], [0.7, 0, 0]], bg: [[0.7, 0, 0], [0.3, 0, 0]] },

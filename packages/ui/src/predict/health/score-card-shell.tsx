@@ -20,7 +20,7 @@ function ScoreCardShell({ className, children, ...props }: ScoreCardShellProps) 
       material="tinted"
       data-slot="score-card"
       className={cn(
-        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 font-app text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10",
+        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10",
         className
       )}
       {...props}

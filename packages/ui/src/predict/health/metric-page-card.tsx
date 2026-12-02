@@ -203,7 +203,7 @@ function NightsPlot({
 
   return (
     <div role="img" aria-label={label} className="w-full">
-      <svg viewBox={`0 0 ${W} 160`} width="100%" className="block overflow-visible font-app text-[13px]">
+      <svg viewBox={`0 0 ${W} 160`} width="100%" className="block overflow-visible text-[13px]">
         <rect x={0} y={bandTop} width={W} height={bandBottom - bandTop} className="fill-brand/12 dark:fill-white/10" />
         <line x1={0} x2={W} y1={bandTop - 0.5} y2={bandTop - 0.5} className="stroke-subtle" />
         <line x1={0} x2={W} y1={bandBottom - 0.5} y2={bandBottom - 0.5} className="stroke-subtle" />
@@ -280,7 +280,7 @@ function TwoLanes({ lanes, axis, label }: { lanes: [MetricLane, MetricLane]; axi
   const xs = (k: number) => Array.from({ length: k }, (_, i) => (k <= 1 ? X1 : X0 + (i * (X1 - X0)) / (k - 1)))
   return (
     <div role="img" aria-label={label} className="w-full">
-      <svg viewBox={`0 0 ${W} 146`} width="100%" className="block overflow-visible font-app text-[13px]">
+      <svg viewBox={`0 0 ${W} 146`} width="100%" className="block overflow-visible text-[13px]">
         <text x={X0} y={25} className="fill-foreground">
           {lanes[0].label}
         </text>
@@ -439,7 +439,7 @@ function MetricPageCard({
       data-layout={layout}
       aria-busy={state === "loading" || undefined}
       className={cn(
-        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 font-app text-foreground shadow-[0_10px_34px_-8px_rgb(11_6_17/0.18),inset_0_1px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10 dark:shadow-[0_10px_34px_-8px_rgb(0_0_0/0.5)]",
+        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 text-foreground shadow-[0_10px_34px_-8px_rgb(11_6_17/0.18),inset_0_1px_0_rgb(255_255_255/0.55),inset_0_-1px_0_rgb(255_255_255/0.05)] dark:border-white/10 dark:shadow-[0_10px_34px_-8px_rgb(0_0_0/0.5)]",
         className
       )}
       {...props}

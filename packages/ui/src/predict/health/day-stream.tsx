@@ -168,7 +168,7 @@ function DayStream({
       data-range={range}
       data-fill={fill}
       className={cn(
-        "w-full max-w-[342px] font-app text-[13px] leading-[1.3]",
+        "w-full max-w-[342px] text-[13px] leading-[1.3]",
         className
       )}
       {...props}

@@ -106,7 +106,7 @@ export function CardActions({
         <PredictButton
           variant="ghost"
           disabled
-          className="flex-1 bg-[#efefef] text-[15px] text-foreground/70 shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] disabled:opacity-100 data-[disabled]:opacity-100 dark:bg-white/10"
+          className="flex-1 bg-canvas text-[15px] text-foreground/70 shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] disabled:opacity-100 data-[disabled]:opacity-100 dark:bg-white/10"
         >
           {primary}
         </PredictButton>

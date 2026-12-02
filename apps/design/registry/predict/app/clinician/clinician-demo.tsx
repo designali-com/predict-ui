@@ -20,7 +20,7 @@ const waiting = [
 
 export function ClinicianDemo() {
   return (
-    <div className="relative flex h-[600px] w-[402px] max-w-full flex-col overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10">
+    <div className="relative flex h-[600px] w-[402px] max-w-full flex-col overflow-hidden rounded-[35px] bg-background text-foreground ring-1 ring-foreground/10">
       <ClinicianPage>
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">

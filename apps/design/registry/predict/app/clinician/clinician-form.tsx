@@ -8,7 +8,7 @@ import {
 
 export function ClinicianForm() {
   return (
-    <div className="flex w-[382px] max-w-full flex-col gap-5 font-app text-foreground">
+    <div className="flex w-[382px] max-w-full flex-col gap-5 text-foreground">
       <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium">Work email</span>
         <ClinicianInput type="email" placeholder="name@clinic.com" />

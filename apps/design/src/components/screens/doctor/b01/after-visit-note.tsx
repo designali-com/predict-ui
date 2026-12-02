@@ -17,7 +17,7 @@ export default function AfterVisitNote() {
           <span className="text-[13px] leading-[1.25] font-medium text-subtle">What I want Rohan to read</span>
           <textarea
             placeholder="In your own words"
-            className="h-[120px] resize-none rounded-[16px] border border-[#dadada] outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20 bg-tint p-4 text-base text-foreground placeholder:text-subtle dark:border-white/15"
+            className="h-[120px] resize-none rounded-[16px] border border-border outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20 bg-tint p-4 text-base text-foreground placeholder:text-subtle dark:border-white/15"
           />
         </label>
         <ChoiceGroup label="Reminder for Rohan">

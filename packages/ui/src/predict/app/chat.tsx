@@ -102,7 +102,7 @@ function ChatModeSwitch({
     <Tabs defaultValue="chat" className={className} {...props}>
       <TabsList
         aria-label="How to ask"
-        className="flex h-10 items-center gap-1 rounded-full border border-[#dedede] bg-background p-[3px] dark:border-white/15"
+        className="flex h-10 items-center gap-1 rounded-full border border-border bg-background p-[3px] dark:border-white/15"
       >
         {modes.map(({ value, label, Icon }) => (
           <TabsTab
@@ -166,7 +166,7 @@ function ChatSuggestion({
       )}
       {...props}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#efefef] text-foreground dark:bg-white/10">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas text-foreground dark:bg-white/10">
         <MessageCircleMoreIcon size={20} strokeWidth={1} absoluteStrokeWidth />
       </span>
       <span className="flex min-w-0 flex-col">
@@ -377,7 +377,7 @@ function ChatComposer({
       <Input
         aria-label={placeholder}
         placeholder={placeholder}
-        className="h-12 w-[236px] min-w-0 rounded-full bg-[#efefef] px-6 text-sm text-foreground shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] outline-none placeholder:text-foreground/70 focus-visible:ring-2 focus-visible:ring-brand/30 dark:bg-white/10"
+        className="h-12 w-[236px] min-w-0 rounded-full bg-canvas px-6 text-sm text-foreground shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] outline-none placeholder:text-foreground/70 focus-visible:ring-2 focus-visible:ring-brand/30 dark:bg-white/10"
         {...inputProps}
       />
       <PredictButton variant="soft" size="icon-lg" aria-label="Speak" onClick={onVoice}>

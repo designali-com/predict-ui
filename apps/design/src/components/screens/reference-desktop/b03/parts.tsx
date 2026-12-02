@@ -193,8 +193,8 @@ export function Actions({
 }
 
 const chipTones = {
-  success: "text-[#268c59] dark:text-[#5fd39a]",
-  warning: "text-[#8a5200] dark:text-[#f0b860]",
+  success: "text-success",
+  warning: "text-warning",
 } as const
 
 /** The 28px status chip, green or amber text. */

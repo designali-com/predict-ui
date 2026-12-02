@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/person-avatar/person-avatar-ring.tsx",
-      "content": "\"use client\"\n\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function PersonAvatarRing() {\n  return (\n    <div className=\"flex items-center gap-4 font-app\">\n      <PersonAvatar name=\"Rohan Shah\" src=\"/app/avatar-rohan.png\" size=\"md\" ring />\n      <PersonAvatar name=\"Rohan Shah\" src=\"/app/avatar-rohan.png\" size=\"lg\" ring />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { PersonAvatar } from \"@workspace/ui/predict/app/person-avatar\"\n\nexport function PersonAvatarRing() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <PersonAvatar name=\"Rohan Shah\" src=\"/app/avatar-rohan.png\" size=\"md\" ring />\n      <PersonAvatar name=\"Rohan Shah\" src=\"/app/avatar-rohan.png\" size=\"lg\" ring />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

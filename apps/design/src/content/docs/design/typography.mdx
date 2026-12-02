@@ -13,7 +13,7 @@ PREDICT uses one typeface, Inter, and one size scale. Good type does most of the
 
 | Font | Class | Weights | Loaded in |
 | --- | --- | --- | --- |
-| Inter | `font-sans` (the default) | Variable | `apps/design/src/lib/fonts.ts`, from Google Fonts, as `--font-inter` |
+| Inter | `font-sans` (the default) | Variable | `apps/design/src/lib/fonts.ts` and `apps/web/src/lib/fonts.ts`, from Google Fonts, as `--font-inter` |
 
 - Inter is a variable font, so every weight from 100 to 900 renders as written.
 - `font-sans` is set on `html`, so you rarely need to write it.
@@ -147,8 +147,8 @@ One typeface means hierarchy comes from size, weight, and spacing. A few constra
 | --- | --- |
 | `packages/ui/src/styles/typo.css` | The `text-heading-*` scale and the semantic HTML defaults. |
 | `packages/ui/src/styles/globals.css` | Imports `typo.css` and maps every font utility (`font-sans`, `font-mono`, `font-display`, `font-serif`) to Inter. |
-| `apps/design/src/lib/fonts.ts` | Loads Inter from Google Fonts. |
-| `apps/design/src/app/layout.tsx` | Adds the Inter variable and `font-sans` to `html`. |
+| `apps/*/src/lib/fonts.ts` | Loads Inter from Google Fonts, in every app. |
+| `apps/*/src/app/layout.tsx` | Adds the Inter variable and `font-sans` to `html`. |
 
 To add a size, add it to the `@theme` block in `typo.css`:
 

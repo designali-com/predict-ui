@@ -235,7 +235,7 @@ export function SystemTabs({ systems, defaultValue = "Heart" }: { systems: strin
     <AppTabs value={system} onValueChange={(next) => setSystem(next as string)} className="w-[311px] shrink-0 gap-0">
       <AppTabsList
         aria-label="Body systems"
-        className="h-10 w-full justify-start gap-1 overflow-hidden rounded-full border border-[#dedede] bg-background p-[3px] dark:border-white/15"
+        className="h-10 w-full justify-start gap-1 overflow-hidden rounded-full border border-border bg-background p-[3px] dark:border-white/15"
       >
         {systems.map((name) => (
           <AppTabsTrigger key={name} value={name} className="h-[31px] flex-none px-5 text-sm font-normal">
@@ -371,7 +371,7 @@ export function MeasureList({ rows }: { rows: MeasureRow[] }) {
       <ListGroup>
         {rows.map((row, index) => (
           <React.Fragment key={row.title}>
-            {index > 0 ? <span aria-hidden className="h-px w-full bg-[#dadada] dark:bg-white/10" /> : null}
+            {index > 0 ? <span aria-hidden className="h-px w-full bg-border dark:bg-white/10" /> : null}
             <ListRow leading={<IconTile>{row.icon}</IconTile>} title={row.title} meta={row.meta} />
           </React.Fragment>
         ))}

@@ -91,7 +91,7 @@ export function MetricDetail({
         ].map((tile) => (
           <div
             key={tile.label}
-            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-[#dadada] bg-tint p-3.5 dark:border-white/15"
+            className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-border bg-tint p-3.5 dark:border-white/15"
           >
             <span className="text-xs text-subtle">{tile.label}</span>
             <span className="text-base font-medium text-foreground tabular-nums">{tile.value}</span>

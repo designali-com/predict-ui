@@ -199,7 +199,7 @@ export function FamilyRing({
             step={person.step}
             name={person.name}
             src={person.src}
-            className="size-12 rounded-full border border-[#e2e2e2] bg-background p-[3px] dark:border-white/15"
+            className="size-12 rounded-full border border-border bg-background p-[3px] dark:border-white/15"
           />
         ))}
         <RingPerson

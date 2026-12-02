@@ -56,7 +56,7 @@ export default function ConsentInTheThread() {
           <AiButtonRow>
             <PredictButton
               disabled={!allowed}
-              className="text-[15px] disabled:bg-[#efefef] disabled:text-foreground/70 disabled:opacity-100 dark:disabled:bg-white/10"
+              className="text-[15px] disabled:bg-canvas disabled:text-foreground/70 disabled:opacity-100 dark:disabled:bg-white/10"
               glass={allowed}
             >
               Continue

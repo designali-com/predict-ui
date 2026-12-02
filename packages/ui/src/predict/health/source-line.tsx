@@ -67,7 +67,7 @@ function SourceLine({
       data-kind={kind}
       data-pressed={pressed ? "" : undefined}
       className={cn(
-        "group/source relative flex min-h-11 w-full max-w-[342px] items-start gap-2.5 py-3 text-left font-app text-[13px] leading-[1.3] outline-none",
+        "group/source relative flex min-h-11 w-full max-w-[342px] items-start gap-2.5 py-3 text-left text-[13px] leading-[1.3] outline-none",
         "before:absolute before:inset-y-0 before:-inset-x-2 before:rounded-xl before:bg-foreground/8 before:opacity-0 before:transition-opacity active:before:opacity-100 data-[pressed]:before:opacity-100 dark:before:bg-white/10",
         "focus-visible:after:absolute focus-visible:after:inset-y-0 focus-visible:after:-inset-x-2 focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-foreground",
         className

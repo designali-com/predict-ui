@@ -21,7 +21,7 @@ export default function QuickLogMedicines() {
   return (
     <FlowPage title="Medicines" lead="Today">
       <SurfaceCard tone="lavender" radius="lg" padding="none" className="w-full p-2">
-        <ListGroup divided className="divide-[#dadada] dark:divide-white/10">
+        <ListGroup divided className="divide-border">
           {MEDICINES.map((medicine) => (
             <ListRow
               key={medicine.name}

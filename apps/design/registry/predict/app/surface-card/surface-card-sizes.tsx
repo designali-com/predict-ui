@@ -4,7 +4,7 @@ import { SurfaceCard, SurfaceCardDescription, SurfaceCardTitle } from "@workspac
 
 export function SurfaceCardSizes() {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4 font-app">
+    <div className="flex w-full max-w-sm flex-col gap-4">
       <SurfaceCard radius="lg" padding="lg" className="gap-1">
         <SurfaceCardTitle size="sm">radius lg, padding lg</SurfaceCardTitle>
         <SurfaceCardDescription>40px corners, 24px padding.</SurfaceCardDescription>

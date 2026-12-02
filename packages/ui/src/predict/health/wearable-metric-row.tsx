@@ -225,7 +225,7 @@ function WearableMetricRow({
       data-slot="wearable-metric-row"
       data-glyph={glyph}
       className={cn(
-        "flex h-[60px] w-full max-w-[366px] cursor-pointer items-center gap-3 bg-lavender py-[9px] pr-2 pl-3 text-left font-app text-foreground outline-none transition-colors hover:bg-[color-mix(in_oklch,var(--lavender),var(--brand)_5%)] focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-inset dark:bg-white/8",
+        "flex h-[60px] w-full max-w-[366px] cursor-pointer items-center gap-3 bg-lavender py-[9px] pr-2 pl-3 text-left text-foreground outline-none transition-colors hover:bg-[color-mix(in_oklch,var(--lavender),var(--brand)_5%)] focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-inset dark:bg-white/8",
         className
       )}
       {...props}

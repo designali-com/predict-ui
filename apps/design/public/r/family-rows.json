@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/family/family-rows.tsx",
-      "content": "\"use client\"\n\nimport { FamilyRow } from \"@workspace/ui/predict/app/family\"\n\nexport function FamilyRows() {\n  return (\n    <div role=\"list\" className=\"flex w-[370px] max-w-full flex-col rounded-[24px] bg-lavender px-[18px] py-1 font-app\">\n      <FamilyRow title=\"Asha\" status=\"Sees mood, sleep\" />\n      <FamilyRow title=\"Meera\" status=\"Invite sent\" />\n      <FamilyRow title=\"Who sees what\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { FamilyRow } from \"@workspace/ui/predict/app/family\"\n\nexport function FamilyRows() {\n  return (\n    <div role=\"list\" className=\"flex w-[370px] max-w-full flex-col rounded-[24px] bg-lavender px-[18px] py-1\">\n      <FamilyRow title=\"Asha\" status=\"Sees mood, sleep\" />\n      <FamilyRow title=\"Meera\" status=\"Invite sent\" />\n      <FamilyRow title=\"Who sees what\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

@@ -152,7 +152,7 @@ export function TrendRow({
       <span className="shrink-0 text-[15px] leading-none whitespace-nowrap text-subtle">{value}</span>
       <StatusChip
         className={cn(
-          trend === "Up" && "text-[#268c59] dark:text-emerald-400",
+          trend === "Up" && "text-success",
           trend === "Same" && "text-warning",
           trend === "Down" && "text-danger"
         )}
@@ -189,7 +189,7 @@ export function WeekDial() {
           step={day.step}
           className={cn(
             "flex size-8 items-center justify-center rounded-full text-[10.5px] leading-none text-foreground",
-            day.step === 0 ? "bg-lavender" : "border border-[#e2e2e2] bg-background dark:border-white/15"
+            day.step === 0 ? "bg-lavender" : "border border-border bg-background dark:border-white/15"
           )}
         >
           {day.label}

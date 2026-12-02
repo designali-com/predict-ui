@@ -16,7 +16,7 @@ const tones = [
 
 export function SurfaceCardTones() {
   return (
-    <div className="grid w-full max-w-2xl gap-4 font-app sm:grid-cols-2">
+    <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
       {tones.map(({ tone, title, text }) => (
         <SurfaceCard key={tone} tone={tone}>
           <SurfaceCardHeader>

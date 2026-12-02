@@ -29,7 +29,7 @@ export default function PatientsSearchAndFilter() {
       <DoctorCard>
         <CardList className="gap-3">
           <ClinicianSection>1 of 24 patients</ClinicianSection>
-          <ClinicianDivider className="bg-[#dadada] dark:bg-white/15" />
+          <ClinicianDivider className="bg-border dark:bg-white/15" />
           <ClinicianRow
             leading={<WaitBadge days={13} />}
             title="Rohan K."

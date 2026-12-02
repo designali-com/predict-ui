@@ -50,7 +50,7 @@ export function WeekRing({ picking = false }: { picking?: boolean }) {
         <DialMarker key={i} step={day.angle / 16}>
           <button
             type="button"
-            className="flex size-8 items-center justify-center rounded-full border border-[#e2e2e2] bg-background text-[10.5px] leading-none text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:border-white/15"
+            className="flex size-8 items-center justify-center rounded-full border border-border bg-background text-[10.5px] leading-none text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40 dark:border-white/15"
           >
             {day.label}
           </button>
@@ -282,7 +282,7 @@ export function RowsCard({ children }: { children: React.ReactNode }) {
     <SurfaceCard tone="lavender" radius="lg" padding="none" className="w-full p-2">
       {rows.map((row, index) => (
         <React.Fragment key={index}>
-          {index > 0 ? <span aria-hidden className="h-px w-full bg-[#dadada] dark:bg-white/10" /> : null}
+          {index > 0 ? <span aria-hidden className="h-px w-full bg-border dark:bg-white/10" /> : null}
           {row}
         </React.Fragment>
       ))}

@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/indicators/indicators-stage-track.tsx",
-      "content": "\"use client\"\n\nimport { StageTrack } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsStageTrack() {\n  const stages = [\"Booked\", \"Collected\", \"At the lab\", \"Report\"]\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-6 font-app\">\n      <StageTrack tone=\"default\" stages={stages} current={0} />\n      <StageTrack tone=\"default\" stages={stages} current={2} />\n      <StageTrack tone=\"default\" stages={stages} current={3} />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { StageTrack } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsStageTrack() {\n  const stages = [\"Booked\", \"Collected\", \"At the lab\", \"Report\"]\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-6\">\n      <StageTrack tone=\"default\" stages={stages} current={0} />\n      <StageTrack tone=\"default\" stages={stages} current={2} />\n      <StageTrack tone=\"default\" stages={stages} current={3} />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

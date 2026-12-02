@@ -12,7 +12,7 @@ import {
 
 export function SurfaceCardValueDemo() {
   return (
-    <SurfaceCard tone="lavender" className="w-[370px] max-w-full gap-4 font-app">
+    <SurfaceCard tone="lavender" className="w-[370px] max-w-full gap-4">
       <SurfaceCardHeader action={<AppChip tone="outline">Example</AppChip>}>
         <SurfaceCardEyebrow>Example, not your result</SurfaceCardEyebrow>
         <SurfaceCardTitle size="lg">Fasting glucose</SurfaceCardTitle>

@@ -9,7 +9,7 @@ export function AppPageBackdrop() {
       {(["glow", "fade", "both"] as const).map((variant) => (
         <div key={variant} className="flex flex-col items-center gap-2">
           <div className="h-[437px] w-[201px] overflow-hidden rounded-[24px] border border-black/6 dark:border-white/10">
-            <div className="relative isolate h-[874px] w-[402px] origin-top-left scale-50 bg-background font-app">
+            <div className="relative isolate h-[874px] w-[402px] origin-top-left scale-50 bg-background">
               <VioletBackdrop variant={variant} fadeHeight={114} />
               <StatusBar />
             </div>

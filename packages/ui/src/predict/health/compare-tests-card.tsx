@@ -84,7 +84,7 @@ function CompareTestsCard({
       data-slot="compare-tests-card"
       data-match={match}
       className={cn(
-        "flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 font-app text-foreground dark:border-white/10",
+        "flex w-full max-w-[382px] flex-col items-start gap-4 rounded-[20px] border border-white/90 bg-lavender p-5 text-foreground dark:border-white/10",
         className
       )}
       {...props}

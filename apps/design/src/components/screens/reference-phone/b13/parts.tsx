@@ -82,7 +82,7 @@ export function StageList({ stages }: { stages: { name: string; time: string; st
       <ul className="flex w-full flex-col">
         {stages.map((stage, index) => (
           <React.Fragment key={stage.name}>
-            {index > 0 ? <li aria-hidden className="h-px w-full bg-[#dadada] dark:bg-white/10" /> : null}
+            {index > 0 ? <li aria-hidden className="h-px w-full bg-border dark:bg-white/10" /> : null}
             <li className="flex w-full items-center gap-2.5 px-3 py-3.5">
               <span className="flex-1 text-base leading-none font-medium text-foreground">{stage.name}</span>
               <span className="text-[15px] leading-none whitespace-nowrap text-subtle">{stage.time}</span>

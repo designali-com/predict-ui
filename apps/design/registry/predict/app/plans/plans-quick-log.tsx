@@ -7,7 +7,7 @@ import { FoodQuickLog, PlanToast } from "@workspace/ui/predict/app/plans"
 export function PlansQuickLog() {
   const [saved, setSaved] = React.useState<string | null>(null)
   return (
-    <div className="flex min-h-[420px] w-[402px] max-w-full flex-col items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(160deg,#ebe6fe,#c9b6f2_60%,#420080)] p-6 font-app">
+    <div className="flex min-h-[420px] w-[402px] max-w-full flex-col items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(160deg,var(--lavender),#c9b6f2_60%,var(--brand))] p-6">
       {saved !== null ? (
         <PlanToast
           className="w-[354px]"

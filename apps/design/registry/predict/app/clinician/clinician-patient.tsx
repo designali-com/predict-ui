@@ -17,7 +17,7 @@ import { BarsGlyph, RangeDotsGlyph } from "@workspace/ui/predict/app/metric-char
 
 export function ClinicianPatient() {
   return (
-    <div className="flex w-[382px] max-w-full flex-col gap-4 font-app text-foreground">
+    <div className="flex w-[382px] max-w-full flex-col gap-4 text-foreground">
       <ClinicianTitle>Rohan K.</ClinicianTitle>
       <ClinicianTabs defaultValue="data">
         <ClinicianTabsList>

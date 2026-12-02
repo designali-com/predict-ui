@@ -165,7 +165,7 @@ function SleepNight({
         data-form="length"
         data-fill={fill}
         className={cn(
-          "flex w-full max-w-[342px] flex-col gap-1.5 font-app text-[13px] leading-[1.3]",
+          "flex w-full max-w-[342px] flex-col gap-1.5 text-[13px] leading-[1.3]",
           className
         )}
         {...props}
@@ -306,7 +306,7 @@ function SleepNight({
       data-form="stages"
       data-fill={fill}
       className={cn(
-        "flex w-full max-w-[342px] flex-col gap-1.5 font-app text-[13px] leading-[1.3]",
+        "flex w-full max-w-[342px] flex-col gap-1.5 text-[13px] leading-[1.3]",
         className
       )}
       {...props}

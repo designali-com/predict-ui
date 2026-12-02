@@ -237,7 +237,7 @@ function GoodToKnow({
 /** The 28px lavender status label with green text ("Steady", "2 years younger"). */
 function StatusChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex h-7 items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-[#268c59] shadow-button-soft dark:text-[#6fd3a0]">
+    <span className="inline-flex h-7 items-center justify-center rounded-full bg-lavender px-3 text-xs leading-5 text-success shadow-button-soft">
       {children}
     </span>
   )

@@ -5,12 +5,12 @@ import { PredictButton } from "@workspace/ui/predict/app/predict-button"
 
 export function AppSheetTinted() {
   return (
-    <div className="relative h-[360px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10">
+    <div className="relative h-[360px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background text-foreground ring-1 ring-foreground/10">
       <p className="p-8 text-2xl">Your plan</p>
       <AppSheet
         aria-label="Pause your plan"
         scrimClassName="bg-brand/30"
-        handleClassName="h-[5px] w-11 bg-[#dadada] dark:bg-white/25"
+        handleClassName="h-[5px] w-11 bg-border dark:bg-white/25"
       >
         <AppSheetTitle>Pause your plan?</AppSheetTitle>
         <AppSheetDescription>You can start it again at any time.</AppSheetDescription>

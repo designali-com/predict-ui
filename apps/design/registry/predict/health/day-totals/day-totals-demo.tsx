@@ -19,7 +19,7 @@ export function DayTotalsDemo() {
         aria-label="Chart range"
       />
       <DayTotals range={range} onDaySelect={setPicked} />
-      <p className="font-app text-[13px] text-subtle" aria-live="polite">
+      <p className="text-[13px] text-subtle" aria-live="polite">
         {picked === null
           ? "Tap a day to open its hours."
           : `Opened slot ${picked + 1} of ${range === 90 ? 13 : range}.`}

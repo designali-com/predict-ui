@@ -129,7 +129,7 @@ function CardSpotChecks({
           aria-hidden
           viewBox={`0 0 340 ${height}`}
           width="100%"
-          className="block overflow-visible font-app"
+          className="block overflow-visible"
         >
           {rows.map((row, i) => {
             const cy = i * ROW + firstY

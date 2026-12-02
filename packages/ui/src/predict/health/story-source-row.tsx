@@ -132,7 +132,7 @@ function StorySourceRow({
       data-slot="story-source-row"
       data-kind={kind}
       data-open={open ? "" : undefined}
-      className={cn("w-full max-w-[342px] border-b border-foreground/8 font-app text-foreground dark:border-white/10", className)}
+      className={cn("w-full max-w-[342px] border-b border-foreground/8 text-foreground dark:border-white/10", className)}
     >
       <button
         type={type}

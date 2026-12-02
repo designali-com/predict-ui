@@ -4,7 +4,7 @@ import { TodayIcon, TwinIcon } from "@workspace/ui/predict/app/icons"
 
 export function IconsFilled() {
   return (
-    <div className="flex items-center gap-4 font-app">
+    <div className="flex items-center gap-4">
       <span className="flex h-12 items-center gap-2 rounded-full px-4 text-foreground">
         <TodayIcon />
         <TwinIcon />

@@ -378,7 +378,7 @@ export function ProgressRing({
 /** The 28px green status chip ("2nd place"). */
 export function SuccessChip({ children }: { children: React.ReactNode }) {
   return (
-    <AppChip size="sm" className="font-normal text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:text-[#5fd39a]">
+    <AppChip size="sm" className="font-normal text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)]">
       {children}
     </AppChip>
   )

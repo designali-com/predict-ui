@@ -27,7 +27,7 @@ function MuscleScale() {
           />
         ))}
       </div>
-      <span className="relative h-3 w-full overflow-hidden rounded-full bg-[#d9d9d9] dark:bg-white/15">
+      <span className="relative h-3 w-full overflow-hidden rounded-full bg-border dark:bg-white/15">
         <span className="absolute inset-y-0 left-0 w-[52%] rounded-full bg-brand dark:bg-primary" />
       </span>
     </div>

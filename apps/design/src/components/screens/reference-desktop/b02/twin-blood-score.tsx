@@ -23,7 +23,7 @@ export default function TwinBloodScore() {
             caption={<span className="mt-2 block text-sm text-subtle">out of 100</span>}
             className="[&_circle:last-child]:stroke-brand dark:[&_circle:last-child]:stroke-primary"
           />
-          <StatusChip className="text-[#268c59] dark:text-emerald-400">Good</StatusChip>
+          <StatusChip className="text-success">Good</StatusChip>
         </SurfaceCard>
       </SplitLayout>
     </DesktopPage>

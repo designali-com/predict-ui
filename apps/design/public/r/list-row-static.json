@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/list-row/list-row-static.tsx",
-      "content": "\"use client\"\n\nimport { ListGroup, ListRow } from \"@workspace/ui/predict/app/list-row\"\nimport { AppChip } from \"@workspace/ui/predict/app/indicators\"\nimport { SurfaceCard } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function ListRowStatic() {\n  return (\n    <SurfaceCard tone=\"white\" className=\"w-[370px] max-w-full font-app\" padding=\"sm\">\n      <ListGroup divided>\n        <ListRow static dense title=\"Haemoglobin\" value=\"14.2\" unit=\"g/dL\" />\n        <ListRow static dense title=\"Vitamin D\" value=\"18\" unit=\"ng/mL\" trailing={<AppChip size=\"sm\" tone=\"warning\">Low</AppChip>} />\n        <ListRow static dense title=\"LDL cholesterol\" value=\"96\" unit=\"mg/dL\" />\n      </ListGroup>\n    </SurfaceCard>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { ListGroup, ListRow } from \"@workspace/ui/predict/app/list-row\"\nimport { AppChip } from \"@workspace/ui/predict/app/indicators\"\nimport { SurfaceCard } from \"@workspace/ui/predict/app/surface-card\"\n\nexport function ListRowStatic() {\n  return (\n    <SurfaceCard tone=\"white\" className=\"w-[370px] max-w-full\" padding=\"sm\">\n      <ListGroup divided>\n        <ListRow static dense title=\"Haemoglobin\" value=\"14.2\" unit=\"g/dL\" />\n        <ListRow static dense title=\"Vitamin D\" value=\"18\" unit=\"ng/mL\" trailing={<AppChip size=\"sm\" tone=\"warning\">Low</AppChip>} />\n        <ListRow static dense title=\"LDL cholesterol\" value=\"96\" unit=\"mg/dL\" />\n      </ListGroup>\n    </SurfaceCard>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

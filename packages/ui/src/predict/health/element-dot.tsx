@@ -90,7 +90,7 @@ function ElementDot({ kind = "reading", value = "88%", className, "aria-label": 
         aria-label={label}
         data-slot="element-dot"
         data-kind={kind}
-        className={cn("inline-flex h-6 items-center gap-1 font-app text-[13px] leading-[1.3] text-subtle", className)}
+        className={cn("inline-flex h-6 items-center gap-1 text-[13px] leading-[1.3] text-subtle", className)}
         {...props}
       >
         <svg aria-hidden width={10} height={6} viewBox="0 0 10 6" className="shrink-0 fill-foreground">

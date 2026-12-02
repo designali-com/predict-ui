@@ -74,7 +74,7 @@ function WearableStoryRow({
         defaultOpen={kind === "explain-open"}
         open={open}
         onOpenChange={onOpenChange ? (next: boolean) => onOpenChange(next) : undefined}
-        className={cn("max-w-[382px] font-app", className)}
+        className={cn("max-w-[382px]", className)}
       >
         {shownDescription}
       </MetricExplain>
@@ -95,7 +95,7 @@ function WearableStoryRow({
       title={kind === "source" ? <span className="text-foreground">{shownTitle}</span> : shownTitle}
       description={shownDescription}
       onClick={onClick}
-      className={cn("max-w-[382px] font-app", className)}
+      className={cn("max-w-[382px]", className)}
     />
   )
 }

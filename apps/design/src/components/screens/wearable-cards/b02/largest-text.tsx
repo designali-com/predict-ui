@@ -77,14 +77,12 @@ export default function LargestTextScreen() {
       <MetricStoryRow
         title={<span className="text-[26px]">One of the five in your Daily score</span>}
         description={<span className="text-[24px]">Inside your usual range so far.</span>}
-        className="font-app"
       />
       <MetricStoryRow
         title={<span className="text-[26px]">Apple Watch</span>}
         description={<span className="text-[24px]">21 of the last 28 nights. See how sure we are.</span>}
-        className="font-app"
       />
-      <MetricExplain title={<span className="text-[26px]">What this measures</span>} className="font-app">
+      <MetricExplain title={<span className="text-[26px]">What this measures</span>}>
         <span className="text-[24px] leading-[1.25]">
           The heart rate your watch records when you are still and calm. It moves with sleep, heat, illness, alcohol and
           training. A watch cannot say which.

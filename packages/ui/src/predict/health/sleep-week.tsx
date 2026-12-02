@@ -202,7 +202,7 @@ function SleepWeek({
       data-range={range}
       data-fill={fill}
       className={cn(
-        "flex w-full max-w-[342px] flex-col gap-[5px] font-app text-[13px] leading-[1.3]",
+        "flex w-full max-w-[342px] flex-col gap-[5px] text-[13px] leading-[1.3]",
         className
       )}
       {...props}

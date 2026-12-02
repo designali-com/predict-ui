@@ -139,7 +139,7 @@ type PatientTab = "overview" | "plan" | "data" | "messages"
 function PatientTabs({ value }: { value: PatientTab }) {
   return (
     <AppTabs defaultValue={value} className="w-[311px] shrink-0">
-      <AppTabsList className="flex h-10 w-full items-center gap-0 rounded-full border border-[#dedede] bg-background p-1 dark:border-white/15">
+      <AppTabsList className="flex h-10 w-full items-center gap-0 rounded-full border border-border bg-background p-1 dark:border-white/15">
         {(
           [
             ["overview", "Overview"],
@@ -261,7 +261,7 @@ function RowList({
     <div role="list" aria-label={label} className={cn("flex w-full flex-col gap-1", className)}>
       {items.map((child, index) => (
         <React.Fragment key={index}>
-          {divided && index > 0 ? <ClinicianDivider className="bg-[#dadada] dark:bg-white/15" /> : null}
+          {divided && index > 0 ? <ClinicianDivider className="bg-border dark:bg-white/15" /> : null}
           {child}
         </React.Fragment>
       ))}
@@ -322,7 +322,7 @@ function PillField({
       <ClinicianInput
         id={id}
         className={cn(
-          "rounded-full border-[#dadada] px-4 text-base",
+          "rounded-full border-border px-4 text-base",
           tall ? "h-[52px]" : "h-[34px]"
         )}
         {...props}
@@ -576,7 +576,7 @@ function ActiveMedicines({ extra = false }: { extra?: boolean }) {
   return (
     <>
       <RowGroupLabel>Active</RowGroupLabel>
-      <ClinicianDivider className="bg-[#dadada] dark:bg-white/15" />
+      <ClinicianDivider className="bg-border dark:bg-white/15" />
       <RowList label="Active" divided>
         <Row
           icon={<Pill aria-hidden="true" />}

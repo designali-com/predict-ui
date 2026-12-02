@@ -95,7 +95,7 @@ function RingDays({ days, large = false }: { days: RingDay[]; large?: boolean })
               "absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10.5px] leading-none text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
               selected
                 ? "bg-lavender"
-                : "border border-[#e2e2e2] bg-background dark:border-white/15"
+                : "border border-border bg-background dark:border-white/15"
             )}
             style={{ left: x, top: y, rotate: `${angle}deg` }}
           >

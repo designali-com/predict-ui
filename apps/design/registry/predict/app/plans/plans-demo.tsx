@@ -15,7 +15,7 @@ const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
 
 export function PlansDemo() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-3 rounded-[40px] bg-background p-5 font-app text-foreground ring-1 ring-foreground/10">
+    <div className="flex w-[370px] max-w-full flex-col gap-3 rounded-[40px] bg-background p-5 text-foreground ring-1 ring-foreground/10">
       <PlanHeader
         title="Protein plan"
         description="110 g a day, week 2"

@@ -20,7 +20,7 @@ export default function PatientList() {
       <SurfaceCard tone="lavender" padding="none" className="w-full p-2">
         <table className="w-full table-fixed border-collapse text-start">
           <thead>
-            <tr className="border-b border-[#dadada] text-xs leading-none text-subtle dark:border-white/10">
+            <tr className="border-b border-border text-xs leading-none text-subtle dark:border-white/10">
               <th scope="col" className="px-3 py-2.5 text-start font-normal">Name</th>
               <th scope="col" className="px-3 py-2.5 text-start font-normal">Last visit</th>
               <th scope="col" className="px-3 py-2.5 text-start font-normal">Status</th>
@@ -28,7 +28,7 @@ export default function PatientList() {
           </thead>
           <tbody>
             {PATIENTS.map((patient) => (
-              <tr key={patient.name} className="border-b border-[#dadada] text-[15px] leading-none last:border-0 dark:border-white/10">
+              <tr key={patient.name} className="border-b border-border text-[15px] leading-none last:border-0 dark:border-white/10">
                 <th scope="row" className="px-3 py-3.5 text-start font-medium text-foreground">{patient.name}</th>
                 <td className="px-3 py-3.5 text-subtle">{patient.visit}</td>
                 <td className="px-3 py-3.5 whitespace-nowrap text-subtle">{patient.status}</td>

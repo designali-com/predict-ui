@@ -9,7 +9,7 @@ const steps = ["Log lunch at the same time", "Plan dinner the day before", "Keep
 export function PlansTiles() {
   const [picked, setPicked] = React.useState(steps[0])
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-2 font-app">
+    <div className="flex w-[370px] max-w-full flex-col gap-2">
       <PlanTile padding="xl">
         <PlanTileTitle tone="brand">110 g is a guide</PlanTileTitle>
         <PlanTileText tone="default">Most days near it is enough. You do not need to hit it exactly.</PlanTileText>

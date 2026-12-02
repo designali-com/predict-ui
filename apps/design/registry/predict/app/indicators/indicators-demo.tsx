@@ -9,7 +9,7 @@ import {
 
 export function IndicatorsDemo() {
   return (
-    <SurfaceCard tone="dark" className="w-[370px] max-w-full gap-4 bg-[rgb(51_0_102)] font-app">
+    <SurfaceCard tone="dark" className="w-[370px] max-w-full gap-4 bg-[rgb(51_0_102)]">
       <SurfaceCardHeader>
         <SurfaceCardTitle>Your sample is at the lab</SurfaceCardTitle>
       </SurfaceCardHeader>

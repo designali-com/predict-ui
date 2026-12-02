@@ -11,7 +11,7 @@ const people = [
 
 export function FamilyDemo() {
   return (
-    <div className="relative h-[340px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background font-app text-foreground ring-1 ring-foreground/10">
+    <div className="relative h-[340px] w-[402px] max-w-full overflow-hidden rounded-[35px] bg-background text-foreground ring-1 ring-foreground/10">
       <DialRing />
       {people.map((person) => (
         <RingPerson key={person.name} step={person.step} name={person.name} src="/app/avatar-rohan.png" />

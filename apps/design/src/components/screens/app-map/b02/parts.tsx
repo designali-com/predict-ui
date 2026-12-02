@@ -115,7 +115,7 @@ export function ChoiceSwitch({
       <span className="w-[110px] text-xs leading-[14px] text-foreground">{label}</span>
       <Switch
         defaultChecked={defaultChecked}
-        className="relative inline-flex h-[26px] w-[48.5px] shrink-0 items-center rounded-full border border-transparent bg-[#dedede] shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
+        className="relative inline-flex h-[26px] w-[48.5px] shrink-0 items-center rounded-full border border-transparent bg-border shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
       >
         <SwitchThumb className="block size-6 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[translate] duration-200 data-checked:translate-x-[22.5px] rtl:data-checked:-translate-x-[22.5px]" />
       </Switch>
@@ -224,13 +224,13 @@ export function SheetPage({
     <Screen className="bg-tint">
       <div aria-hidden="true" className="flex flex-col gap-3 px-6 py-[90px]">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="h-[90px] w-full rounded-[20px] bg-[#dadada] dark:bg-white/10" />
+          <div key={index} className="h-[90px] w-full rounded-[20px] bg-border dark:bg-white/10" />
         ))}
       </div>
       <StatusBar className="z-50 text-white [&>span]:text-white" />
       <AppSheet
         scrimClassName="bg-black/85"
-        handleClassName="h-[5px] w-11 rounded-[3px] bg-[#dadada] dark:bg-white/25"
+        handleClassName="h-[5px] w-11 rounded-[3px] bg-border dark:bg-white/25"
         className="inset-x-0 top-[496px] bottom-0 gap-3.5 rounded-t-[28px] rounded-b-none px-6 py-5 shadow-none"
       >
         <AppSheetTitle className="text-2xl leading-none font-medium">{title}</AppSheetTitle>

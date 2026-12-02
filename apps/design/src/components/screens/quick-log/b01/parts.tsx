@@ -69,7 +69,7 @@ function WeekDial({ selected = 3 }: { selected?: number }) {
             aria-pressed={index === selected}
             className={cn(
               "flex size-8 items-center justify-center rounded-full text-[10.5px] leading-[21px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
-              index === selected ? "bg-lavender" : "border border-[#e2e2e2] bg-background dark:border-white/15"
+              index === selected ? "bg-lavender" : "border border-border bg-background dark:border-white/15"
             )}
           >
             {day.label}
@@ -97,7 +97,7 @@ function KeptWeekDial({ selected = 3 }: { selected?: number }) {
                 "relative flex flex-col items-center justify-center rounded-full font-medium outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                 isSelected
                   ? "size-[46px] bg-brand text-[17px] text-white"
-                  : "size-10 border border-[#e2e2e2] bg-background text-sm text-foreground dark:border-white/15",
+                  : "size-10 border border-border bg-background text-sm text-foreground dark:border-white/15",
                 !kept && "opacity-35"
               )}
             >

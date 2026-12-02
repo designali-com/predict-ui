@@ -67,7 +67,7 @@ export function SuccessChip({ children }: { children: React.ReactNode }) {
   return (
     <AppChip
       size="sm"
-      className="px-3 font-normal text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:text-emerald-400"
+      className="px-3 font-normal text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:text-emerald-400"
     >
       {children}
     </AppChip>
@@ -134,7 +134,7 @@ export function SwitchRow({ label, defaultChecked }: { label: string; defaultChe
       <span className="flex-1 text-base leading-[1.25] text-foreground">{label}</span>
       <Switch
         defaultChecked={defaultChecked}
-        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full border border-transparent bg-[#dedede] px-0.5 shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
+        className="relative inline-flex h-7 w-[46px] shrink-0 items-center rounded-full border border-transparent bg-border px-0.5 shadow-[inset_0_4px_6px_rgb(255_255_255/0.4),inset_0_-1px_8px_rgb(255_255_255/0.2)] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 data-checked:bg-brand dark:bg-white/20 dark:data-checked:bg-primary"
       >
         <SwitchThumb className="block size-[22px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[translate] duration-200 data-checked:translate-x-[18px] rtl:data-checked:-translate-x-[18px]" />
       </Switch>
@@ -144,5 +144,5 @@ export function SwitchRow({ label, defaultChecked }: { label: string; defaultChe
 
 /** A hairline between rows inside a lavender card. */
 export function RowDivider() {
-  return <span aria-hidden className="h-px w-full bg-[#dadada] dark:bg-white/10" />
+  return <span aria-hidden className="h-px w-full bg-border dark:bg-white/10" />
 }

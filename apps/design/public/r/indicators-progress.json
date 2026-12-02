@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/indicators/indicators-progress.tsx",
-      "content": "\"use client\"\n\nimport { AppProgress } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsProgress() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-2 font-app\">\n      <span className=\"text-sm text-foreground\">Together, 75% of the way</span>\n      <AppProgress value={75} aria-label=\"Family goal\" />\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { AppProgress } from \"@workspace/ui/predict/app/indicators\"\n\nexport function IndicatorsProgress() {\n  return (\n    <div className=\"flex w-[370px] max-w-full flex-col gap-2\">\n      <span className=\"text-sm text-foreground\">Together, 75% of the way</span>\n      <AppProgress value={75} aria-label=\"Family goal\" />\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

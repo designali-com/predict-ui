@@ -60,7 +60,7 @@ function ElementBand({
       aria-label={ariaLabel ?? defaultLabels[maturity]}
       data-slot="element-band"
       data-maturity={maturity}
-      className={cn("relative h-20 w-full max-w-[342px] font-app text-[13px] leading-[1.3]", className)}
+      className={cn("relative h-20 w-full max-w-[342px] text-[13px] leading-[1.3]", className)}
       {...props}
     >
       {filled ? (

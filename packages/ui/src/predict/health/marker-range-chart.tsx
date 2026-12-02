@@ -23,13 +23,13 @@ const severityInk: Record<MarkerSeverity, string> = {
   mild: "text-[#765a00] dark:text-[#fdc700]",
   moderate: "text-[#7a3d00] dark:text-[#ffb86a]",
   severe: "text-[#851a00] dark:text-[#ff8a65]",
-  extreme: "text-[#83000b] dark:text-[#ff6467]",
+  extreme: "text-danger",
 }
 
 /** Fill of the severity dot and ring. */
 const severityFill: Record<MarkerSeverity, string> = {
-  normal: "bg-[#00c950]",
-  mild: "bg-[#f0b100]",
+  normal: "bg-status-normal",
+  mild: "bg-status-mild",
   moderate: "bg-[#ff8904]",
   severe: "bg-[#ff5a1f]",
   extreme: "bg-[#e7000b]",
@@ -47,7 +47,7 @@ function SeverityChip({ severity = "normal", label, className, ...props }: Sever
       data-slot="severity-chip"
       data-severity={severity}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/8 px-2.5 py-[5px] font-app text-[13px] leading-[1.3] whitespace-nowrap dark:bg-white/10",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/8 px-2.5 py-[5px] text-[13px] leading-[1.3] whitespace-nowrap dark:bg-white/10",
         severityInk[severity],
         className
       )}
@@ -124,7 +124,7 @@ function MarkerRangeChart({
     (earlier.length ? ` Earlier: ${earlier.map((e) => `${format(e.value)}${e.otherLab ? " from another lab" : ""}`).join(", ")}.` : "")
 
   return (
-    <div data-slot="marker-range-chart" data-severity={severity} className={cn("w-full font-app", className)} {...props}>
+    <div data-slot="marker-range-chart" data-severity={severity} className={cn("w-full", className)} {...props}>
       <div role="img" aria-label={aria} className="relative h-14 w-full">
         <p aria-hidden className="absolute top-0 left-0 text-[13px] leading-[1.3] whitespace-nowrap text-subtle">
           Lab range, {lab}, {date}

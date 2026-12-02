@@ -24,7 +24,7 @@ const icons = [
 
 export function PlansIcons() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-4 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col gap-4 text-foreground">
       <PlanHeader title="Plans" description="4 plans, 2 due today" action={<PlanMoreButton />} />
       <ul className="grid grid-cols-4 gap-2">
         {icons.map(({ label, Icon }) => (

@@ -308,7 +308,7 @@ const tabs: { value: PatientTab; label: string }[] = [
 export function PatientTabs({ value }: { value: PatientTab }) {
   return (
     <AppTabs defaultValue={value} className="w-[311px] shrink-0">
-      <AppTabsList className="flex h-10 w-full gap-0.5 rounded-full border border-[#dedede] bg-background p-1 dark:border-white/15">
+      <AppTabsList className="flex h-10 w-full gap-0.5 rounded-full border border-border bg-background p-1 dark:border-white/15">
         {tabs.map((tab) => (
           <AppTabsTrigger
             key={tab.value}

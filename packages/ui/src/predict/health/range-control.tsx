@@ -85,7 +85,7 @@ function RangeControl({
 
   if (fit === "menu") {
     return (
-      <div data-slot="range-control" data-fit={fit} className={cn("inline-flex font-app", className)} {...props}>
+      <div data-slot="range-control" data-fit={fit} className={cn("inline-flex", className)} {...props}>
         <GlassDropdownMenu>
           <GlassDropdownMenuTrigger
             aria-label={`${ariaLabel}: showing ${optionLabel(value)}`}
@@ -117,7 +117,7 @@ function RangeControl({
       <div
         data-slot="range-control"
         data-fit={fit}
-        className={cn("flex w-[220px] flex-col items-start gap-2 font-app text-[13px] leading-[1.3] text-foreground", className)}
+        className={cn("flex w-[220px] flex-col items-start gap-2 text-[13px] leading-[1.3] text-foreground", className)}
         {...props}
       >
         <button
@@ -181,7 +181,7 @@ function RangeControl({
       data-fit={fit}
       data-glass-host=""
       className={cn(
-        "relative isolate flex h-12 w-full max-w-[342px] items-stretch gap-0.5 rounded-full border border-white/90 bg-foreground/8 p-1 font-app text-[13px] leading-[1.3] text-foreground dark:border-white/10 dark:bg-white/8",
+        "relative isolate flex h-12 w-full max-w-[342px] items-stretch gap-0.5 rounded-full border border-white/90 bg-foreground/8 p-1 text-[13px] leading-[1.3] text-foreground dark:border-white/10 dark:bg-white/8",
         className
       )}
       {...props}

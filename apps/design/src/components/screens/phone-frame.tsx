@@ -48,7 +48,7 @@ export function PhoneFrame({
         )}
         style={{ width: width * scale, height: height * scale }}
       >
-        <LazyMount style={{ zoom: scale }} className="font-app">
+        <LazyMount style={{ zoom: scale }}>
           <AppScaledProvider scaled={scale !== 1}>
             <Component />
           </AppScaledProvider>

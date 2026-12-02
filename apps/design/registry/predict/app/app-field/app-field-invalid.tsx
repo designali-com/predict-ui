@@ -9,7 +9,7 @@ import {
 
 export function AppFieldInvalid() {
   return (
-    <AppField invalid className="w-[290px] max-w-full font-app">
+    <AppField invalid className="w-[290px] max-w-full">
       <AppFieldLabel>Email</AppFieldLabel>
       <AppInput type="email" defaultValue="asha@" />
       <AppFieldError>Enter a full email address.</AppFieldError>

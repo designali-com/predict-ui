@@ -29,7 +29,7 @@ function BodyFatLine() {
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-[#dadada] bg-tint p-3.5 dark:border-white/10">
+    <div className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] border border-border bg-tint p-3.5 dark:border-white/10">
       <span className="text-xs leading-none text-subtle">{label}</span>
       <span className="text-base leading-tight font-medium text-foreground tabular-nums">{value}</span>
     </div>

@@ -29,7 +29,7 @@ const week = [
 export function MetricChartsDemo() {
   const [range, setRange] = React.useState<(typeof ranges)[number]["value"]>("week")
   return (
-    <div className="flex w-[372px] max-w-full flex-col gap-4 rounded-[32px] bg-background p-4 font-app text-foreground ring-1 ring-foreground/10">
+    <div className="flex w-[372px] max-w-full flex-col gap-4 rounded-[32px] bg-background p-4 text-foreground ring-1 ring-foreground/10">
       <p className="text-[17px] font-medium">Resting heart rate</p>
       <MetricRangeTabs options={ranges} value={range} onValueChange={setRange} />
       <MetricHeadline value={58} unit="bpm" when="Last night" />

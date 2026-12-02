@@ -644,7 +644,7 @@ export function MascotUsage() {
         <Surface className="h-44 flex-col gap-3 p-6 text-center">
           <div className="flex items-center gap-3">
             <PredictMascotMark className="h-14 w-auto" />
-            <div className="rounded-md border border-[#FB2C36]/40 bg-[#FB2C36]/10 px-3 py-2 text-left text-xs text-[#B4141C]">
+            <div className="rounded-md border border-status-extreme/40 bg-status-extreme/10 px-3 py-2 text-left text-xs text-[#B4141C]">
               LDL-C is far above
               <br />
               the healthy range.

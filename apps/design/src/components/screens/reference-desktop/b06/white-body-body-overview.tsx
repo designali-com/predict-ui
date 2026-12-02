@@ -95,7 +95,7 @@ export default function WhiteBodyBodyOverview() {
       >
         <SurfaceCard tone="lavender" padding="lg" className="w-full items-center gap-3">
           <RangeRing inRange={5} total={6} />
-          <AppChip size="sm" className="bg-background/60 font-normal text-[#268c59] shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:text-emerald-400">
+          <AppChip size="sm" className="bg-background/60 font-normal text-success shadow-[inset_0_-1px_8px_rgb(0_0_0/0.1)] dark:text-emerald-400">
             1 to watch
           </AppChip>
         </SurfaceCard>

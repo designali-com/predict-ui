@@ -14,7 +14,7 @@ export default function AiHomeAskPredictChat() {
     <WhitePage title="Ask Predict" back={false} dock="ask">
       <ChatBubble>Why was my sleep short?</ChatBubble>
       <ChatBubble>Your HRV dipped and you slept 40 min less than usual.</ChatBubble>
-      <div className="flex w-full items-center gap-2.5 rounded-full border border-[#dadada] bg-tint py-1.5 ps-4 pe-1.5 dark:border-white/10">
+      <div className="flex w-full items-center gap-2.5 rounded-full border border-border bg-tint py-1.5 ps-4 pe-1.5 dark:border-white/10">
         <input
           aria-label="Ask anything"
           placeholder="Ask anything"

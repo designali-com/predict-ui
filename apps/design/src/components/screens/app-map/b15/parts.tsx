@@ -166,7 +166,7 @@ export function MetricTable({ label, rows }: { label: string; rows: MetricTableR
     <div className="w-full rounded-[40px] border border-lavender bg-lavender p-2 shadow-[inset_0_0_30px_rgb(66_0_128/0.2)] dark:border-white/10 dark:bg-white/8">
       <table className="w-full table-fixed border-collapse text-start" aria-label={label}>
         <thead>
-          <tr className="border-b border-[#dadada] text-xs leading-none text-subtle dark:border-white/10">
+          <tr className="border-b border-border text-xs leading-none text-subtle dark:border-white/10">
             {["Metric", "Latest", "Trend"].map((heading) => (
               <th key={heading} scope="col" className="px-3 py-2.5 text-start font-normal first:ps-3">
                 {heading}
@@ -178,7 +178,7 @@ export function MetricTable({ label, rows }: { label: string; rows: MetricTableR
           {rows.map((row) => (
             <tr
               key={row.metric}
-              className="border-b border-[#dadada] text-[15px] leading-[1.2] last:border-b-0 dark:border-white/10"
+              className="border-b border-border text-[15px] leading-[1.2] last:border-b-0 dark:border-white/10"
             >
               <th scope="row" className="px-3 py-3.5 text-start font-medium text-foreground">
                 {row.metric}

@@ -61,7 +61,7 @@ function SourceRow({
   description: React.ReactNode
   className?: string
 }) {
-  return <MetricStoryRow title={title} description={description} className={cn("font-app", className)} />
+  return <MetricStoryRow title={title} description={description} className={className} />
 }
 
 /** "What this measures", closed. Opens in place. */
@@ -189,7 +189,7 @@ const ALL_METRICS: MetricGroupData[] = [
 ]
 
 const groupCard =
-  "relative isolate flex w-full flex-col rounded-[36px] border border-lavender bg-lavender px-2 py-1 font-app text-foreground"
+  "relative isolate flex w-full flex-col rounded-[36px] border border-lavender bg-lavender px-2 py-1 text-foreground"
 
 /** The violet inner glow every lavender card in this flow has. */
 function InnerGlow() {

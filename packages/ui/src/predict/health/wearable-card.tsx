@@ -34,7 +34,7 @@ function WearableCard({ className, ...props }: WearableCardProps) {
       tone="lavender"
       radius="lg"
       padding="none"
-      className={cn("w-full max-w-[382px] items-start gap-3 px-[21px] py-5 font-app", className)}
+      className={cn("w-full max-w-[382px] items-start gap-3 px-[21px] py-5", className)}
       {...props}
     />
   )

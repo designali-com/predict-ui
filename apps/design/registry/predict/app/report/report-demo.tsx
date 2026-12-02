@@ -4,7 +4,7 @@ import { NumberLine, ReportStat, ReportValue } from "@workspace/ui/predict/app/r
 
 export function ReportDemo() {
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-4 rounded-[32px] bg-lavender p-5 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col gap-4 rounded-[32px] bg-lavender p-5 text-foreground">
       <div className="flex flex-col gap-1">
         <p className="text-sm text-subtle">LDL cholesterol</p>
         <ReportValue value={102} unit="mg/dL" />

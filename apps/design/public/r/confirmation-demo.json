@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/predict/app/confirmation/confirmation-demo.tsx",
-      "content": "\"use client\"\n\nimport { ConfirmationHero, ConfirmationText } from \"@workspace/ui/predict/app/confirmation\"\nimport { ButtonStack, PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function ConfirmationDemo() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col items-center gap-8 py-6 font-app\">\n      <ConfirmationHero icon=\"M\" eyebrow=\"You are booked\" title=\"Thursday at 10:30 with Dr. Mehta\">\n        <ConfirmationText>We will remind you the day before. You can change the time from Care.</ConfirmationText>\n      </ConfirmationHero>\n      <ButtonStack>\n        <PredictButton>Done</PredictButton>\n        <PredictButton variant=\"soft\">Add to calendar</PredictButton>\n      </ButtonStack>\n    </div>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { ConfirmationHero, ConfirmationText } from \"@workspace/ui/predict/app/confirmation\"\nimport { ButtonStack, PredictButton } from \"@workspace/ui/predict/app/predict-button\"\n\nexport function ConfirmationDemo() {\n  return (\n    <div className=\"flex w-[402px] max-w-full flex-col items-center gap-8 py-6\">\n      <ConfirmationHero icon=\"M\" eyebrow=\"You are booked\" title=\"Thursday at 10:30 with Dr. Mehta\">\n        <ConfirmationText>We will remind you the day before. You can change the time from Care.</ConfirmationText>\n      </ConfirmationHero>\n      <ButtonStack>\n        <PredictButton>Done</PredictButton>\n        <PredictButton variant=\"soft\">Add to calendar</PredictButton>\n      </ButtonStack>\n    </div>\n  )\n}\n",
       "type": "registry:block"
     }
   ]

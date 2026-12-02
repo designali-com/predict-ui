@@ -9,7 +9,7 @@ export function FamilySharing() {
   const [sleep, setSleep] = React.useState(false)
   const shared = [mood && "mood", sleep && "sleep"].filter(Boolean)
   return (
-    <div className="flex w-[370px] max-w-full flex-col gap-3 font-app text-foreground">
+    <div className="flex w-[370px] max-w-full flex-col gap-3 text-foreground">
       <ShareStrip className="self-start">
         {shared.length ? `Asha sees your ${shared.join(" and ")}` : "Asha sees nothing yet"}
       </ShareStrip>

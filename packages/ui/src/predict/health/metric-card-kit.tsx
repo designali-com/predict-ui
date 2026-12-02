@@ -62,7 +62,7 @@ function MetricCardShell({
       material="tinted"
       data-slot="metric-card"
       className={cn(
-        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-3 rounded-[40px] border border-lavender bg-lavender px-[21px] py-5 font-app text-foreground",
+        "relative isolate flex w-full max-w-[382px] flex-col items-start gap-3 rounded-[40px] border border-lavender bg-lavender px-[21px] py-5 text-foreground",
         className
       )}
       {...props}
@@ -145,7 +145,7 @@ function MetricPlot({
         aria-hidden
         viewBox={`0 0 ${METRIC_PLOT_WIDTH} ${height}`}
         width="100%"
-        className="block overflow-visible font-app"
+        className="block overflow-visible"
       >
         {children}
       </svg>

@@ -6,7 +6,7 @@ export function AppGlassButton() {
   return (
     <div
       data-slot="app-screen"
-      className="flex flex-wrap items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--background))] p-8 font-app"
+      className="flex flex-wrap items-center justify-center gap-3 rounded-[35px] bg-[linear-gradient(135deg,var(--lavender),var(--background))] p-8"
     >
       <AppButton size="lg">Book a visit</AppButton>
       <AppButton variant="secondary" size="lg">

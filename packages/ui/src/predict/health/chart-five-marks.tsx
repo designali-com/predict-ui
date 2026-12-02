@@ -189,7 +189,7 @@ function ChartFiveMarks({
       data-slot="chart-five-marks"
       data-fill={fill}
       className={cn(
-        "w-[342px] shrink-0 font-app",
+        "w-[342px] shrink-0",
         list ? "flex flex-col gap-1" : "relative h-[108px]",
         className
       )}
